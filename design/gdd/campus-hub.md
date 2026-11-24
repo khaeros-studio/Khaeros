@@ -105,7 +105,7 @@ O Campus possui exatamente 4 zonas interativas na Vertical Slice, cada uma com p
 
 - **Sobreposição de raios de interação:** Se duas zonas estiverem próximas demais por alteração de layout, `zona_focada` escolhe sempre a de menor distância euclidiana ao Iniciado (desempate determinístico por ordem de definição).
 - **Retorno de run por abandono ou falha de save:** Mesmo que `run_encerrada` venha de abandono ou com `Save` em modo `Sem gravação`, o jogador retorna normalmente ao Campus com o estado em memória preservado.
-- **Entrada no Portal sem Maldição pactuada usando Besta do Vínculo:** Segue a regra de `Armas das Doutrinas` R2b e `Maldições` R2: o jogo permite iniciar se for válido no catálogo, exibindo aviso claro no Altar de Doutrinas caso a dupla esteja incompleta.
+- **Entrada no Portal sem Maldição pactuada usando ~~Besta do Vínculo~~ Laço dos Pactos (emenda Alpha, 2026-11-24):** Segue a regra de `Armas das Doutrinas` ~~R2b~~ R2c e `Maldições` R2: o jogo permite iniciar se for válido no catálogo, exibindo aviso claro no Altar de Doutrinas caso a dupla esteja incompleta.
 - **Spam de tecla `interagir` (`E`/`A`) na transição do Portal:** Ao entrar em `Transição de Run`, o input de interação é travado imediatamente para evitar disparo duplo de `nova_run()`.
 - **Primeira entrada sem Fragmentos:** O jogador ainda pode abrir a Oficina (vendo custos e descrições como objetivo futuro) e conversar com os Mestres antes de descer pela primeira vez.
 

@@ -1,9 +1,9 @@
 # Pipeline visual
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Status anterior**: Approved (2026-11-10; emenda Pactos aprovada pelo usuário em 2026-11-16: R5a contorno tracejado secundário do telégrafo do chefe, R5b fio de vínculo, marca do Virote, Maldição sem telégrafo SDF; faixas no `VisualTuning`, Dependencies, Edge Cases, AC-PV-84 a AC-PV-88, OQ 15–16)
 > **Author**: usuário + Claude (design-system, modo Lean)
-> **Last Updated**: 2026-11-15
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: PV-A2 continua erro e casa com a GR12 do Conteúdo (decisão 11); R14-A.4, PV-A4 e AC-PV-92 contam camadas de 0 a 4 — "camadas 0 e 4"); 2026-11-22 (emenda Alpha, tarefa 43: R14-A paleta e LUT por reino com `RegionPaletteDef`, regras de distinção de acento e de cor de perigo, F11 distância de acento, PV-A1–PV-A4, AC-PV-89 a AC-PV-92); 2026-11-15
 > **Last Verified**: 2026-11-10
 > **Implements Pillar**: P3 *Reflexo que se lê* (regra central do Art Bible: "Da sombra, só sai o que fere ou o que se escolhe")
 
@@ -230,8 +230,8 @@ posição do telégrafo.
 - **Oclusão:** o contorno secundário está acima do y-sort, como o principal: o
   corpo do chefe nunca o cobre.
 
-**R5b. Maldições: fio de vínculo, marca do Virote e sem telégrafo** (emenda
-Pactos, 2026-11-15; `maldicoes.md` ML-V1 a ML-V4).
+**R5b. Maldições: fio de vínculo, marca ~~do Virote~~ do Laço e sem telégrafo** (emenda
+Pactos, 2026-11-15; `maldicoes.md` ML-V1 a ML-V4; marca do Laço, `maldicoes.md` R4.1: emenda Alpha, 2026-11-24).
 
 - **Fio de vínculo (ML-V2):** shader `traco_sdf`, família `sem_grading` (já na
   tabela da R1). Camada **sombras e telégrafos (z −5), logo abaixo do y-sort**,
@@ -248,8 +248,8 @@ Pactos, 2026-11-15; `maldicoes.md` ML-V1 a ML-V4).
   - Sem Maldição em campo (reserva, Exausta, troca de câmara): sem fio.
   - Posições lidas do estado vivo a cada quadro; no hitstop o fio congela com
     os corpos.
-- **Marca do Virote (ML-V3):** pequeno ilhós/elo em osso `#CFC6B4`, raio
-  `raio_marca_virote_px` (9 px a 1080p), sob os pés do inimigo marcado. Shader
+- **Marca ~~do Virote~~ do Laço (ML-V3; emenda Alpha, 2026-11-24):** pequeno ilhós/elo em osso `#CFC6B4`, raio
+  `raio_marca_virote_px` (9 px a 1080p; o nome do campo fica até o renome da `marca_laco` no `VisualTuning`), sob os pés do último inimigo atingido pelo Chicote ou pelo Círculo (`marca_laco`). Shader
   `traco_sdf` (anel sólido, não tracejado), camada z −5, nó entre o fio e os
   anéis de área. Nunca magenta nem dourado (magenta = perigo; dourado = elite).
   No máximo uma por câmara (a marca é única, `maldicoes.md` R4).
@@ -494,6 +494,90 @@ hitstop, pausa, Bênção, menu, transição), as opções de acessibilidade, a 
 e o retângulo do jogador (oclusão), a lista de telégrafos ativos e as durações
 dos efeitos do Combate (no evento). Os testes
 montam tudo em memória; o que só se vê na tela vai para captura [V].
+
+#### Emenda Alpha — paleta e LUT por reino (emenda Alpha, 2026-11-22)
+
+O Alpha tem 9 reinos (nomes aprovados pelo usuário em 2026-11-22; tabela em `chefes.md`,
+emenda Alpha). A R2 já prevê uma LUT por região; esta emenda fixa o dado e as regras de
+leitura entre os 9.
+
+**Fato do código:** cada reino tem uma paleta de 7 cores (`bg`, `floor`, `accent`,
+`border`, `perigo`, `seguro`, `nevoa`) em `catalogo_campanha.gd` e
+`catalogo_mapas_bosses.gd`. Não há LUT por reino no código. Acentos hoje:
+
+| Ordem | Reino | `accent` no código | Observação |
+|---|---|---|---|
+| 0 | Limiar da Beira | `#E3B23C` | — |
+| 1 | Floresta dos Sussurros | `#A3C962` | `perigo` = `#E0259C` |
+| 2 | Veio Instável | `#E0259C` | **igual** ao do reino 8 |
+| 3 | Fornalha Morta | `#E07B39` | perto do reino 5 (laranja × âmbar), vizinho no grafo (3→5) |
+| 4 | Margem Alagada | `#38BDF8` | perto do reino 6 (dois azuis), vizinho no grafo (4→6) |
+| 5 | Escarpas Suspensas | `#F59E0B` | ver reino 3 |
+| 6 | Observatório Despedaçado | `#7DD3FC` | ver reino 4 |
+| 7 | Fendas Cinzentas | `#EF4444` | vermelho: risco de ler como dano; o cânone pede paleta pálida e esmaecida |
+| 8 | Garganta da Beira | `#E0259C` | **igual** ao do reino 2 |
+
+**R14-A. `RegionPaletteDef` por reino.** Cada `RegionDef` aponta para uma
+`RegionPaletteDef` (formato no Conteúdo R1-A): a LUT 32³ da R2 e as 7 cores, que viram os
+uniforms globais de cor da R2 (névoa, fundo, acento).
+1. **Uma LUT por reino** (9), no perfil P4 do Art Bible §8.6 e com o teste da LUT
+   identidade (F1). Troca na entrada do reino, sob a transição de tinta (R7), como hoje.
+2. **Cores de leitura não são do reino.** As cores de telégrafo, dano, cura e o Magenta
+   do chefe ficam no `VisualTuning` e passam pela LUT com força 0% (R1). Um reino nunca
+   pinta seu `acento` ou seu `perigo` com uma delas: PV-A2.
+3. **Reinos vizinhos se distinguem.** Dois reinos ligados por uma aresta do grafo, ou
+   que dividem um par de ramos (`1|2`, `4|5`), têm `d_acento ≥ d_min_acento` (F11).
+4. **Leitura em escuro.** O piso mais escuro de cada reino, depois da LUT, respeita o
+   `L*_chao_min` da F2 na câmara mais funda (~~camada 5~~ **camada 4**; as camadas da
+   Run R3-A e das Câmaras R1-A contam de 0 a 4 — emenda Alpha, 2026-11-24).
+- Pilar(es): Identidade, Qualidade técnica — Evidência de conclusão: PV-A1 a PV-A4 com 0
+  erros e 0 avisos; captura ~~da camada 1 e da camada 5~~ **das camadas 0 e 4** de cada
+  reino lado a lado; revisão do `art-director`.
+
+**F11. Distância de acento entre reinos (`realm_accent_distance`).**
+
+`d_acento(a, b) = ||OKLab(acento_a) − OKLab(acento_b)||₂` ;
+aviso se `d_acento(a, b) < d_min_acento` para `a`, `b` vizinhos (R14-A.3)
+
+| Símbolo | Tipo | Faixa | Descrição |
+|---|---|---|---|
+| `acento_a`, `acento_b` | Color (sRGB) | — | `RegionPaletteDef.acento` |
+| `OKLab(c)` | vec3 | L 0–1; a, b ≈ −0,4–0,4 | conversão sRGB → OKLab |
+| `d_min_acento` | float | 0,08–0,20 (padrão 0,12) | `VisualTuning` |
+| `d_acento` | float | 0 – ≈ 1,0 | distância perceptual dos acentos |
+
+**Saída:** limitada (0 para cores iguais; ≈ 1,0 entre preto e branco). **Exemplo:**
+`reino_2` × `reino_8`: os dois `#E0259C` → `d_acento = 0` < 0,12 → aviso (não são
+vizinhos, mas a GR12 do Conteúdo pega cores iguais em qualquer par; **a GR12 é erro
+desde a emenda Alpha de 2026-11-24, decisão 11**). Os valores dos pares
+3×5 e 4×6 **não foram medidos** (NOT ASSESSED: precisam da conversão no validador ou do
+`art-director`); a suspeita vem da leitura dos hex.
+
+**Validação nova (prefixo PV).**
+
+| Código | Nível | Condição |
+|---|---|---|
+| PV-A1 | erro | `RegionDef` sem `RegionPaletteDef`, ou LUT fora do perfil P4 / reprovada no teste da identidade |
+| PV-A2 | erro (mantido; emenda Alpha, 2026-11-24, decisão 11) | `acento` ou `perigo` do reino igual a uma cor de leitura do `VisualTuning`; inclui `#E0259C` (Magenta do chefe) em paleta de reino ou em entidade aliada. Casa com a GR12 do Conteúdo, também erro: as duas falham a carga |
+| PV-A3 | aviso | vizinhos com `d_acento < d_min_acento` (F11) |
+| PV-A4 | aviso | piso da ~~camada 5~~ **camada 4** (a mais funda; camadas 0–4) abaixo de `L*_chao_min` (F2) (emenda Alpha, 2026-11-24) |
+
+**Critérios novos (emenda Alpha, 2026-11-22).**
+- **AC-PV-89 (R14-A.1):** **GIVEN** a transição do `reino_3` para o `reino_4`, **WHEN**
+  o wipe passa da metade, **THEN** `lut_regiao` é a do `reino_4` e as cores globais
+  também, no mesmo quadro.
+- **AC-PV-90 (PV-A2):** **GIVEN** uma paleta de teste com `acento = #E0259C` e o Magenta
+  do chefe no `VisualTuning` igual, **WHEN** carrega, **THEN** sai erro PV-A2.
+- **AC-PV-91 (F11, PV-A3):** **GIVEN** dois vizinhos com o mesmo acento, **WHEN**
+  carrega, **THEN** sai aviso PV-A3 com `d_acento = 0`.
+- **AC-PV-92 (R14-A, captura):** **GIVEN** os 9 reinos, **WHEN** a captura por camada
+  roda, **THEN** há 18 imagens (~~camadas 1 e 5~~ **camadas 0 e 4**, emenda Alpha,
+  2026-11-24) retidas em `production/qa/evidence/`.
+
+**Pedido à Arte (contrato).** Com os acentos do código, sai 1 erro PV-A2 provável
+(`reino_2` e `reino_8` usam `#E0259C`, que coincide com o Magenta do chefe da CH-V1 de
+`chefes.md`) e avisos em 3×5 e 4×6. O `reino_7` (Fendas Cinzentas) pede paleta pálida
+segundo os nomes aprovados. A troca é da aba de Arte; o validador acusa até lá.
 
 ### States and Transitions
 
@@ -1310,7 +1394,7 @@ campo.
 | Chefes (fatia vertical) | Suave | impact frame do abate, luz (≤ 2 PointLight2D), oclusão por chefe (a decidir no GDD de Chefes) |
 | Chefes (MVP, emenda Pactos) | Suave | contorno tracejado secundário (R5a) para o Padrão 3 do *Soberano do Limiar*; lê `raio_secundario_px` do `BossPatternDef` |
 | Telégrafos (emenda Pactos) | Forte | contorno secundário (R5a), pedido na Telégrafos R5a e OQ 13 |
-| Maldições (emenda Pactos) | Suave | fio de vínculo e marca do Virote (R5b); garantia de que golpes de Maldição não usam `tel_sdf`; corpo em `char_sprite` |
+| Maldições (emenda Pactos) | Suave | fio de vínculo e marca ~~do Virote~~ do Laço (R5b; emenda Alpha, 2026-11-24); garantia de que golpes de Maldição não usam `tel_sdf`; corpo em `char_sprite` |
 | Acessibilidade e opções | Suave | o lado de render das opções (R11) |
 
 **Bidirecionalidade:**
@@ -2392,7 +2476,7 @@ Ele define como a arte autorada pelo Art Bible é desenhada.
 - **AC-PV-84 [I] R5a — contorno secundário.** **GIVEN** a cena de captura com o Padrão 3 do *Soberano do Limiar* (`circulo` 225 px, secundário 420 px, preparo 42), **WHEN** o telégrafo vai de `p` = 0 a 1, **THEN** o secundário aparece inteiro em `p` = 0 em `#FF3DAE`, 4 px, traço 16 e intervalo 10 (± 1 px a 1080p), sem preenchimento, em z 5, não muda de tamanho nem de opacidade até o disparo, e a lista de telégrafos conta 1. Retenção: captura em `production/qa/evidence/`.
 - **AC-PV-85 [L] R5a — estados.** **GIVEN** o telégrafo do AC-PV-84, **WHEN** passa a `disparo`, **THEN** o secundário some no mesmo passo, sem flash, e a área do flash enviada ao limitador (F6) é só a do contorno principal; em `cancelado` (Telégrafos R7a), o secundário vai a 0,5 e a 0 com o principal em 2 passos vivos.
 - **AC-PV-86 [I] R5b — fio de vínculo.** **GIVEN** jogador e Maldição em campo a 300, 420 e 500 px, **WHEN** a cena é capturada, **THEN** o fio está em z −5 abaixo dos corpos e abaixo de um telégrafo sobreposto, a 300 px é curvo e contínuo (2 px, opacidade 0,6), a 420 px é reto e tracejado (8/6), a 500 px oscila em `#E6DFCF` entre 0,6 e 1,0 com período 0,5 s de apresentação; com a Maldição na reserva, não há fio.
-- **AC-PV-87 [I] R5b — marca do Virote.** **GIVEN** um Virote que acerta o inimigo A e depois o B, **WHEN** a cena é capturada após cada acerto, **THEN** há um só ilhós osso (raio 9 px) sob os pés do alvo atual, em z −5, sem magenta nem dourado.
+- **AC-PV-87 [I] R5b — marca ~~do Virote~~ do Laço (emenda Alpha, 2026-11-24).** **GIVEN** ~~um Virote que acerta~~ um Chicote do Vínculo que acerta o inimigo A e depois o B, **WHEN** a cena é capturada após cada acerto, **THEN** há um só ilhós osso (raio 9 px) sob os pés do alvo atual, em z −5, sem magenta nem dourado.
 - **AC-PV-88 [L] R5b — Maldição sem `tel_sdf`.** **GIVEN** uma câmara com as 4 espécies executando ataque básico, Saída, Entrada, Chamado e Pulso de Soberania, **WHEN** o validador lista os nós `tel_sdf` criados, **THEN** nenhum tem dono da facção do jogador; um telégrafo de teste com dono Maldição gera o aviso de autoria.
 
 ### Nota de cobertura

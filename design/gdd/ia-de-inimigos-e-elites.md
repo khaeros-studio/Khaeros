@@ -1,8 +1,8 @@
 # IA de inimigos e elites
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Author**: usuário + Claude (design-system, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (R18b e AC-IA-58 para `puxar` / `TR-ia-019`; consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos, encontro de pacto: alvo `acuada` por `ordem` — R22, R15, R16, R19, F6, States, Edge Cases, Dependencies, AC-IA-50–57, OQ15; contrato V44 de `vinculo-e-pactos.md` e R7-P de `camaras-e-ondas.md`); 2026-11-15 (emenda Pactos: alvo por inimigo, `atrair`, `imobilizado`, consulta de alvos, Maldição no espaço, `chefe` ativo — R16–R21, F6; alinhado depois a Chefes R3 "só o alvo" e Maldições R17/F4b: atração sem renovação, respiro, `atrair(id, passos, passos_respiro)`)
+> **Last Updated**: 2026-11-24 (revisão final do lote Alpha: AC-IA-62 com Vida esperada fixada em `escarpas_suspensas`, profundidade 4, `hp_mult` da Run F4-A — decisões 1 e 10); 2026-11-22 (emenda Alpha, tarefa 41: R23-A ≥ 2 padrões por espécie com escolha determinística, R24-A guarda exclusivo por reino com 3 padrões, tabela das 36 espécies, IA9–IA12, AC-IA-59 a AC-IA-63); 2026-11-18 (R18b e AC-IA-58 para `puxar` / `TR-ia-019`; consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos, encontro de pacto: alvo `acuada` por `ordem` — R22, R15, R16, R19, F6, States, Edge Cases, Dependencies, AC-IA-50–57, OQ15; contrato V44 de `vinculo-e-pactos.md` e R7-P de `camaras-e-ondas.md`); 2026-11-15 (emenda Pactos: alvo por inimigo, `atrair`, `imobilizado`, consulta de alvos, Maldição no espaço, `chefe` ativo — R16–R21, F6; alinhado depois a Chefes R3 "só o alvo" e Maldições R17/F4b: atração sem renovação, respiro, `atrair(id, passos, passos_respiro)`)
 > **Last Verified**: 2026-11-11
 > **Implements Pillar**: P3 *Reflexo que se lê* (inimigos previsíveis); P2 *A Beira cobra*
 
@@ -433,6 +433,143 @@ Substitui o "reservado" da R1, R4 e R13.
   a IA é a mesma de antes. A câmara do chefe nunca tem acuada (o encontro cai
   nos índices 1 e 2; Vínculo, Edge Cases), e por isso o chefe e os lacaios
   sempre têm o jogador como alvo padrão.
+
+#### Emenda Alpha — fauna dos 9 reinos (emenda Alpha, 2026-11-22)
+
+Cada reino tem 3 espécies comuns e 1 guarda (`bioma_fauna.gd:3-27`). Os ids abaixo são
+os do código; o nome aprovado pelo usuário em 2026-11-22
+(`design/narrative/proposta-nomes-9-reinos.md` §3) vai na coluna "Nome" e sai de chave
+(Conteúdo R7-A). Reinos por ordem (nomes em `chefes.md`, emenda Alpha). Criaturas usam
+**Patamar 1–4** (`EnemyDef.patamar`), não rank em letra.
+
+**Fato do código:** cada espécie tem **um** golpe (`pattern` em `bioma_fauna.gd:31-66`:
+`strike`, `lunge`, `quake`, `leque`, `eco_duplo`, `acelerado`, `shadow_blink`,
+`ring_6`). Dano `9 + ordem` (comum) e `17 + ordem` (guarda), `:118`. "IA com um único
+padrão repetido" é sintoma da lista de anti-superficialidade.
+
+**R23-A. Pelo menos 2 padrões por espécie.** Todo `EnemyDef` comum tem **2**
+`EnemyPatternDef`; todo guarda tem **3** (Conteúdo R1-A).
+1. **Escolha determinística, sem RNG.** Ao entrar em `Preparo`, a IA escolhe, na ordem
+   da lista, o 1º padrão cuja `condicao` vale **e** que não foi o último usado. Se só o
+   último vale, usa o último. `condicao`: `sempre`; `perto` (`dist ≤
+   dist_condicao_px`); `longe` (`dist > dist_condicao_px`). O fluxo `ia` do RNG continua
+   só nas esperas (R3, R7).
+2. **Leitura (P3).** Os padrões de uma espécie diferem na forma do telégrafo **ou** no
+   preparo (`|ΔP| ≥ 0,15 s`). Todo `preparo_s ≥ 0,40 s`.
+3. **Comportamento base.** `melee`, `ranged` e `charger` (R4) decidem o andar; o padrão
+   decide o golpe. Um `ranged` pode ter um padrão `golpe` com `condicao = perto`; um
+   `melee` pode ter `disparo` com `condicao = longe`.
+4. **Dano:** `dano_padrao = round(dano_base × dano_mult × dmg_mult(r))`, com `dano_base`
+   do `EnemyDef`, `dano_mult` do padrão (0,70–1,40) e `dmg_mult` da `RegionDef` (dono
+   Run F2). Elite `× 1,25` e Abalo `× 0,70` como antes (R6).
+- Pilar(es): Profundidade, Sensação de jogo — Evidência de conclusão: IA9 e IA10 com 0
+  erros nas 36 espécies; AC-IA-59 a AC-IA-61; captura dos 2 telégrafos de 1 espécie por
+  reino.
+
+**R24-A. Guarda exclusivo por reino.** O guarda é a figura da sala `elite_guarda`
+(Câmaras, tarefa 25).
+- Exclusivo: aparece em 1 reino só e nunca nas ondas comuns (Conteúdo GR8).
+- É elite fixo: armadura (R8), raio de elite, **sem** o sorteio da R10 e **sem**
+  reaplicar o `EliteRules` (seus números já são de elite no `EnemyDef`).
+- 3 padrões: 2 do repertório do reino e 1 **assinatura** ligada à identidade do reino
+  (a mecânica dele, quando houver; `chefes.md` R13-A).
+- Não conta para `max_elites_onda` (R10): a sala dele não tem sorteio de elite.
+- Pilar(es): Identidade — Evidência de conclusão: GR8 com 0 erros; playtest em que o
+  jogador reconhece o guarda de cada reino pela silhueta e pelo golpe-assinatura.
+
+**Tabela das 36 espécies (dados de partida).** Padrão 1 = o do código; 2 e 3 =
+**[PROPOSTA]** de design (nome por chave, a revisar com o GDD de cada reino, tarefas
+48–49).
+
+| Reino | Papel | id provisório | Padrão 1 (código → forma) | Padrão 2 [PROPOSTA] | Padrão 3 (guarda) [PROPOSTA] |
+|---|---|---|---|---|---|
+| 0 | comum | `eco_perdido` | strike → setor | investida curta (retangulo), `longe` | — |
+| 0 | comum | `vulto_mudo` | lunge → retangulo | golpe giratório (circulo), `perto` | — |
+| 0 | comum | `corvo_sineiro` | eco_duplo → 2 disparos | leque de 3 (setor) | — |
+| 0 | guarda | `sentinela_do_portico` | quake → circulo | investida (retangulo) | anel de 6 projéteis que os pilares bloqueiam |
+| 1 | comum | `rastejador_espinho` | lunge → retangulo | emboscada sob o jogador (circulo), `longe` | — |
+| 1 | comum | `esporo_errante` | acelerado → disparo | nuvem curta (circulo), `perto` | — |
+| 1 | comum | `louva_raizes` | lunge → retangulo | golpe duplo (setor) | — |
+| 1 | guarda | `tronco_espinhoso` | quake → circulo | leque de espinhos (setor) | raízes em linha guiadas pelo sensor (retangulo) |
+| 2 | comum | `anomalia_menor` | leque → setor | teleporte curto + disparo | — |
+| 2 | comum | `espreitador_da_fenda` | shadow_blink → teleporte | golpe (setor), `perto` | — |
+| 2 | comum | `escaravelho_geodo` | leque → setor | rolamento (retangulo), `longe` | — |
+| 2 | guarda | `condutor_de_veio` | leque → setor | anel de projéteis | descarga em linha pelo veio (retangulo) |
+| 3 | comum | `brasa_errante` | acelerado → disparo | mergulho (retangulo), `perto` | — |
+| 3 | comum | `cinzeiro_faminto` | quake → circulo | golpe (setor) | — |
+| 3 | comum | `salamandra_forja` | acelerado → disparo | rastro de brasa (retangulo) | — |
+| 3 | guarda | `baluarte_de_cinza` | quake → circulo | investida de escudo (retangulo) | onda de cinza (anel) |
+| 4 | comum | `afogado_da_mare` | strike → setor | agarrão curto (retangulo), `perto` | — |
+| 4 | comum | `medusa_abissal` | eco_duplo → 2 disparos | pulso (anel), `perto` | — |
+| 4 | comum | `eremita_cracas` | quake → circulo | investida de casco (retangulo) | — |
+| 4 | guarda | `colosso_de_craca` | quake → circulo | investida (retangulo) | jato em leque que a maré alta alarga |
+| 5 | comum | `gargula_de_escarpa` | lunge → retangulo | salto (circulo), `longe` | — |
+| 5 | comum | `atirador_de_lasca` | leque → setor | disparo perfurante (retangulo) | — |
+| 5 | comum | `abutre_basaltico` | lunge → retangulo | mergulho (circulo) | — |
+| 5 | guarda | `sentinela_hexagonal` | leque → setor | anel de projéteis | varredura que empurra para a beirada (setor) |
+| 6 | comum | `fenda_errante` | eco_duplo → 2 disparos | teleporte curto | — |
+| 6 | comum | `acolito_fraturado` | leque → setor | círculo de selo (circulo), `perto` | — |
+| 6 | comum | `serafim_estilhacado` | leque → setor | espiral curta (anel) | — |
+| 6 | guarda | `coro_fraturado` | ring_6 → anel | leque (setor) | pulso em 3 anéis sucessivos (anel) |
+| 7 | comum | `flagelado_de_ferro` | strike → setor | chicote longo (retangulo), `longe` | — |
+| 7 | comum | `arremessador_de_elo` | acelerado → disparo | elo que puxa 45 px (retangulo) | — |
+| 7 | comum | `mastim_grilhoes` | lunge → retangulo | mordida dupla (setor), `perto` | — |
+| 7 | guarda | `carcereiro_acorrentado` | lunge → retangulo | correntes em anel | arremesso que prende nas correntes do chão (leque) |
+| 8 | comum | `larva_do_vazio` | lunge → retangulo | emergir sob o jogador (circulo), `longe` | — |
+| 8 | comum | `olho_escavador` | acelerado → disparo | raio (retangulo) | — |
+| 8 | comum | `verme_lanterna` | eco_duplo → 2 disparos | pulso de luz (anel), `perto` | — |
+| 8 | guarda | `oraculo_do_abismo` | ring_6 → anel | leque (setor) | olhar em linha que a zona de luz corta (retangulo) |
+
+- **Nomes aprovados (2026-11-22), só os que mudam** (id do código → nome): `corvo_sineiro`
+  → Fenda Errante; `rastejador_espinho` → Espreitador da Névoa; `tronco_espinhoso` →
+  Golem de Raízes; `escaravelho_geodo` → Estilhaço Vivo; `condutor_de_veio` → Anomalia do
+  Veio; `afogado_da_mare` → Afogado da Margem; `medusa_abissal` → Água-Viva do Pulso;
+  `eremita_cracas` → Eremita de Lodo; `colosso_de_craca` → Casco de Lodo;
+  `gargula_de_escarpa` → Rapina de Escarpa; `sentinela_hexagonal` → Sentinela de Basalto;
+  `fenda_errante` → Eco Fraturado; `acolito_fraturado` → Astrolábio Errante;
+  `serafim_estilhacado` → Prisma Partido; `carcereiro_acorrentado` → Carcaça Acorrentada;
+  `larva_do_vazio` → Eco do Veio; `oraculo_do_abismo` → Sineiro Cego. As outras 19
+  mantêm o nome.
+- **Colisão de id a evitar:** o nome "Fenda Errante" passa ao `corvo_sineiro` (reino 0),
+  mas o id `fenda_errante` continua sendo o Eco Fraturado (reino 6). Se os ids forem
+  trocados (Conteúdo R2-A), troque os dois na mesma passada.
+- Padrões-assinatura ligados aos nomes: o golpe do `oraculo_do_abismo` (Sineiro Cego)
+  liga-se aos Sinos da arena; o da `zona de luz` vale para a Luz Estável.
+- Os padrões de puxão (`arremessador_de_elo`) usam o pedido `puxar` da R18b no jogador
+  só se o Combate aceitar o contrato (hoje `puxar` é para inimigos) — **[a confirmar]**.
+
+**Validação nova.**
+
+| Código | Nível | Condição |
+|---|---|---|
+| IA9 | erro | comum com ≠ 2 `EnemyPatternDef`, ou guarda com ≠ 3 |
+| IA10 | erro | algum `preparo_s < 0,40`; ou 2 padrões da mesma espécie com mesma forma e `|ΔP| < 0,15 s` |
+| IA11 | aviso | todos os padrões de uma espécie com `condicao` que não cobre `dist` qualquer (há distância sem padrão válido) |
+| IA12 | erro | guarda com `elite` sorteável ou presente em `comuns` (cruzada com GR8) |
+
+**Edge cases (emenda Alpha).**
+- **Nenhum padrão vale na distância atual:** a IA fica em `Aproximacao` e anda pelo
+  comportamento base até um valer (IA11 avisa na carga).
+- **Golpe pesado quebra o preparo de um comum (R8):** o padrão quebrado conta como
+  "último usado"; o próximo é o outro.
+
+**Critérios novos (emenda Alpha, 2026-11-22).**
+- **AC-IA-59 (R23-A.1):** **GIVEN** uma espécie com padrões `[A: sempre, B: sempre]`,
+  **WHEN** ataca 4 vezes, **THEN** a ordem é `A, B, A, B`, sem consumir RNG.
+- **AC-IA-60 (R23-A.1):** **GIVEN** `[A: perto 150, B: longe 150]` e o jogador a
+  100 px por 3 ataques, **WHEN** a IA escolhe, **THEN** usa `A` nas 3 vezes.
+- **AC-IA-61 (IA10):** **GIVEN** uma espécie com 2 padrões `setor` de preparo 0,50 e
+  0,60 s, **WHEN** carrega, **THEN** sai erro IA10.
+- **AC-IA-62 (R24-A):** **GIVEN** a sala `elite_guarda` ~~de qualquer reino~~, **WHEN** o
+  guarda nasce, **THEN** tem armadura, Vida do `EnemyDef` sem `× 2,4` e o fluxo
+  `elites` não é consumido por ele. **(emenda Alpha, 2026-11-24; decisões 1 e 10 da
+  revisão final)** Caso fixo: guarda dublê com `vida_base` 100 na sala `elite_guarda`
+  de `escarpas_suspensas` (`d` = 3, **profundidade 4 na UI** = `d + 1`; `hp_mult` 2,81
+  da Run F4-A, única fonte) com `p` = 4 (termo de +5% da F2 desta IA): Vida =
+  `round(100 × 2,81 × (1 + 0,05 × 4))` = **337**. Com o `× 2,4` aplicado por engano,
+  sairia 809: o teste falha. A tabela de `hp_mult` do código (2,80) não é usada.
+- **AC-IA-63 (IA12, GR8):** **GIVEN** o catálogo de fábrica, **WHEN** a validação roda,
+  **THEN** os 9 guardas aparecem cada um em 1 reino e 0 erros IA12.
 
 ### States and Transitions
 

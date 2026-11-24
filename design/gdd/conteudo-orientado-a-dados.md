@@ -1,8 +1,8 @@
 # Conteúdo orientado a dados
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Author**: usuário + Claude (design-system; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-15 (emenda Pactos: tipos `CurseDef`, `BossPatternDef`, `MaldicoesTuning`, `VinculoTuning`, `ChefesTuning`; forma `chamado`; prefixos ML, VP, CH, HU15–HU17, AV9, RN2/RN3; R1-P a R11-P, AC-53 a AC-60, OQ 9–10)
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: `fragmentos_vitoria` 15 confirmado; ids dos reinos = slugs (decisão 6); tabela única da `RegionDef` com `ordem` no lugar de `profundidade` (decisões 7 e 10); `custo_onda` float 0,5–3,0; `ArenaDef` até 3800×2100 pela exceção da Cena R6; `tipo_sala` com os 7 tipos das Câmaras; `hp_mult`/`dmg_mult` donos Run F4-A; GR12 vira erro e AC-63 ajustado (decisão 11); tipo `UltimateTuning` (decisão 12); `anomalia_maior` = `EnemyDef` de encontro do Veio); 2026-11-24 (emenda Alpha, Laço dos Pactos: `WeaponDef pactos` = "Laço dos Pactos" canônico, Besta do Vínculo sai; forma `chamado` e AV9 saem; V5 e R11/R11-P revistas; nomes canônicos "Adagas do Véu" e "Escudo-Bastião"; `dano_chamado` no `MaldicoesTuning` (13 campos); AC-40, AC-56 e AC-60 revistas); 2026-11-22 (emenda Alpha, tarefa 37: `RegionDef` ampliado, `EnemyDef` para 27 comuns + 9 guardas e chefes, `BossPatternDef` ampliado, tipos novos `ArenaDef`, `RoomModelDef`, `EnemyPatternDef`, `RegionPaletteDef`; validação do grafo GR1–GR12; id `veio_instavel`; textos em chaves; F9 rotas; AC-61 a AC-66); 2026-11-15 (emenda Pactos: tipos `CurseDef`, `BossPatternDef`, `MaldicoesTuning`, `VinculoTuning`, `ChefesTuning`; forma `chamado`; prefixos ML, VP, CH, HU15–HU17, AV9, RN2/RN3; R1-P a R11-P, AC-53 a AC-60, OQ 9–10)
 > **Last Verified**: 2026-11-06
 > **Implements Pillar**: P1 *Toda bênção é uma filosofia* (indireto: sustenta todos os pilares)
 
@@ -85,7 +85,7 @@ valores iniciais vêm do cânone e são todos placeholders.
 |---|---|---|---|---|---|
 | `WeaponDef` | arma de Doutrina | id, doutrina, chave de nome, Vida máx., velocidade, `ataque`, `especial` | Armas das Doutrinas | `ARENA_WEAPONS` | `lamina`, `ressonancia` |
 | `AttackDef` (sub-recurso) | Ataque ou Especial | chave de nome, forma (`arco` / `circulo` / `projetil` / `avanco` + parâmetros), dano, recarga, empurrão, status opcional, multiplicadores de combo | Combate núcleo | `ARENA_WEAPONS.*.attack/special` | 4 |
-| `EnemyDef` | inimigo ou chefe | id, chave de nome, comportamento, Vida, velocidade, raio, dano, alcance, preparo, recarga, velocidade do projétil, custo de onda | IA de inimigos e elites (comportamento `chefe`: Chefes, fatia vertical) | `ARENA_ENEMIES` | 3 do Limiar + o chefe `anomalia_maior` (só como dado, com o comportamento `chefe` reservado, R8; ver `RegionDef`) |
+| `EnemyDef` | inimigo ou chefe | id, chave de nome, comportamento, Vida, velocidade, raio, dano, alcance, preparo, recarga, velocidade do projétil, custo de onda | IA de inimigos e elites (comportamento `chefe`: Chefes, fatia vertical) | `ARENA_ENEMIES` | 3 do Limiar + ~~o chefe `anomalia_maior` (só como dado, com o comportamento `chefe` reservado, R8; ver `RegionDef`)~~ o `anomalia_maior` como `EnemyDef` de **encontro** do Veio Instável (`fauna.encontros` da `RegionDef veio_instavel`), `papel` `comum`, **não** chefe (emenda Alpha, 2026-11-24, revisão final) |
 | `EliteRules` (único) | o jogo | multiplicadores de Vida, dano, raio e resistência a empurrão; profundidade mínima; máximo de elites por onda; curva de chance | IA de inimigos e elites | `engine.ts` `ELITE_*` | 1 |
 | `LinearCurveDef` (sub-recurso) | curva linear de um dono (ex.: a chance de elite no `EliteRules`) | `x_min` (ativação, inclusiva), `base`, `slope`, `y_floor`, `y_cap` (F8); `y_floor ≤ y_cap` (V2) | o sistema que usa a curva (no MVP, IA de inimigos e elites) | constantes do dono (ex.: `engine.ts` `ELITE_*`) | — |
 | `BoonDef` | Tradição | id canônico `trad_*`, doutrina, chave de nome, chave de descrição, `efeitos[]`, `glifo`, `icone_ganho`, chave de texto do preço (com `{valor}`; da Tela de bênção) | Bênçãos (Tradições) | `traditions.ts` + `BOON_EFFECTS` | as 18 (escopo fechado no GDD de Bênçãos) |
@@ -108,7 +108,8 @@ dono declara o significado, os valores e as faixas na seção Tuning Knobs do se
 | `TelaBencaoTuning` | Tela de bênção e carta | 10 campos: `trava_confirmar_ms` (500; 500–800), `trava_troca_ms` (300; 200–500), `entrada_s` (0,45; 0,3–0,45), `anim_troca_s` (0,3; 0,15–0,4), `anim_confirmar_s` (0,6; 0,3–0,6), `foco_escala` (1,06; 1,03–1,10), `foco_sobe_px` (12; 6–16), `valor_nao_focada` (0,7; 0,6–0,8), `intervalo_cartas_px` (48; 32–64), `tremor_botao_ms` (80; 0–200) |
 | `FeedbackTuning` | Feedback de combate | 9 campos: `janela_soma_s` (0,3; 0,2–0,5), `teto_numeros` (6; 4–8), `limiar_degradacao` (0,90; 0,80–0,95), `limiar_retorno` (0,75; 0,60–0,85), `limiar_nivel2` (0,95; 0,92–0,99), `retorno_nivel2` (0,85; 0,70–0,90), `vozes_max_gancho` (4; 2–8), `vozes_max_total` (16; 8–32), `assenta_camara_s` (1,0; 0,5–2,0) |
 | `TelemetriaTuning` | Telemetria local | 5 campos: `max_bytes_sessao` (2 097 152; 262 144–16 777 216), `max_sessoes` (20; 5–100), `orcamento_linha_ms` (1,0; 0,2–5,0), `orcamento_passo_ms` (3,0; 1,0–8,0), `casas_decimais_duracao` (2; 1–3) |
-| `RunTuning` | Run e regiões | `camaras_jogaveis` por região (Limiar 6; 1 até o tamanho da região), `fragmentos_vitoria` (15; 0–35), `arma_padrao` (`lamina`; `lamina` ou `ressonancia`) |
+| `RunTuning` | Run e regiões | `camaras_jogaveis` por região (Limiar 6; 1 até o tamanho da região), `fragmentos_vitoria` (15; 0–35 — confirmado pela decisão 5 da revisão final, alvo de vitória 24–30 Fragmentos com a Economia F3-A), `arma_padrao` (`lamina`; `lamina` ou `ressonancia`) |
+| `UltimateTuning` (emenda Alpha, 2026-11-24, decisão 12) | Conteúdo (formato e dono dos dados); números propostos por Armas das Doutrinas; regra de quando dispara é do Selo e fluxo | uma linha por arma (`lamina`, `ressonancia`, `pactos` = Laço dos Pactos): `arma` (id de `WeaponDef`), `raio_px` (float; 120–400), `dano` (float; 20–200), `proj_qtd` (int; 0–18), `proj_vel_pxs` (float; 0 ou 300–600), `teto_dano_chefe_frac` (0,12; 0,05–0,20). Campos do Domínio (um por jogo): `mult_dominio` (1,15; 1,00–1,30), que entra como `mult` na F2 do Modificadores **antes** do `teto_multiplicador_dano`; `mult_vel_dominio` (1,18; 1,00–1,30), que o Movimento aplica na velocidade de andar; `bonus_crit_dominio` (0,15; 0–0,25); `duracao_dominio_s` (4,5; 3,0–6,0). Os 4 valores do Domínio vêm do `SealTuning` (Selo e fluxo R7) e passam a morar aqui; até a programação migrar, o validador avisa se os dois divergirem. Valores por arma: pendentes da proposta de Armas (inclui a linha do Laço); sem eles, a carga falha com erro V2. Pilar(es): Sensação de jogo, Qualidade técnica — Evidência de conclusão: catálogo carrega 3 linhas de `UltimateTuning` com 0 erros e o teste da F2 do Modificadores mostra o ×1,15 limitado pelo `teto_multiplicador_dano` |
 | `BencaosTuning` | Bênçãos (Tradições) | `tamanho_oferta` (3; 1–5), `trocas_iniciais` (0; 0–5), `raridade_bonus` (0; 0–1; reservado para a Provação). A `RarityTable` continua um tipo à parte, também de Bênçãos |
 | `VisualTuning` | Pipeline visual | os campos e as faixas seguras de "Faixas seguras do `VisualTuning`" (R12 do Pipeline): grading, profundidade, veio, telégrafo, tracejado, silhueta, oclusão, wipe, fade, `dt_max_apres`, `teto_drawcalls_passes` |
 | `ArmasTuning` | Armas das Doutrinas | `meta_paridade` (0,15; 0,05–0,30), `margem_fragil` (2; 0–5), `g_max_fragil` (3; 1–6), `periodos_trava` (2; 1–4), `f_esp_min` / `f_esp_max` (0,15 / 0,40; 0–1), `vel_media_min` / `vel_media_max` (360 / 400 px/s; dentro de 342–423) e `p_max` (4; 0–20) **só como alias**: o dono do `p_max` é Câmaras e ondas R3 (WV8 avisa se divergir da `RegionDef`) |
@@ -276,7 +277,7 @@ roda como teste automatizado no CI. As checagens são:
 | V2 | Valor dentro da faixa declarada pelo tipo, e regras entre campos da classe | `AttackDef lamina.ataque: recarga 0 (mín. > 0)` / `LinearCurveDef elite: y_floor 0,3 > y_cap 0,25` |
 | V3 | Id único dentro do tipo e no formato de R2, e tipo de efeito único dentro de uma definição | `BoonDef: id duplicado trad_veil_penumbra` |
 | V4 | Toda referência por id resolve (pool de inimigos, chefe, status, tipo de efeito, comportamento, forma, tipo de sala, tipo de recompensa); uma chave reservada (R8) resolve | `RegionDef limiar: inimigo inimigo_inexistente não existe` |
-| V5 | Cânone (só CI e debug): os ids e as doutrinas das Tradições batem com `assets/data/canon/` (a doutrina canônica passa pelo mapa de R2 antes de comparar), e o texto PT-BR da chave de nome de **toda** definição com nome canônico (Tradições, armas e seus Ataque/Especial, inimigos, chefes, regiões, melhorias) é o nome canônico | `BoonDef trad_blade_traco_unico: nome "Traço Único" ≠ canônico "O Traço Único"` / `WeaponDef pactos: nome "Laço dos Pactos" ≠ canônico "Besta do Vínculo"` |
+| V5 | Cânone (só CI e debug): os ids e as doutrinas das Tradições batem com `assets/data/canon/` (a doutrina canônica passa pelo mapa de R2 antes de comparar), e o texto PT-BR da chave de nome de **toda** definição com nome canônico (Tradições, armas e seus Ataque/Especial, inimigos, chefes, regiões, melhorias) é o nome canônico | `BoonDef trad_blade_traco_unico: nome "Traço Único" ≠ canônico "O Traço Único"` / ~~`WeaponDef pactos: nome "Laço dos Pactos" ≠ canônico "Besta do Vínculo"`~~ `WeaponDef pactos: nome "Besta do Vínculo" ≠ canônico "Laço dos Pactos"` (emenda Alpha, 2026-11-24) |
 | V6 | Toda chave de tradução existe na tabela PT-BR | `WeaponDef lamina: chave WEAPON_LAMINA_NAME sem texto` |
 | V7 | Toda arte referenciada existe, conferido por `ResourceLoader.exists`, **e** está dentro de `assets/art/export/`. `FileAccess.file_exists` não serve, porque a imagem de origem não vai para o export, só a importada | `BoonDef …: ícone não encontrado` / `…: ícone fora de assets/art/export/` |
 | V8 | Tabelas de peso: pesos ≥ 0 e soma > 0 | `RewardTable: todos os pesos 0` |
@@ -369,9 +370,14 @@ fábricas de dados de teste.
 **R11. Lista canônica.** `assets/data/canon/` guarda a cópia das 18 Tradições
 (id, doutrina, nome), dos nomes de inimigos, chefes e regiões, das armas e das
 melhorias, tirada **só de leitura** do repo Khaeros. Mudar essa lista é mudar o
-cânone: precisa de aprovação do CD (Lore Freeze). Para a arma de Pactos, a lista
+cânone: precisa de aprovação do CD (Lore Freeze). ~~Para a arma de Pactos, a lista
 guarda a adaptação aprovada em 2026-11-05 (Besta do Vínculo, com os nomes do
-`game-concept.md`), e não o "Laço dos Pactos" do modo web.
+`game-concept.md`), e não o "Laço dos Pactos" do modo web.~~ **(emenda Alpha,
+2026-11-24; decisão do usuário, Armas R2c)** Para a arma de Pactos vale o
+cânone: **"Laço dos Pactos"**, com Ataque *Chicote do Vínculo* e Especial
+*Círculo de Pacto*; a adaptação "Besta do Vínculo" (e *Virote*, *Chamado do
+Pacto* como Especial) sai da lista. As armas da fatia vertical usam os nomes
+do cânone **"Adagas do Véu"** e **"Escudo-Bastião"**.
 
 **R12. Impressão do catálogo.** Ao fim de toda carga com 0 erros (na
 inicialização e em cada recarga em debug), o carregador calcula uma **impressão
@@ -424,7 +430,7 @@ continua valendo onde não é citado aqui. Como antes, este GDD guarda só o for
 |---|---|---|---|---|---|
 | `CurseDef` | espécie de Maldição | id, chave de nome, `raridade` (`comum`, `refinado`, `raro`, `epico`, `primordial`), `vida_max`, `velocidade`, `raio_px`, ataque básico (forma, alcance, `dano_basico`, empurrão, `preparo_s` / `execucao_s` / `recuperacao_s`), `efeito_saida`, `efeito_entrada` (com `bonus_sinergia_pct`), passivas, efeito no Chamado, habilidade única, `chefe_origem_id` (só Primordial), `memorias[]` (chaves de texto; Vínculo F5) | Maldições (Vínculo para `memorias`) | nenhuma: valores nascem no GDD dono (OQ 4) | 4: `vulto_mudo`, `espreitador_da_fenda`, `baluarte_de_cinza`, `soberano_do_limiar` (`maldicoes.md` Catálogo) |
 | `BossPatternDef` (sub-recurso) | padrão de chefe, na lista `padroes` do `EnemyDef` | nome (chave), forma de telégrafo (`setor`, `retangulo`, `anel`, `circulo`), dimensões, `preparo_s`, `execucao_s`, `recarga_s`, dano e efeitos | Chefes | nenhuma | 4, no `EnemyDef soberano_do_limiar` (Chefes Tabela consolidada §2) |
-| `MaldicoesTuning` (único) | o jogo | 12 campos de `maldicoes.md` §Constantes 1 | Maldições | — | 1 |
+| `MaldicoesTuning` (único) | o jogo | ~~12~~ **13** campos de `maldicoes.md` §Constantes 1 (emenda Alpha, 2026-11-24: + `dano_chamado`, que sai do `AttackDef` do Especial) | Maldições | — | 1 |
 | `VinculoTuning` (único) | o jogo | campos da Tabela consolidada de `vinculo-e-pactos.md` | Vínculo e pactos | — | 1 |
 | `ChefesTuning` (único) | o jogo | 13 campos de `chefes.md` Tabela consolidada §1 | Chefes | — | 1 |
 
@@ -438,7 +444,7 @@ nomes e as faixas por campo (pedido em OQ 9). Os citados (`vida_max`,
 
 | Tipo | Dono | Campos (valor MVP; faixa de **carga** V2 → faixa de **design**, aviso do dono) |
 |---|---|---|
-| `MaldicoesTuning` | Maldições | `alcance_fio_px` (480; 180–960 e > `distancia_seguir_px` → 360–660), `distancia_seguir_px` (105; 45–240 → 75–150), `alcance_chamado_px` (420; 120–960 e ≤ `alcance_fio_px` → 240–480), `duracao_salto_s` (0,20; ≥ 1 passo → 0,10–0,30), `raio_chamado_px` (135; > 0 → 90–195), `raio_atracao_px` (210; > 0 e ≥ `raio_chamado_px` → 135–300), `duracao_imobilizar_s` (1,50; ≥ 1 passo → 0,75–2,50), `duracao_atracao_s` (3,00; ≥ 1 passo → 1,50–5,00), `recarga_troca_s` (4,00; ≥ 1 passo → 2,00–8,00), `recuperacao_exausta_s` (10,00; ≥ 1 passo → 6,00–16,00), `vida_retorno_frac` (0,50; (0, 1] → 0,25–0,75), `regen_reserva_frac_s` (0,05; ≥ 0 → 0,02–0,10). Aviso de design: ML6 (`maldicoes.md:447–460`) |
+| `MaldicoesTuning` | Maldições | `alcance_fio_px` (480; 180–960 e > `distancia_seguir_px` → 360–660), `distancia_seguir_px` (105; 45–240 → 75–150), `alcance_chamado_px` (420; 120–960 e ≤ `alcance_fio_px` → 240–480), `duracao_salto_s` (0,20; ≥ 1 passo → 0,10–0,30), `raio_chamado_px` (135; > 0 → 90–195), `raio_atracao_px` (210; > 0 e ≥ `raio_chamado_px` → 135–300), `duracao_imobilizar_s` (1,50; ≥ 1 passo → 0,75–2,50), `duracao_atracao_s` (3,00; ≥ 1 passo → 1,50–5,00), `recarga_troca_s` (4,00; ≥ 1 passo → 2,00–8,00), `recuperacao_exausta_s` (10,00; ≥ 1 passo → 6,00–16,00), `vida_retorno_frac` (0,50; (0, 1] → 0,25–0,75), `regen_reserva_frac_s` (0,05; ≥ 0 → 0,02–0,10), **`dano_chamado` (34; > 0 e ≤ 200 → 12–35; emenda Alpha, 2026-11-24, Maldições F4/R13)**. Aviso de design: ML6 (`maldicoes.md:447–460`) |
 | `VinculoTuning` | Vínculo e pactos | `especie_primeiro_pacto` (`vulto_mudo`), `chance_encontro` (0,6; 0,3–0,9), `pity_runs` (2; 1–4), `indices_encontro` ([1, 2]), `chance_nao_pactuada` (0,75; 0,5–1,0), `peso_raridade` (3/2/1/1; 1–6), `pontos_acuada` (5 pontos), `frac_vida_acuada` (1,2; 0,8–1,6), `encontros_para_consentir` (1/1/2/2/1; 1–3), `pts_camara`/`pts_abate`/`pts_tecnica`/`pts_vitoria` (2/1/1/8), `teto_abates_run`/`teto_tecnicas_run` (12/6), `pts_reafirmar`/`pts_reafirmar_chefe` (6/10), `limiares_nivel` ([20, 50, 90, 140]), `nivel_max` (5), `pontos_teto` (9 999), `bonus_vida` (0,05; 0–0,055), `mult_recuperacao` (0,90; 0,80–1,0), `bonus_dano_basico` (0,05; 0–0,12), `memorias_por_raridade` (1/2/3/4/4). Faixas de design em `vinculo-e-pactos.md:702–724`; os erros de carga são VP1–VP4 e VP8; o aviso de design é VP9 |
 | `ChefesTuning` | Chefes | `espera_inicial_chefe_s` (0,50; ≥ 1 passo → 0,25–1,00), `espera_entre_padroes_chefe_s` (0,25; ≥ 1 passo → 0,15–0,60), `limiar_furia_frac` (0,50; (0,10; 0,90) → 0,35–0,65), `fator_recarga_furia` (0,60; (0,20; 1,00] → 0,40–0,85), `mult_velocidade_furia` (1,15; [1,00; 2,00] → 1,00–1,35), `transicao_fase_s` (0,50; ≥ 1 passo → 0,30–1,00), `raio_pulso_furia_px` (240; > 0 → 150–360), `empurrao_pulso_furia_px` (120; ≥ 0 → 60–210), `raio_puxao_px` (420; > 225 → 300–600), `puxao_convergencia_px` (75; ≥ 0 → 45–120), `max_lacaios_vivos` (3; 1–6 → 1–4), `lacaios_por_convergencia` (2; 1–4 e ≤ `max_lacaios_vivos` → 1–3), `dist_spawn_lacaio_px` (135; ≥ 90 → 90–180). Aviso de design: CH7 (`chefes.md:353–367`) |
 | `HudTuning` (ampliado) | HUD | passa de 14 a **17 campos**: `pacto_tremor_px` (4; 0–8), `pacto_tremor_s` (0,15; 0,05–0,30), `pacto_intervalo_px` (12; 8–24) (`hud.md:359–361`) |
@@ -446,21 +452,27 @@ nomes e as faixas por campo (pedido em OQ 9). Os citados (`vida_max`,
 
 **Definições ampliadas.**
 
-- **`WeaponDef pactos`** (Besta do Vínculo) entra no MVP: valores em
-  `maldicoes.md:462` e em Armas (emenda). O MVP de `WeaponDef` passa a `lamina`,
-  `ressonancia`, `pactos`.
-- **`AttackDef`, forma `chamado`:** forma nova registrada pelo Combate (R3.1).
+- **`WeaponDef pactos`** (~~Besta do Vínculo~~ **Laço dos Pactos**, emenda
+  Alpha, 2026-11-24) entra no MVP: valores em Armas R2c (Ataque *Chicote do
+  Vínculo* `arco`; Especial *Círculo de Pacto* `circulo`). O MVP de `WeaponDef`
+  passa a `lamina`, `ressonancia`, `pactos`.
+- ~~**`AttackDef`, forma `chamado`:** forma nova registrada pelo Combate (R3.1).
   Sem params próprios de geometria: só `dano` e `recarga_s`; a geometria é do
   `MaldicoesTuning` (Armas, tabela de params por forma). Válida **só no slot
-  `especial`** (AV9, abaixo).
+  `especial`** (AV9, abaixo).~~ **(emenda Alpha, 2026-11-24)** A forma `chamado`
+  sai: o Chamado é efeito do Círculo (Combate R3.1) e o dano do pouso é
+  `MaldicoesTuning.dano_chamado`.
 - **`EnemyDef soberano_do_limiar`** (comportamento `chefe`, Vida 700, lista
   `padroes` com 4 `BossPatternDef`; `chefes.md:371–378`). O `EnemyDef` ganha o campo
   opcional `padroes` (obrigatório quando `comportamento = chefe` e o inimigo é
   chefe ativo de região: CH1).
 - **`RegionDef limiar`:** `chefe = soberano_do_limiar` (Chefes R2, CH1). O
-  `anomalia_maior` **continua no manifesto** como dado reservado da fatia vertical
+  `anomalia_maior` **continua no manifesto** ~~como dado reservado da fatia vertical
   (Chefes Overview), com `comportamento = chefe`; ele não é referenciado por região
-  no MVP, e nunca sai do catálogo (V9).
+  no MVP~~, e nunca sai do catálogo (V9). **(emenda Alpha, 2026-11-24, revisão final)**
+  No Alpha ele é `EnemyDef` de **encontro** do Veio Instável (`fauna.encontros` da
+  `RegionDef veio_instavel`), `papel` `comum`, comportamento da IA, sem `padroes` de
+  chefe. Não é chefe de reino; o chefe do Veio é o da tabela de Chefes.
 
 **R2-P. Identidade.** Tokens novos (Art Bible §8.2, snake_case ASCII):
 
@@ -470,12 +482,12 @@ nomes e as faixas por campo (pedido em OQ 9). Os citados (`vida_max`,
   `EnemyDef` não colide (unicidade dentro do tipo, R2), e é intencional: a forma
   hostil e a forma aliada da mesma Maldição-chefe (ML4: `chefe_origem_id =
   soberano_do_limiar`);
-- forma de ataque: `chamado`;
+- ~~forma de ataque: `chamado`;~~ (sai, emenda Alpha, 2026-11-24)
 - raridades de espécie: `comum`, `refinado`, `raro`, `epico`, `primordial` (lista
   fechada de Maldições R3; distinta da `RarityTable` de bênçãos, que é outro tipo).
 
 **Mapa cânone → Godot:** nada de Pactos é importado do cânone (OQ 4), então
-`CurseDef`, `BossPatternDef`, `soberano_do_limiar` e `chamado` **não têm linha** em
+`CurseDef`, `BossPatternDef` e `soberano_do_limiar` ~~e `chamado`~~ **não têm linha** em
 `mapa_ids.csv`, como os `trad_*` não passam pelo mapa. A importação não os toca; eles
 nascem à mão.
 
@@ -493,7 +505,9 @@ importante aqui.
 - **IA, comportamento `chefe`:** deixa de ser reservado (IA R21). A V4 resolve
   `chefe` como chave ativa; criar um inimigo `chefe` passa a ser válido. O texto da
   R8 sobre "reservada" segue valendo como regra geral de chaves reservadas.
-- **Combate, forma `chamado`:** chave nova da lista de formas (Combate R3.1).
+- ~~**Combate, forma `chamado`:** chave nova da lista de formas (Combate R3.1).~~
+  (emenda Alpha, 2026-11-24: a lista de formas volta a `arco`, `circulo`,
+  `projetil`, `avanco`.)
 - **Câmaras, tipo de sala `chefe`:** a Run (R3-P) monta o índice 6 do Limiar no
   MVP, o que exige o tipo de sala `chefe` ativo. O GDD de Câmaras ainda o declara
   reservado (Câmaras R1). **Contrato pedido a Câmaras e ondas:** tirar a marca de
@@ -519,11 +533,16 @@ importante aqui.
   - o nome PT-BR de cada `CurseDef` contra a lista canônica (R11-P): *Vulto Mudo*,
     *Espreitador da Fenda*, *Baluarte de Cinza*, *Soberano do Limiar*;
   - o nome do `EnemyDef soberano_do_limiar`: *Soberano do Limiar*;
-  - o nome do `WeaponDef pactos`: **"Besta do Vínculo"** (regra que já existia,
-    exemplo da tabela V5), e os do Ataque e Especial: *Virote* e *Chamado do Pacto*;
+  - ~~o nome do `WeaponDef pactos`: **"Besta do Vínculo"** (regra que já existia,
+    exemplo da tabela V5), e os do Ataque e Especial: *Virote* e *Chamado do Pacto*;~~
+    **(emenda Alpha, 2026-11-24)** o nome do `WeaponDef pactos`: **"Laço dos
+    Pactos"** (nome canônico; "Besta do Vínculo" passa a ser erro V5), e os do
+    Ataque e Especial: *Chicote do Vínculo* e *Círculo de Pacto*; nas armas da
+    fatia vertical, **"Adagas do Véu"** e **"Escudo-Bastião"**;
   - o termo de categoria **"Maldições"**: toda chave de texto de UI que nomeia as
     criaturas do pacto (grupo de chaves `CURSE_*` de categoria, lista do dono) tem
-    de usar "Maldição" / "Maldições", nunca "criatura" nem "Laço dos Pactos".
+    de usar "Maldição" / "Maldições", nunca "criatura" ~~nem "Laço dos Pactos"~~
+    (o Laço é a arma, não a categoria; emenda Alpha, 2026-11-24).
     Exemplo de erro: `CURSE_CATEGORY_NAME: "Criaturas" ≠ canônico "Maldições"`.
     **[a confirmar]** O prefixo de chave `CURSE_*` é proposta deste GDD; o dono das
     chaves (Localização / UX) pode trocá-lo.
@@ -540,7 +559,7 @@ regra de antes: condição, nível e texto no GDD dono; este GDD só hospeda.
 | VP | Vínculo e pactos | VP1 a VP4 e VP8 (erros: `limiares_nivel`; `especie_primeiro_pacto`; `indices_encontro`; chances, pesos e contagens; nenhuma espécie regular além da do primeiro pacto); VP5 a VP7 (avisos, **2ª passada**: ML5, ML8 e F5 com o vínculo); VP9 (aviso de faixa de design). Tabela em ~~`vinculo-e-pactos.md:726–738`~~ `vinculo-e-pactos.md:756–768` |
 | CH | Chefes | CH1 a CH3 (erros: 4 padrões e formas; passos ≥ 1 e `limiar_furia_frac`; lacaios e puxão); CH4 (aviso, cruzado com Telégrafos); CH5 e CH6 (avisos, **2ª passada**, cruzados com Armas/Combate e Pipeline/Câmaras); CH7 (aviso de faixa de design e velocidade na Fúria); **CH8 (aviso)**: `BossPatternDef.raio_secundario_px < 0`, ou `> 0` e `≤` o raio do próprio telégrafo, ou, no Padrão 3 (puxão), `raio_secundario_px ≠ raio_puxao_px`. Tabela em ~~`chefes.md:384–392`~~ `chefes.md:421–434` |
 | HU (ampliado) | HUD | **HU15** `pacto_tremor_px`, **HU16** `pacto_tremor_s`, **HU17** `pacto_intervalo_px` (erros, um por campo fora da faixa, no mesmo texto de HU1–HU14: `HudTuning: <campo> <valor> fora da faixa <min>–<max>`) |
-| AV (ampliado) | Armas das Doutrinas | **AV9 (erro de carga)**: forma `chamado` fora do slot `especial`, ou num `WeaponDef` cuja `doutrina` não é `pactos`; ou `chamado` com `multiplicadores_combo`, `status` ou `guarda_s` (`armas-das-doutrinas.md:784`). Os outros AV seguem avisos |
+| AV (ampliado) | Armas das Doutrinas | ~~**AV9 (erro de carga)**: forma `chamado` fora do slot `especial`, ou num `WeaponDef` cuja `doutrina` não é `pactos`; ou `chamado` com `multiplicadores_combo`, `status` ou `guarda_s` (`armas-das-doutrinas.md:784`).~~ **AV9 sai** (emenda Alpha, 2026-11-24: sem forma `chamado`; uma forma `chamado` num `AttackDef` passa a ser erro V4, chave não registrada). Os outros AV seguem avisos |
 | RN (ampliado) | Run e regiões | RN1 (erro): `arma_padrao` fora de {`lamina`, `ressonancia`, `pactos`}. **RN2 (erro)**: a última câmara jogável tem de ser `combate` **ou `chefe`**; `santuario` segue proibido. **RN3 (erro)**: `camaras_jogaveis` 0 ou > 7 (> tamanho da região), região sem câmara de combate jogável, ou pedido de montar índice `≥ camaras_jogaveis` (`run-e-regioes.md:454–456`) |
 
 Na tabela original de códigos, as linhas RN, AV e HU ficam como registro do estado
@@ -562,9 +581,183 @@ muda a impressão (R12), então a reprodução continua honesta.
 **R11-P. Lista canônica.** `assets/data/canon/` ganha os nomes das 4 espécies
 (id, raridade, nome), do chefe *Soberano do Limiar* e o termo de categoria
 "Maldições", como **adaptação aprovada** (decisão do usuário, 2026-11-15, brief do
-lote Pactos), do mesmo jeito que a Besta do Vínculo em 2026-11-05. **[a confirmar]**
+lote Pactos), ~~do mesmo jeito que a Besta do Vínculo em 2026-11-05~~ (a Besta
+do Vínculo sai da lista; a arma volta ao cânone "Laço dos Pactos", emenda Alpha,
+2026-11-24, R11). **[a confirmar]**
 A R11 pede aval do CD para mudar a lista (Lore Freeze); no modo Lean, a decisão do
 usuário vale como esse aval, mas o registro formal fica para o usuário confirmar.
+
+#### Emenda Alpha — 9 reinos em dados (emenda Alpha, 2026-11-22)
+
+O Alpha tem 9 reinos (proposta Alpha §9.3). Este bloco usa `reino_0` … `reino_8` e
+`chefe_reino_N` como **apelidos de design**; o id de dado de cada um está na R2-A. Os
+nomes foram aprovados pelo usuário em 2026-11-22
+(`design/narrative/proposta-nomes-9-reinos.md`; tabela em `chefes.md`, bloco da emenda
+Alpha). "Reino" na interface, "zona" na ficção.
+
+**R1-A. Tipos ampliados e novos.**
+
+| Tipo | O que é | Campos novos (unidade; faixa) | Dono dos números | Quantos no Alpha |
+|---|---|---|---|---|
+| `RegionDef` (ampliado) | reino | **(emenda Alpha, 2026-11-24, decisão 7) A lista de campos que vale é a "Tabela única da `RegionDef`" logo abaixo; o texto desta célula fica como registro.** ~~`ordem` (int; 0–8, único); `tier` (int; 1–3); `hp_mult` (float; 1,00–6,00) e `dmg_mult` (float; 1,00–3,00), donos `run-e-regioes.md` F2;~~ `fragmentos_chefe` (int; 1–3, Economia F3-A); `paleta` (id de `RegionPaletteDef`); `camera_zoom_sala` (float; 0,82–1,12, Câmera R13-A); `posicao_arvore` (Vector2; 0–1 em x e y); `conexoes` (Array de id de `RegionDef`; 0–2 itens); `mecanicas` (Array de id registrado, R8); `arena_chefe` (id de `ArenaDef`); `comuns` (3 ids de `EnemyDef`); `guarda` (1 id de `EnemyDef`); `modelos_sala` (ids de `RoomModelDef`); `camadas` (int; 5); chaves `nome`, `subtitulo`, `dica` | Run, Economia, Câmera, Pipeline | 9 |
+| `EnemyDef` (ampliado) | comum, guarda ou chefe | `papel` (`comum`, `guarda`, `chefe`); `padroes_ataque` (2–3 `EnemyPatternDef`, IA R23-A); `custo_onda` (~~int; 1–6~~ **float; 0,5–3,0**, classes enxame 1,0 / atirador 1,5 / pesado 2,0, Câmaras R6-A; emenda Alpha, 2026-11-24, decisão 8); `proj_kind` (id); chefe: `padroes` (4 `BossPatternDef`), `limiares_fase`, `estatico`, `vida_rel`, `pactuavel`, `pontos_fracos`, `espolios` (`chefes.md` R4-A a R11-A) | IA (comum/guarda), Chefes (chefe) | 27 comuns + 9 guardas + 9 chefes = 45 |
+| `EnemyPatternDef` (novo, sub-recurso) | padrão de ataque de comum ou guarda | chave de nome; `forma` (Telégrafos); `exec` (`golpe`, `investida`, `impacto_area`, `disparo`, `leque`, `rajada`, `teleporte`, `anel_proj`); `preparo_s` (0,40–1,20); `recarga_s` (0,50–2,50); `dano_mult` (0,70–1,40); `condicao` (`sempre`, `perto`, `longe`); `dist_condicao_px` (90–600) | IA | 2–3 por espécie |
+| `BossPatternDef` (ampliado) | padrão de chefe | `exec` (8 tipos, `chefes.md` R4-A); `dano_mult` (0,85–1,40); `proj_qtd` (0–18); `proj_vel_pxs` (300–600); `proj_raio_px` (10–18); `variante_f2` (dicionário restrito, CH11); `interage_arena` (id de mecânica ou vazio) | Chefes | 36 |
+| `ArenaDef` (novo) | arena do chefe | `forma` (`retangular`, `circular`, `costeira`, `verticalizada`, `caverna`); `largura_px`, `altura_px` (1 920–3 800 × 1 080–2 100; **exceção da Cena R6** ao limite de 2880×1620 das salas, só para `ArenaDef`, validada pela CA-A3/F9 da Cena — emenda Alpha, 2026-11-24, decisão 9; fora da faixa: erro V2); `margem_borda_px` (80); `spawn_jogador`, `spawn_chefe` (Vector2); `obstaculos` (círculos `{pos, raio}`); `zonas` (`{id, tipo, pos, raio, efeito}`); `mecanicas` (`{id, intervalo_s (0 = contínua; 2–12), preparo_s (≥ 0,60)}`); `fator_intervalo_f2` (0,60–1,00); `camera_zoom_arena` (0,82–1,12) | Chefes, Câmaras R14 | 9 |
+| `RoomModelDef` (novo) | modelo de sala | `tipo_sala` (registrado: ~~`combate`, `emboscada`, `combate_denso`, `altar_pacto`, `elite_guarda`, `santuario_cura`~~ **`combate`, `emboscada`, `santuario`, `combate_denso`, `altar_preco`, `elite_guarda`, `chefe`** — os 7 tipos da Câmaras R1-A; `santuario_cura` e `camara_chefe` são ids de **modelo**, não tipos; emenda Alpha, 2026-11-24); `largura_px`, `altura_px`; `obstaculos`; `pontos_spawn`; `slots_props`; `pacifica` (bool) | Câmaras (tarefas 25–29) | 7 |
+| `RegionPaletteDef` (novo) | paleta do reino | `lut` (caminho da LUT 32³); cores `fundo`, `chao`, `acento`, `borda`, `perigo`, `seguro`, `nevoa` (Color sRGB) | Pipeline visual R14-A | 9 |
+
+**Tabela única da `RegionDef` (emenda Alpha, 2026-11-24, decisão 7).** Superconjunto
+dos campos pedidos por Run, Câmaras, Economia, Câmera, Pipeline e Chefes. Run e Câmaras
+citam **estes nomes**; nenhum outro GDD define campo de `RegionDef`.
+
+| Campo | Tipo | Faixa / valor | Dono do significado |
+|---|---|---|---|
+| `id` | StringName | slug da decisão 6 (R2-A), estável | Conteúdo |
+| `ordem` | int | 0–8, único (GR1); era `profundidade` (decisão 10) | Run R10-A |
+| `conexoes` | Array de id de `RegionDef` | 0–2 itens (GR2, GR3, GR7) | Run R10-A |
+| `d` | int | 0–6, camada do grafo; na UI, "Profundidade" = `d + 1` (1–7) | Run R10-A |
+| `a` | int | −1 (seguro), 0 (sem irmão), +1 (arriscado) | Run R10-A |
+| `tier` | int | 1–3 (`t(r)`) | Run R10-A |
+| `hp_mult` | float | 1,00–6,00; **derivado** da Run F4-A (fonte única; vale também para o chefe, decisão 1); fora de 5% da F4-A: aviso RN5 | Run F4-A |
+| `dmg_mult` | float | 1,00–3,00; derivado da Run F4-A | Run F4-A |
+| `fragmentos_chefe` | int | 1–3 | Economia F3-A |
+| `arena_escala` | float | 0,85–1,00 (1,00) | Câmaras R2-A / F7-A |
+| `fauna` | dicionário | `comuns` (3 ids de `EnemyDef`), `guarda` (1 id, exclusivo, GR8), `encontros` (0–3 ids de `EnemyDef`, ex.: `anomalia_maior` no Veio) | IA R23-A, Câmaras R6-A |
+| `props` | Array de id | ≥ 2 tipos | Câmaras R5b-A |
+| `paleta` | id de `RegionPaletteDef` | 1 | Pipeline R14-A |
+| `mecanicas` | Array de id registrado | 0–3 (R8) | Chefes |
+| `chefe` | id de `EnemyDef` | 1, `papel` `chefe` (GR8) | Chefes |
+| `arena_chefe` | id de `ArenaDef` | 1 (GR8) | Chefes, Câmaras R14-A |
+| `modelos_sala` | ids de `RoomModelDef` | 1–7 | Câmaras R1-A |
+| `camadas` | int | 5 | Run R3-A |
+| `camera_zoom_sala` | float | 0,82–1,12 | Câmera R13-A |
+| `posicao_arvore` | Vector2 | 0–1 em x e y (GR11) | Run (árvore) |
+| chaves de texto | String | `REGION_<ID>_NAME`, `_SUBTITLE`, `_HINT` (R7-A) | Conteúdo |
+
+Os antigos `comuns` e `guarda` soltos passam a ficar dentro de `fauna`. GR8 lê
+`fauna.comuns` e `fauna.guarda`. Pilar(es): Qualidade técnica — Evidência de conclusão:
+a impressão do catálogo (R12) lista os 21 campos das 9 `RegionDef` sem erro, e Run e
+Câmaras não citam nenhum campo fora desta tabela.
+
+- O **guarda** é exclusivo: um id de guarda aparece em exatamente uma `RegionDef` e
+  nunca em `comuns` (GR8). Ele não entra no sorteio de elite das ondas; seus números já
+  são de elite e o `EliteRules` não é aplicado de novo (IA R23-A).
+- O código tem **36 espécies no total** (27 comuns + 9 guardas, `bioma_fauna.gd:6-67`),
+  não 36 + 9. Os 9 chefes são `EnemyDef` à parte.
+- Pilar(es): Qualidade técnica, Identidade — Evidência de conclusão: catálogo carrega os
+  9 reinos com 0 erros; impressão (R12) lista 45 `EnemyDef`, 9 `ArenaDef`, 7
+  `RoomModelDef`, 9 `RegionPaletteDef`.
+
+**R2-A. Ids dos reinos e o caso `veio` × `veio_instavel`.**
+- **`veio_instavel` é o id.** O cânone usa `BEIRA_VEIO_INSTAVEL` (repo Khaeros,
+  `packages/api/tests/expedition.test.ts:171`); o código usa `veio_instavel` em todo
+  lugar. Só a lista canônica do validador usa `veio` (`v5_nomes_canonicos.gd:93-96`).
+  ~~`&"veio": "Veio Instável"`~~ → `&"veio_instavel": "Veio Instável"` — contrato para
+  a programação (uma linha; sem mudar outros arquivos).
+- ~~`reino_0` = `limiar` (mantido). Os outros 7 mantêm o id atual do código; o nome
+  aprovado vem da chave de tradução. Trocar o id é opcional e, se for feito, numa só
+  passada com os assets (aba de Arte, tarefa 46):~~
+- **(emenda Alpha, 2026-11-24, decisão 6)** O id de cada reino é o **slug do nome
+  aprovado**, estável. Run, Save, Telemetria, Conteúdo e os GDDs de reino usam estes
+  ids. Os ids antigos do código viram **migração** na história de renomeação
+  (story-015): tabela `id_antigo → id` lida uma vez na carga do Save; no catálogo, id
+  antigo é erro V4. A coluna "Profundidade" é a da UI, `d + 1` (decisão 10); a coluna
+  antiga (`ordem + 1`, 1–9) fica riscada.
+
+  | Ordem | id (slug, vale) | id antigo do código (migração) | Nome aprovado | ~~Profundidade (ordem + 1)~~ | Profundidade na UI (`d + 1`) |
+  |---|---|---|---|---|---|
+  | 0 | `limiar_da_beira` | `limiar` | Limiar da Beira | ~~1~~ | 1 |
+  | 1 | `floresta_dos_sussurros` | `colina_raizes_profundas` | Floresta dos Sussurros | ~~2~~ | 2 |
+  | 2 | `veio_instavel` | `veio_instavel` (igual) | Veio Instável | ~~3~~ | 2 |
+  | 3 | `fornalha_morta` | `fosso_das_cinzas` | Fornalha Morta | ~~4~~ | 3 |
+  | 4 | `margem_alagada` | `costa_abissal` | Margem Alagada | ~~5~~ | 4 |
+  | 5 | `escarpas_suspensas` | `escarpas_copa_quebrada` | Escarpas Suspensas | ~~6~~ | 4 |
+  | 6 | `observatorio_despedacado` | `santuario_partido` | Observatório Despedaçado | ~~7~~ | 5 |
+  | 7 | `fendas_cinzentas` | `fendas_cinzentas` (igual) | Fendas Cinzentas | ~~8~~ | 6 |
+  | 8 | `garganta_da_beira` | `terras_baldias_subterraneas` | Garganta da Beira | ~~9~~ | 7 |
+
+  Onde este GDD ainda diz `RegionDef limiar` (R1-P, ACs do MVP), leia
+  `RegionDef limiar_da_beira`.
+
+- Fauna: ids do código, nomes aprovados ao lado na tabela da IA R23-A. `eco_perdido`,
+  `vulto_mudo`, `espreitador_da_fenda` e `baluarte_de_cinza` já estão na lista canônica.
+- **Patamar e Profundidade (decisão do usuário, 2026-11-22).** Ranks em letra (`D`,
+  `C+`, `A+`, `S-`, `S`, `Cataclísmico`) e `nivel_recomendado` saem do dado e do texto
+  (`arvore_dos_reinos.gd:56-188`, `catalogo_mapas_bosses.gd:144-145` e equivalentes —
+  contrato para a programação). Campos: ~~`RegionDef.profundidade` (int 1–9, **derivado**
+  `= ordem + 1`, não gravado; aviso se um dado tentar gravar)~~ **(emenda Alpha,
+  2026-11-24, decisão 10)** o campo `RegionDef.profundidade` **vira `ordem`** (int 0–8,
+  gravado, GR1); "Profundidade" existe só na UI, `= d + 1` (1–7), calculada, nunca
+  gravada (um dado com chave `profundidade` dá aviso e é ignorado); e `EnemyDef.patamar` (int
+  1–4; chefe = 4, "Chefe de Zona"). "Grau" fica só para os Portadores.
+
+**R7-A. Textos em chaves.** Toda string de reino, espécie, chefe, padrão, mecânica,
+zona e espólio vira chave: `REGION_<ID>_NAME|SUBTITLE|HINT`, `ENEMY_<ID>_NAME`,
+`BOSS_PATTERN_<CHEFE>_<PADRAO>_NAME`, `ARENA_MECH_<ID>_NAME|DESC`, `LOOT_<ID>_NAME|DESC`.
+- Hoje os catálogos guardam texto em português literal (`catalogo_mapas_bosses.gd`,
+  `bioma_fauna.gd:31-66`, `arvore_dos_reinos.gd:55-197`, `padroes_de_chefe.gd`): erro
+  V5 quando passarem pelo validador — contrato para a programação.
+- A tradução PT-BR recebe os nomes aprovados em 2026-11-22. Até a linha de cânone ser
+  registrada no repo Khaeros (tarefa 47), a lista canônica (R11) marca os nomes novos
+  como `Under Review`. Trocar um nome não muda nenhum dado.
+
+**R9-A. Validação do grafo de reinos (prefixo `GR`).**
+
+| Código | Nível | Condição |
+|---|---|---|
+| GR1 | erro | `ordem` repetida ou fora de `0..N−1` |
+| GR2 | erro | conexão para id que não existe |
+| GR3 | erro | conexão de `ordem` maior para menor ou igual (garante grafo acíclico sem busca) |
+| GR4 | erro | mais de uma raiz (nó sem entrada) ou raiz ≠ `ordem 0` |
+| GR5 | erro | mais de uma folha (nó sem saída); a folha é o reino final (Run R4-P) |
+| GR6 | erro | nó não alcançável da raiz, ou que não alcança a folha |
+| GR7 | erro | `len(conexoes) > 2` |
+| GR8 | erro | reino sem `chefe`, `arena_chefe`, `guarda` ou 3 `comuns`; guarda repetido em 2 reinos ou listado em `comuns` |
+| GR9 | aviso | ao longo de uma aresta, `tier`, `hp_mult` ou `dmg_mult` diminui |
+| GR10 | aviso | rotas da raiz à folha com comprimentos diferentes (hoje todas têm 7) |
+| GR11 | aviso | `posicao_arvore` fora de `[0,1]²` ou dois nós a menos de 0,05 |
+| GR12 | ~~aviso~~ **erro** (emenda Alpha, 2026-11-24, decisão 11) | dois reinos com a mesma cor `acento` na `RegionPaletteDef` (hoje `reino_2` e `reino_8`: `#E0259C`; Pipeline R14-A). Casa com o Pipeline PV-A2: `#E0259C` é cor reservada; em paleta ou entidade aliada é erro de carga |
+
+**F9. Rotas do grafo (`realm_route_count`).**
+
+`rotas(v) = 1` se `v` é a folha; senão `rotas(v) = Σ_{w ∈ conexoes(v)} rotas(w)` ;
+`n_rotas = rotas(raiz)`
+
+| Símbolo | Tipo | Faixa | Descrição |
+|---|---|---|---|
+| `conexoes(v)` | lista | 0–2 ids | saídas do reino `v` |
+| `rotas(v)` | int | ≥ 1 | rotas de `v` até a folha |
+| `n_rotas` | int | 1–2^(N−2) | rotas distintas de uma run |
+
+**Saída:** com GR7 e GR6, `n_rotas ≥ 1` e `≤ 2^(N−2)`. **Exemplo** (grafo do código,
+`arvore_dos_reinos.gd:62-194`): `rotas(8)=1`, `rotas(7)=1`, `rotas(6)=1`,
+`rotas(4)=rotas(5)=1`, `rotas(3)=2`, `rotas(1)=rotas(2)=2`, `rotas(0)=4`. A impressão do
+catálogo (R12) mostra `n_rotas = 4`; a Economia F3-A usa as 4.
+
+**Edge cases (emenda Alpha).**
+- **Reino sem mecânica de arena:** carrega; sai o aviso CH10 de Chefes (não GR).
+- **Id provisório trocado depois da tarefa 46:** referência velha vira erro V4 na
+  carga; nenhuma troca parcial passa.
+
+**Critérios novos (emenda Alpha, 2026-11-22).**
+- **AC-61 [L]** GR1–GR8: **GIVEN** 8 grafos de teste, cada um quebrando uma regra,
+  **WHEN** a carga roda, **THEN** sai o erro certo em cada um e o catálogo não carrega.
+- **AC-62 [L]** F9: **GIVEN** o grafo de fábrica, **WHEN** a impressão roda, **THEN**
+  `n_rotas = 4` e cada rota tem 7 reinos.
+- **AC-63 [L]** GR12: ~~**GIVEN** as paletas de fábrica, **WHEN** a carga roda, **THEN**
+  sai 1 aviso GR12 (`reino_2` × `reino_8`) até a Arte trocar a cor.~~ **(emenda Alpha,
+  2026-11-24, decisão 11)** **GIVEN** uma fixture com duas `RegionPaletteDef` de mesmo
+  `acento`, **WHEN** a carga roda, **THEN** sai 1 erro GR12 citando os 2 ids e o catálogo
+  não carrega. **AND GIVEN** as paletas de fábrica depois da troca de cor da Arte, **THEN**
+  0 erros GR12 e 0 erros PV-A2. Até a troca, as paletas de fábrica falham a carga (é o
+  bloqueio pretendido).
+- **AC-64 [L]** R2-A: **GIVEN** a lista canônica emendada, **WHEN** V5 confere o
+  `RegionDef veio_instavel`, **THEN** não há erro; com a chave `veio`, sai erro V4.
+- **AC-65 [L]** R1-A: **GIVEN** um `EnemyDef` comum com 1 só `EnemyPatternDef`,
+  **WHEN** carrega, **THEN** sai erro IA (R23-A).
+- **AC-66 [L]** R7-A: **GIVEN** um `RegionDef` com nome literal em vez de chave,
+  **WHEN** carrega, **THEN** sai erro V5.
 
 ### States and Transitions
 
@@ -619,7 +812,7 @@ Não há transição durante a run: o catálogo nunca muda no meio de uma run.
 | Chefes (MVP) | `EnemyDef soberano_do_limiar` com `padroes` (`BossPatternDef`), `ChefesTuning`; erros CH1–CH3, avisos CH4–CH7 | — | Chefes |
 | IA de inimigos e elites | `chefe` como comportamento **ativo** (R8-P) | — | IA |
 | Câmaras e ondas | tipo de sala `chefe` (contrato pedido: deixar de ser reservado) | — | Câmaras |
-| Combate núcleo | forma `chamado` (só no slot Especial, AV9) | registro da forma `chamado` | Combate |
+| Combate núcleo | ~~forma `chamado` (só no slot Especial, AV9)~~ (sai, emenda Alpha, 2026-11-24) | ~~registro da forma `chamado`~~ | Combate |
 | Armas das Doutrinas | `WeaponDef pactos`; AV9 como erro de carga | — | Armas |
 | Run e regiões | `RunTuning` com `camaras_jogaveis` 7 e `arma_padrao` aceitando `pactos`; RN1–RN3 na forma emendada | — | Run |
 | Modificadores e atributos | lista do portador da Maldição para a V4 ampliada (fonte `vinculo:<curse_id>`) | lista de atributos do portador | Modificadores |
@@ -1336,7 +1529,8 @@ Os consumidores estão em Dependencies.
 - **AC-40 [L]** V5 ampliada: **GIVEN** uma `BoonDef` com `doutrina = lamina` e
   canônica `BLADE` **THEN** passa, e com `ressonancia` é erro V5 **AND** um
   `EnemyDef eco_perdido` com nome "Eco perdido" é erro V5 **AND** um
-  `WeaponDef pactos` com nome "Laço dos Pactos" é erro V5.
+  `WeaponDef pactos` com nome ~~"Laço dos Pactos"~~ "Besta do Vínculo" é erro V5
+  e com "Laço dos Pactos" passa (emenda Alpha, 2026-11-24).
 - **AC-45 [I]** CSV: **GIVEN** `assets/data/canon/` **WHEN** o projeto importa
   (`godot --headless --import`) **THEN** nenhum `.translation` sai dessa pasta,
   e todo `.csv` ali tem `importer="keep"`.
@@ -1374,12 +1568,17 @@ Os consumidores estão em Dependencies.
   carrega sem erro **AND** `pacto_tremor_px = 9` gera HU15, `pacto_tremor_s = 0,04`
   gera HU16 e `pacto_intervalo_px = 30` gera HU17, cada um com o texto
   `HudTuning: <campo> <valor> fora da faixa <min>–<max>`.
-- **AC-56 [L] Forma `chamado` e AV9.** **GIVEN** FA-T de Armas **WHEN** (a) o
+- **AC-56 [L] Sem forma `chamado` (emenda Alpha, 2026-11-24).** **GIVEN** FA-L
+  de Armas **WHEN** (a) a `WeaponDef pactos` de fábrica carrega e (b) um
+  `AttackDef` de teste tem forma `chamado` **THEN** (a) passa sem erro, com
+  Ataque `arco` e Especial `circulo`, e o `MaldicoesTuning` traz `dano_chamado`
+  34; (b) dá 1 erro V4 (forma não registrada) e a run não começa.
+- ~~**AC-56 [L] Forma `chamado` e AV9.** **GIVEN** FA-T de Armas **WHEN** (a) o
   Especial da `lamina` tem forma `chamado`, (b) o Ataque de `pactos` tem forma
   `chamado`, (c) o Especial de `pactos` tem `chamado` com `status` **THEN** cada
   caso dá 1 erro AV9 e a run não começa **AND** a `WeaponDef pactos` de fábrica
   (Especial `chamado`, sem combo, status nem guarda) passa sem erro e a V4 resolve
-  `chamado` como forma registrada (casa com AC-AR-50).
+  `chamado` como forma registrada (casa com AC-AR-50).~~
 - **AC-57 [L] Run emendada.** **GIVEN** `RunTuning` com `arma_padrao = pactos`
   **THEN** passa **AND** `camaras_jogaveis = 7` com a última câmara `chefe` passa
   **AND** `camaras_jogaveis = 8` dá RN3 **AND** última jogável `santuario` dá RN2
@@ -1394,7 +1593,7 @@ Os consumidores estão em Dependencies.
   citando o atributo (casa com Modificadores AC-38).
 - **AC-60 [L] V5 e V9 de Pactos.** **GIVEN** a lista canônica emendada (R11-P)
   **WHEN** a V5 roda (CI/debug) **THEN** `CurseDef vulto_mudo` com nome "Vulto
-  mudo" é erro V5, `WeaponDef pactos` com "Laço dos Pactos" é erro V5 e uma chave de
+  mudo" é erro V5, `WeaponDef pactos` com ~~"Laço dos Pactos"~~ "Besta do Vínculo" é erro V5 (emenda Alpha, 2026-11-24) e uma chave de
   categoria com "Criaturas" no lugar de "Maldições" é erro V5 **AND** com
   `ids_registrados.csv` sem a linha (`curse`, `baluarte_de_cinza`) sai erro V9
   **AND** os 4 `CurseDef` saem de "listar" na ordem do manifesto.
@@ -1424,7 +1623,7 @@ AC-12, AC-39, AC-47 e AC-48. A 2ª passada do cross-review
 | 1 | Qual API de String do Godot 4.7 faz normalização NFC (V5)? Não está em `docs/engine-reference/`. Plano B: o script de importação grava tudo já em NFC e a V5 compara sem normalizar. | godot-specialist | Antes da primeira story deste sistema (após instalar o 4.7.2) |
 | 2 | `Dictionary` tipado em `@export` (4.4+): o Inspector edita bem? Afeta a forma das tabelas de regras e de pesos, e os `params` do `EffectDef`. | godot-specialist | Idem |
 | 3 | Qual é a máquina mínima para o orçamento de AC-38? | technical-director | Antes de `/gate-check technical-setup` |
-| 4 | Pactos: o cânone ainda tem o "Laço dos Pactos". A Besta do Vínculo e a criatura do pacto não têm valores, então nada de Pactos é importado do cânone; os valores nascem no GDD dono. | game-designer | GDDs Armas das Doutrinas / Criatura do pacto (Alpha) |
+| 4 | Pactos: o cânone ainda tem o "Laço dos Pactos". ~~A Besta do Vínculo e a criatura do pacto não têm valores, então nada de Pactos é importado do cânone;~~ O Laço dos Pactos volta a ser a arma (emenda Alpha, 2026-11-24, R11): o nome vem do cânone, mas os números do `WeaponDef pactos` e das Maldições nascem no GDD dono (Armas R2c, Maldições), não do modo web; os valores nascem no GDD dono. | game-designer | GDDs Armas das Doutrinas / Criatura do pacto (Alpha) |
 | 5 | Formato das definições de fala e de fragmentos de lore | narrative-director | GDD Diálogo e lore (fatia vertical) |
 | 6 | Mecanismo de injeção (Autoload só de leitura, nó raiz ou `RefCounted`) e o relator de erros | technical-director | ADR, via `/architecture-decision`, antes de `/create-architecture` |
 | 8 | **Decidido (2026-11-13):** o Conteúdo tem os dois níveis (erro bloqueia; aviso só registra) e hospeda o validador; as regras cruzadas (MV1, PV5, WV2–WV5, WV8) rodam aqui, na segunda passada (R9) | Conteúdo / Movimento OQ3 | — |

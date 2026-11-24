@@ -3,7 +3,7 @@
 > **Status**: Approved
 > **Status anterior**: Approved (`/design-review` 2026-11-08, lean: NEEDS REVISION, 6 bloqueantes revisados; re-review independente 2026-11-08: **APPROVED**, 0 bloqueantes, 4 recomendadas aplicadas na mesma data, com o pedido `deslocar(v)`)
 > **Author**: usuário + Claude (design-system, modo Lean)
-> **Last Updated**: 2026-11-18 (AC-59, preâmbulo de ACs e OQ 1 fechada com limite IEEE-754 binary64 / `ADR-0009` `EX-0009-1`); 2026-11-08
+> **Last Updated**: 2026-11-24 (revisão final: `mult_vel_dominio` 1,18 na F1 durante o Domínio, decisão 12; AC-60); 2026-11-18 (AC-59, preâmbulo de ACs e OQ 1 fechada com limite IEEE-754 binary64 / `ADR-0009` `EX-0009-1`); 2026-11-08
 > **Last Verified**: 2026-11-08
 > **Implements Pillar**: P3 *Reflexo que se lê* ("a esquiva com invulnerabilidade sempre responde")
 > **Creative Director Review (CD-GDD-ALIGN)**: pulada (modo Lean)
@@ -356,6 +356,13 @@ The walk_speed formula is defined as:
 posição em float.
 **Example:** Lâmina 4,3 × 60 × 1,5 = 387 px/s → 6,45 px/passo. Com +12%:
 433,44 px/s. Analógico 0,5 em recuperação: 387 × 0,5 × 0,45 = 87,075 px/s.
+
+**Emenda Alpha (2026-11-24; decisão 12 da revisão final): Domínio.** Enquanto o
+Domínio da Ultimate está ativo (Selo e Fluxo R2b), `v_andar = valor(velocidade) ×
+min(1, |mover|) × f_rec × mult_vel_dominio`, com `mult_vel_dominio` = 1,18
+(`SealTuning`, faixa 1,00–1,30); fora do Domínio vale 1. Não muda a esquiva (F2)
+nem a recarga (F3). Ex.: Lâmina 387 → 456,66 px/s.
+Pilar(es): Sensação de jogo — Evidência de conclusão: AC-60 em gdUnit.
 
 ### F2. Esquiva: passos e distância
 
@@ -1445,6 +1452,11 @@ maior risco estão nos blocos C, D, E, F e G. Lacunas assumidas:
 - **Promessa do P3 com o Combate real:** AC-56, que roda com o Combate real.
 - **Comportamento nos extremos do MV4** (vão mínimo entre obstáculos): é do GDD
   de Câmaras.
+
+- **AC-60 (F1, Domínio; emenda Alpha, 2026-11-24):** GIVEN a Lâmina (387 px/s),
+  `mover` cheio e o Domínio ativo, WHEN o jogador anda 1 passo, THEN desloca
+  7,611 px (456,66 / 60); a distância da esquiva não muda; após `dominio_fim`,
+  6,45 px por passo.
 
 ## Open Questions
 

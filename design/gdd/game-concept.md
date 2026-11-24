@@ -2,6 +2,7 @@
 
 > **Status**: Approved (v1.1 — v1.0 aprovado pelo Creative Director em 2026-11-05; emenda Pactos v1.1 aprovada pelo usuário em 2026-11-16). Pendências 3–7 da §13 seguem abertas para a Fatia Vertical.
 > **Nota de versão v1.1 (emenda Pactos, 2026-11-15, aprovada pelo usuário em 2026-11-16):** Pactos entra no MVP como 3ª Doutrina, com a Besta do Vínculo e as **Maldições** (`maldicoes.md`); o chefe do Limiar no MVP passa a ser a Maldição-chefe **Soberano do Limiar** (`chefes.md`). Emendas em §4, §5, §6, §12 e §13; o resto do documento não mudou.
+> **Nota (emenda Alpha, 2026-11-24; decisão do usuário de 2026-11-23):** a arma da Pactos é o **Laço dos Pactos** (chicote do cânone), que reverte a adaptação de 2026-11-05 (Besta do Vínculo / Virote). Emendas em §4, §6, §12 e §13; Batráquio Colossal = Anomalia Maior como encontro do Veio; chefe do Limiar = Soberano do Limiar. Revisão final (2026-11-24): §4 e glossário passam de 2 regiões de 7 câmaras para os 9 reinos do Alpha ("reino" na UI, "zona" na ficção). Last Updated: 2026-11-24.
 > **Data:** 2026-11-05 · **Engine:** Godot 4.7 / GDScript (ver `project.yaml`)
 > **Fonte da verdade do universo:** `C:\Users\lucas\Desktop\Khaeros` (repo Khaeros).
 > Este documento **traduz** o cânone para o jogo novo; nunca reescreve o cânone.
@@ -104,13 +105,35 @@ Campus (hub) ─► Rito/escolha de arma ─► Run na Beira ─► morte ou vit
 ```
 
 **Run** ([ADAPTAÇÃO] de `arenaContent.ts` `ARENA_REGIONS`):
-1. **Limiar da Beira** — 7 câmaras (combate ×3, Santuário, combate ×2, chefe **Anomalia Maior** (substituído pela emenda Pactos: no MVP o chefe do Limiar é o Soberano do Limiar, ver "Chefe do Limiar no MVP" abaixo)).
-2. **Veio Instável** — 7 câmaras (combate ×2, Santuário, combate ×3, chefe **Guardião do Rito**).
+1. ~~**Limiar da Beira** — 7 câmaras (combate ×3, Santuário, combate ×2, chefe **Anomalia Maior** (substituído pela emenda Pactos: no MVP o chefe do Limiar é o Soberano do Limiar, ver "Chefe do Limiar no MVP" abaixo)).~~
+2. ~~**Veio Instável** — 7 câmaras (combate ×2, Santuário, combate ×3, chefe **Guardião do Rito**).~~
+
+**Run do Alpha — 9 reinos (emenda Alpha, 2026-11-24).** A run desce uma árvore de 9
+reinos, cada um com chefe próprio (nomes aprovados pelo usuário em 2026-11-22,
+`design/narrative/proposta-nomes-9-reinos.md` §1–§2). **"Reino" é rótulo de interface e
+de produção; no texto in-world (códex, falas, gravuras) o termo é "zona".** Estrutura de
+salas, ramos e multiplicadores: `run-e-regioes.md`; chefes: `chefes.md`.
+
+| Ordem | Reino (UI) | id | Chefe |
+|---|---|---|---|
+| 0 | Limiar da Beira | `limiar_da_beira` | Soberano do Limiar (título da Anomalia Maior) |
+| 1 | Floresta dos Sussurros | `floresta_dos_sussurros` | Devorador de Sussurros |
+| 2 | Veio Instável | `veio_instavel` | Guardião do Rito |
+| 3 | Fornalha Morta | `fornalha_morta` | Colosso de Cinza |
+| 4 | Margem Alagada | `margem_alagada` | Serpente da Maré Errante |
+| 5 | Escarpas Suspensas | `escarpas_suspensas` | Vigia das Escarpas |
+| 6 | Observatório Despedaçado | `observatorio_despedacado` | Credor da Fenda |
+| 7 | Fendas Cinzentas | `fendas_cinzentas` | Quebra-Grilhões |
+| 8 | Garganta da Beira | `garganta_da_beira` | Pesadelo da Garganta |
+
+A *Anomalia Maior* do cânone é o título do Soberano do Limiar; o id `anomalia_maior`
+vira encontro do Veio Instável (Batráquio Colossal), não chefe.
 
 **Escopo do MVP (emenda Pactos, 2026-11-15):**
-- **Doutrinas jogáveis:** 3 — Lâmina, Ressonância e **Pactos** (Besta do Vínculo + Maldições). A paridade de TTK das três está em `maldicoes.md` F6 (Pactos `10,47–10,53 s`, Lâmina `10,53 s`, Ressonância `10,45 s`).
+- **Doutrinas jogáveis:** 3 — Lâmina, Ressonância e **Pactos** (~~Besta do Vínculo~~ **Laço dos Pactos**, emenda Alpha 2026-11-24, + Maldições; paridade atual em `armas-das-doutrinas.md` F7-A: piso `4,09%`, teto `2,62%`). A paridade de TTK das três está em `maldicoes.md` F6 (Pactos `10,47–10,53 s`, Lâmina `10,53 s`, Ressonância `10,45 s`).
 - **Maldições:** 3 espécies de encontro (Vulto Mudo Comum, Espreitador da Fenda Refinado, Baluarte de Cinza Raro) + o Soberano do Limiar Primordial (`maldicoes.md` §Catálogo). O jogador leva 2 por expedição (uma em campo, outra na reserva).
-- **Chefe do Limiar no MVP:** a Maldição-chefe **Soberano do Limiar** na 7ª câmara (`chefes.md` Overview). O cânone e a lista acima dizem **Anomalia Maior**; no MVP ela não entra. A Anomalia Maior fica reservada no manifesto para a Fatia Vertical (`chefes.md` Overview e OQ3). O Guardião do Rito (Veio) segue reservado para o Alpha.
+- ~~**Chefe do Limiar no MVP:** a Maldição-chefe **Soberano do Limiar** na 7ª câmara (`chefes.md` Overview). O cânone e a lista acima dizem **Anomalia Maior**; no MVP ela não entra. A Anomalia Maior fica reservada no manifesto para a Fatia Vertical (`chefes.md` Overview e OQ3). O Guardião do Rito (Veio) segue reservado para o Alpha.~~
+  **(emenda Alpha, 2026-11-24):** o chefe do Limiar é o **Soberano do Limiar**, título da **Anomalia Maior** (decisão do usuário de 2026-11-22). O **Guardião do Rito** é o chefe do Veio Instável no Alpha (`chefes.md` R5-A). A arte em forma de sapo da Anomalia Maior virou um encontro do Veio, não chefe. Pactuáveis: chefes dos reinos 0, 2 e 5.
 - **Pacto ou derrota:** só quem jurou Pactos escolhe. O chefe Subjugado pode ser pactuado (0 Fragmentos do chefe) ou exorcizado (+6) (`chefes.md` F6).
 
 **Câmara:** porta fecha → ondas de inimigos → câmara limpa → recompensa
@@ -161,7 +184,19 @@ armadura pesada — luta **de longe** enquanto a criatura do pacto luta por ele.
 | **Véu** | ocultação, ação indireta | Adagas do Véu | Estocadas rápidas com Sangramento / Leque de Lâminas | [CÂNONE] |
 | **Ressonância** | risco calculado perto do limite | Foco Ressonante (cajado/foco) | Pulso à distância / Onda de Ressonância | [CÂNONE] |
 | **Transmutação** | adaptação, nada se desperdiça | Cálice da Transmutação | Gota Corrosiva (Queimadura) / Transmutar à distância | [CÂNONE] |
-| **Pactos** | vínculo, o fardo nunca é carregado sozinho | **Besta do Vínculo** (arma de longo alcance) + **Maldições** que lutam corpo a corpo (antes: "criatura do pacto") | Virote à distância / **Chamado do Pacto** (a Maldição em campo avança, segura e atrai inimigos) | **[ADAPTAÇÃO — aprovada 2026-11-05]** — substitui o "Laço dos Pactos" (chicote) do modo web. **MVP** (emenda Pactos, 2026-11-15) |
+| ~~**Pactos**~~ | ~~vínculo, o fardo nunca é carregado sozinho~~ | ~~**Besta do Vínculo** (arma de longo alcance) + **Maldições** que lutam corpo a corpo (antes: "criatura do pacto")~~ | ~~Virote à distância / **Chamado do Pacto** (a Maldição em campo avança, segura e atrai inimigos)~~ | ~~**[ADAPTAÇÃO — aprovada 2026-11-05]** — substitui o "Laço dos Pactos" (chicote) do modo web. **MVP** (emenda Pactos, 2026-11-15)~~ |
+| **Pactos** (emenda Alpha, 2026-11-24) | vínculo, o fardo nunca é carregado sozinho | **Laço dos Pactos** (chicote) + **Maldições** que lutam ao lado | **Chicote do Vínculo** em arco, perto, que marca o alvo da Maldição / **Círculo de Pacto** em volta do Iniciado, que dispara o **Chamado do Pacto** (a Maldição salta para o lado dele, segura e atrai) | **[CÂNONE]** `arenaContent.ts:67–74` — decisão do usuário de 2026-11-23, que **reverte a adaptação de 2026-11-05**. **MVP** (`armas-das-doutrinas.md` R2c) |
+
+**Pactos com o Laço (emenda Alpha, 2026-11-24; decisão do usuário de
+2026-11-23).** A arma da Pactos volta ao cânone: o **Laço dos Pactos**. A
+~~Besta do Vínculo~~, o ~~Virote~~ e o Chamado como ~~Especial mirado~~ saem. O
+Iniciado luta **perto, em dupla**: o Chicote marca o alvo da Maldição (marca do
+Laço, `maldicoes.md` R4); o Círculo abre a roda e chama a Maldição para o lado
+dele (`maldicoes.md` R13). Divisão ~55% arma / ~45% Maldição; paridade de TTK
+`4,09%` no piso e `2,62%` no teto, meta `±5%` (`armas-das-doutrinas.md` F7-A).
+Cura por acerto do cânone não herdada [a confirmar]. O exemplo do CD acima ("luta
+de longe") fica como ~~registro~~: a dupla agora divide a mesma roda, e o "fardo
+nunca carregado sozinho" passa a ser literal no espaço.
 
 **Pactos no MVP (emenda Pactos, 2026-11-15).** A "criatura do pacto" agora tem
 nome e sistema: as **Maldições** (`maldicoes.md` Overview). São resíduos de
@@ -172,11 +207,14 @@ sozinha quando a de campo fica Exausta. O jogador age sobre ela só por pedidos
 (Chamado, Troca), porque o vínculo é "consentido, não comandado". O pacto nasce
 num **encontro especial**: uma Maldição acuada que o jogador protege das
 Anomalias, sem derrotá-la, e que consente. Pactos e vínculo são salvos entre
-sessões (`vinculo-e-pactos.md`, `save-e-perfil.md`). Números da Besta: Virote
+sessões (`vinculo-e-pactos.md`, `save-e-perfil.md`). ~~Números da Besta: Virote
 `10` de dano a cada `0,25 s` (`40 DPS`), Chamado `17` de dano com recarga
-`2,0 s` (`maldicoes.md` §Constantes).
+`2,0 s` (`maldicoes.md` §Constantes).~~ **(emenda Alpha, 2026-11-24)** Números do
+Laço: Chicote `12` a cada `0,333 s`, Círculo `16` a cada `2,0 s` (`36,67 DPS` da
+arma com hitstop), Chamado `34` no pouso (`armas-das-doutrinas.md` R2c, F7-A).
 
-**Por que Pactos muda:** o "Laço dos Pactos" atual é um chicote corpo a corpo
+**~~Por que Pactos muda~~ (registro da adaptação de 2026-11-05, revertida em
+2026-11-23):** o "Laço dos Pactos" atual é um chicote corpo a corpo
 que cura. A nova versão segue a decisão do CD **e** o cânone dos romances: Serel,
 dos Pactos, tem vínculo com a **Sombra Muda**, uma Anomalia resgatada que age com
 ela (Vol. I/II). A criatura do pacto do jogador é **da mesma natureza** — um
@@ -234,7 +272,9 @@ corta), O Fundo do Poço (abaixo de 50% de Vida, +40% de dano), Os Que Ficam
 | **Altar de Provação** | Porta opcional de risco/recompensa | [CÂNONE] §56.4 |
 | **Câmaras** | As salas fechadas da run | [CÂNONE] — "câmara" é o termo do modo de ação |
 | "Câmaras de Ancoragem" | **Não existe no cânone.** O termo veio do protótipo Eco das Brasas (`mainMenu.ts`). | [DESCARTADO] — usar só "câmara" |
-| Beira Profunda (3ª região), Cidade da Cratera | Congelados de propósito, aguardando o CD | **Fora do jogo** até decisão |
+| ~~Beira Profunda (3ª região), Cidade da Cratera~~ | ~~Congelados de propósito, aguardando o CD~~ | ~~**Fora do jogo** até decisão~~ |
+| Os 9 reinos (zonas, na ficção) | A Beira vira 9 zonas, todas de tipos de região já canônicos; lista na §4. A "3ª região" fica respondida por elas (proposta de nomes §1) | [ADAPTAÇÃO] (emenda Alpha, 2026-11-24) |
+| Cidade da Cratera | Além da Garganta da Beira; nenhum texto do Alpha a cita (proposta de nomes §4.8) | **Fora do jogo** (Future Lore) (emenda Alpha, 2026-11-24) |
 
 **Inimigos** ([CÂNONE] `ARENA_ENEMIES`, derivados dos encontros canônicos):
 
@@ -309,14 +349,14 @@ ilustração de quadrinho, que é a que se aproxima do alvo.
 |---|---|---|
 | **Iniciado** — ficha (frente/lado/costas) + 8 poses de frente + 8 de costas | ✅ Serve | Protagonista. A espada combina com Lâmina; outras Doutrinas precisam da arma trocada. Regerar as poses no estilo final se o Art Bible escolher quadrinho. |
 | **Retratos do Iniciado** (várias versões, inclusive um rosto masculino de pele mais escura) | ✅ Serve | Retrato de diálogo; as variações podem virar opções de aparência na criação do personagem ([PROPOSTA]). |
-| **Armas**: espada, cajado, adagas | ✅ 3 de 6 | Lâmina, Ressonância (foco), Véu. **Faltam:** escudo + arma pesada (Guardião), cálice (Transmutação), **besta** (Pactos) e a **criatura do pacto**. Emenda Pactos (2026-11-15): a criatura virou as **Maldições** — faltam 4 artes no MVP (Vulto Mudo, Espreitador da Fenda, Baluarte de Cinza e Soberano do Limiar nas formas aliada e de chefe; silhuetas em `maldicoes.md` §Catálogo e `chefes.md` CH-V1). |
+| **Armas**: espada, cajado, adagas | ✅ 3 de 6 | Lâmina, Ressonância (foco), Adagas do Véu. **Faltam:** Escudo-Bastião (Guardião), cálice (Transmutação), ~~**besta**~~ **Laço dos Pactos, chicote** (Pactos; emenda Alpha, 2026-11-24) e a **criatura do pacto**. Emenda Pactos (2026-11-15): a criatura virou as **Maldições** — faltam 4 artes no MVP (Vulto Mudo, Espreitador da Fenda, Baluarte de Cinza e Soberano do Limiar nas formas aliada e de chefe; silhuetas em `maldicoes.md` §Catálogo e `chefes.md` CH-V1). |
 | **Espectro** encapuzado | ✅ | **Eco Perdido** (e variante recolorida = Eco do Veio). |
 | **Lodo** com olhos | ✅ | **Anomalia Menor** (à distância). |
 | **Golem de cristal** (verde-água) / golem de coral (rosa) | ✅ | **Estilhaço Vivo** (investida pesada). |
 | **Aranha de cristal**, **vespa de cristal** | ⚠️ Proposta | **Anomalia do Veio** / **Fenda Errante**, lidas como "a instabilidade que ganhou forma" imitando bichos. Precisa do aval do CD. |
 | **Carapaça** (caranguejo vermelho), **inseto** (besouro laranja), **anfíbio** (sapo) | ⚠️ Reserva | Sem lugar canônico hoje; guardar para variantes ou descartar. |
 | **Soldado** (armadura escura, lança e escudo) | ⚠️ Proposta | Base visual para o **Guardião do Rito** (regerar em escala de chefe). |
-| **Batráquio Colossal** (sapo gigante com cristais e vórtice magenta) + arte de apresentação | ✅ Visual / ❌ Nome | **Anomalia Maior** — combina com o texto canônico "ganhou forma e fome — maior, mais lenta". Regerar a arte de apresentação com o nome certo (a atual diz "Chefe do Ato II"). |
+| **Batráquio Colossal** (sapo gigante com cristais e vórtice magenta) + arte de apresentação | ✅ Visual / ❌ Nome | ~~**Anomalia Maior** — combina com o texto canônico "ganhou forma e fome — maior, mais lenta". Regerar a arte de apresentação com o nome certo (a atual diz "Chefe do Ato II").~~ **(emenda Alpha, 2026-11-24)** A arte em forma de sapo é a **Anomalia Maior como encontro do Veio Instável**, não chefe. O chefe do Limiar é o **Soberano do Limiar** (título da Anomalia Maior; `chefes.md`). A arte de apresentação ainda precisa do nome certo (a atual diz "Chefe do Ato II"). |
 | **Sacerdotisa de Vidro** | ❌ | Personagem do protótipo; não tem papel canônico. Alternativa ao Soldado para o Guardião do Rito só se o CD quiser. |
 | **Coração do Colapso** (3 ovos/núcleos) | ❌ | Toca a cosmologia congelada do Colapso. Descartar. |
 | **Dioramas isométricos** (floresta, ruínas, portal magenta) | ⚠️ Referência | Bom clima, mas pixel-art isométrica não é o chão 3/4 pintado. Usar como referência de clima, não como asset. |
@@ -331,7 +371,7 @@ protótipo pelos canônicos. Isso será feito em `/asset-spec`, depois do Art Bi
 | # | Pendência | Recomendação |
 |---|---|---|
 | 1 | ~~Aprovar os 3 Mestres novos~~ | ✅ Aprovado 2026-11-05 |
-| 2 | ~~Besta do Vínculo + criatura do pacto~~ | ✅ Aprovado 2026-11-05; detalhar no GDD de combate |
+| 2 | ~~Besta do Vínculo + criatura do pacto~~ | ✅ Aprovado 2026-11-05; detalhar no GDD de combate. **Revertido em 2026-11-23** (emenda Alpha, 2026-11-24): Laço dos Pactos (cânone) + Maldições |
 | 3 | Campus andável (como o hub do gênero) ou menu | Andável, pequeno, no 2º marco (o MVP pode ser menu) |
 | 4 | Uso de aranha/vespa de cristal como Anomalias | Aprovar a leitura "instabilidade imita forma" |
 | 5 | Guardião do Rito: base Soldado ou Sacerdotisa | Soldado (armadura = rito, guarda) |
@@ -340,7 +380,7 @@ protótipo pelos canônicos. Isso será feito em `/asset-spec`, depois do Art Bi
 | 8 | Anomalia Maior: volta na Fatia Vertical como 2º chefe possível do Limiar, ou sai | Reservada no manifesto para a Fatia Vertical (`chefes.md` Overview e OQ3, aprovado em 2026-11-16) |
 
 **Decisões do usuário de 2026-11-15 (emenda Pactos; não reabrir):**
-- Pactos ("Domadora de Pactos") é a **3ª Doutrina do MVP**, com a Besta do Vínculo (Virote / Chamado do Pacto).
+- Pactos ("Domadora de Pactos") é a **3ª Doutrina do MVP**, com ~~a Besta do Vínculo (Virote / Chamado do Pacto)~~ o **Laço dos Pactos** (Chicote do Vínculo / Círculo de Pacto, que dispara o Chamado; emenda Alpha, 2026-11-24).
 - As criaturas do pacto se chamam **Maldições** (`maldicoes.md`).
 - O jogador leva **2 Maldições** por expedição (uma em campo, outra na reserva). No MVP: 3 espécies de encontro (Vulto Mudo Comum, Espreitador da Fenda Refinado, Baluarte de Cinza Raro) + Soberano do Limiar Primordial.
 - **Tudo atravessa runs:** pactos e vínculo de cada Maldição são salvos entre sessões (save mínimo no MVP).

@@ -1,8 +1,8 @@
 # Economia de Fragmentos
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Author**: usuário + Claude (design-system, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (correção de `efetivo = 1` em F1 e AC-EF-08); 2026-11-15 (emenda Pactos)
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: `fragmentos_vitoria` 15 conferido com a Run; `orcamento_portas_run` 4 aceito pelas Portas (R14-A); urna com dono único confirmado, Portas sem `fragmentos_por_urna`; pactuáveis 0, 2 e 5 confirmados; a Run cita a F3-A sem duplicar); 2026-11-22 (emenda Alpha, tarefa 39: renda por reino F3-A calibrada para 22–30 por run completa, `fragmentos_chefe` por reino, orçamento de portas, fonte `urna` com dono único, `saldo_max` revisto, contrato com a programação); 2026-11-18 (correção de `efetivo = 1` em F1 e AC-EF-08); 2026-11-15 (emenda Pactos)
 > **Last Verified**: 2026-11-11
 > **Implements Pillar**: P2 *A Beira cobra*; P4
 
@@ -212,7 +212,113 @@ nunca ganha mais que Lâmina e Ressonância: no máximo empata (Exorcizar). Não
 renda infinito: o chefe paga 1 vez por run e não há Fragmento por abate. A renda maior
 só aproxima a Oficina; a calibração é a OQ 2.
 
+**F3-A. Renda por reino no Alpha de 9 reinos (emenda Alpha, 2026-11-22).**
+
+*Problema.* O Alpha tem 9 reinos; uma run passa por 7 (grafo `0→{1|2}→3→{4|5}→6→7→8`,
+`run-e-regioes.md`, tarefa 20). O código paga 24 a 75 Fragmentos por chefe
+(`catalogo_campanha.gd:70,127,188,251`; `arvore_dos_reinos.gd:81-198`): uma run vencida
+renderia ≈ 309 só de chefes. A Oficina emendada custa **350** (6 melhorias canônicas,
+`oficina-de-reforja.md` F4): fecharia em 1–2 runs. A meta é **22–30 por run completa**
+(Oficina em ~12–16 vitórias, como a F4 de lá calcula).
+
+*Fórmula.*
+
+`frag_chefe(r) = base_chefe + bonus_pactuavel × pactuavel(r) + bonus_final × final(r)` ;
+`renda_run = Σ_{r ∈ rota} frag_chefe(r) + frag_portas_run + frag_urnas_run + frag_vitoria` ;
+`frag_portas_run ≤ orcamento_portas_run` ; `frag_urnas_run ≤ fragmentos_urna × urnas_pagantes_run_max`
+
+| Símbolo | Tipo | Faixa | Descrição |
+|---|---|---|---|
+| `base_chefe` | int | 0–2 (padrão 1) | `EconomyRates`; Fragmentos de todo chefe |
+| `bonus_pactuavel` | int | 0–2 (padrão 1) | `EconomyRates`; extra do chefe pactuável (`chefes.md` R9-A): é o preço que Pactuar abre mão |
+| `bonus_final` | int | 0–3 (padrão 1) | `EconomyRates`; extra do chefe do reino final |
+| `pactuavel(r)`, `final(r)` | bool | 0 ou 1 | da `EnemyDef` do chefe e do grafo (folha) |
+| `frag_chefe(r)` | int | 1–3 (com os padrões, 1–2) | grava-se em `RegionDef.fragmentos_chefe` (R2) |
+| `orcamento_portas_run` | int | 0–8 (padrão 4) | **pedido às Portas** (dono da taxa por porta, R2): teto da soma das portas de Fragmentos numa run. **(emenda Alpha, 2026-11-24)** Aceito: mora na `RewardTable` (Portas R14-A, AC-PR-50) |
+| `fragmentos_urna` | int | 0–1 (padrão 0) | `EconomyRates`; dono único da fonte `urna` |
+| `urnas_pagantes_run_max` | int | 0–4 (padrão 2) | `EconomyRates`; teto de urnas que pagam numa run |
+| `frag_vitoria` | int | 15 | `RunTuning` (sem mudança) |
+| `renda_run` | int | 0–30 (vitória: 24–30) | renda de uma run |
+
+*Valores por reino* (pactuáveis da opção B de `chefes.md` R9-A: reinos 0, 2 e 5 —
+~~**[a confirmar]**~~ **confirmado pelo usuário** (emenda Alpha, 2026-11-24, decisão 3:
+Soberano do Limiar, Guardião do Rito e o chefe das Escarpas Suspensas); se a opção mudar, a fórmula refaz a coluna):
+
+| Reino | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| `frag_chefe` | 2 | 1 | 2 | 1 | 1 | 2 | 1 | 1 | 2 |
+| Código hoje | 24 | 28 | 32 | 38 | 40 | 44 | 48 | 56 | 75 |
+
+*Conta (vitória, sem urnas):*
+- Rota pobre `0,1,3,4,6,7,8`: chefes `2+1+1+1+1+1+2 = 9`.
+- Rota rica `0,2,3,5,6,7,8`: chefes `2+2+1+2+1+1+2 = 11`.
+- **Mínimo:** `9 + 0 + 15 = 24`. **Máximo:** `11 + 4 + 15 = 30`. Dentro de 22–30.
+- **Esperado** (pega Fragmentos quando a porta aparece, P = 0,8133, Portas F2; rota
+  média 10): `10 + 0,81 × 4 + 15 ≈ 28`. Oficina: `350 / 28 ≈ 12,5` vitórias.
+- **Pactos pactuando tudo** na rota rica: `30 − 6 = 24` → `350 / 24 ≈ 14,6` vitórias.
+  Na rota pobre (1 pactuável): `−2`. **(emenda Alpha, 2026-11-24)** "Tudo" = os **3**
+  pactuáveis (reinos 0, 2 e 5, decisão 3), 2 Fragmentos cada; os outros 6 chefes só
+  saem por abate e pagam sempre. No perfil típico (3 de porta): `11 − 6 + 3 + 15 = 23`
+  (Run F2-A).
+- Faixa total: **≈ 12–15 vitórias**, dentro dos 12–16 da Oficina F4.
+- **Morte:** paga o que já creditou. Ex.: morre no chefe do `reino_3` pela rota pobre
+  → `2 + 1 + portas (≤ 4)` = 3–7.
+
+*Leitura (P2).* Pactuar custa 2 por chefe, até 6 numa run (20% de 30 — o mesmo peso de
+6/31 do MVP). A rota rica paga mais **porque** tem os pactuáveis: Lâmina e Ressonância
+ganham escolhendo esse ramo; Pactos troca esse ganho pelo pacto. Sem laço de renda: o
+chefe paga 1 vez, não há Fragmento por abate, e urnas e portas têm teto por run.
+
+*Saída.* Com os padrões, `renda_run ∈ [0, 30]`. Com os tetos das faixas
+(`base 2`, bônus `2`/`3`, portas `8`, urnas `4`): rota rica `4+4+2+4+2+2+5 = 23` +
+`8 + 4 + 15` = **50** — fora da meta. Por isso a validação EC3 abaixo.
+
+*Divergência com o cânone [a confirmar pelo usuário].* O cânone tem `bossFragments = 6`
+para uma expedição de uma região. O Alpha reparte a renda por 7 chefes. A cópia em
+`assets/data/canon/` e a linha de cânone ficam para a tarefa 47.
+
+**R2-A. Fonte `urna` com dono único (emenda Alpha, 2026-11-22).** A tabela da R2 ganha:
+
+| Origem | Quantidade | Dono da taxa | Quem chama | Alpha |
+|---|---|---|---|---|
+| `urna` | `fragmentos_urna` (0) até `urnas_pagantes_run_max` (2) por run | `EconomyRates` (Economia) | Câmaras (ao quebrar a urna), se `portas-e-recompensas.md` (tarefa 33) mantiver as urnas | sim, com taxa 0 |
+
+- Com taxa 0, a chamada não sai (como o Pactuar: `creditar(urna, 0)` seria `EC1`).
+- Se as Portas proibirem urnas (tarefa 33), a linha sai e a taxa fica sem uso.
+- A urna **não** usa a origem `porta`.
+- **(emenda Alpha, 2026-11-24) Dono único confirmado.** A taxa e o teto da urna moram
+  só aqui (`EconomyRates.fragmentos_urna`, `urnas_pagantes_run_max`). As Portas
+  removeram o seu `fragmentos_por_urna`; Câmaras só chamam `creditar(urna, n)`.
+  `fragmentos_vitoria` = **15** conferido com a Run (F2-A, knobs): a Run cita a F3-A e
+  não tem fórmula própria de Fragmento de chefe.
+
+**R2-B. `fragmentos_chefe` por reino.** ~~`RegionDef.fragmentos_chefe` (6)~~ → o valor
+de cada reino vem da F3-A e fica gravado na `RegionDef` (dono do número: a fórmula
+daqui; dono do campo: Conteúdo). Os parâmetros `base_chefe`, `bonus_pactuavel` e
+`bonus_final` vão para o `EconomyRates`.
+
+**Contrato com a programação (emenda Alpha, 2026-11-22).** Divergências do código que uma
+história deve corrigir:
+1. `fragmentos` dos chefes 24–75 → valores da F3-A (2/1/2/1/1/2/1/1/2).
+2. `main.gd:1110-1113` credita `3` por urna quebrada com a origem `PORTA` → origem `urna`,
+   taxa `EconomyRates.fragmentos_urna` (0) e teto `urnas_pagantes_run_max`.
+3. Nenhuma taxa literal no código (Conteúdo R1).
+
+**Validação nova.** **EC3 (aviso):** `renda_run` máxima de vitória (rota mais rica do
+grafo, portas no orçamento, urnas no teto) fora de `22–30`, ou mínima de vitória < 22.
+Hoje: 24 e 30, 0 avisos.
+
+Pilar(es): Rejogabilidade, Profundidade — Evidência de conclusão: EC3 com 0 avisos;
+teste gdUnit da F3-A nas 4 rotas (9, 10, 10, 11 de chefes); telemetria local com
+mediana de vitórias até fechar a Oficina entre 12 e 16.
+
 ## Tuning Knobs
+
+> **(emenda Alpha, 2026-11-22)** `saldo_max` continua 999 999; o racional passa a
+> "renda ≤ 30 por run" (F3-A). Knobs novos no `EconomyRates`: `base_chefe` (1; 0–2),
+> `bonus_pactuavel` (1; 0–2), `bonus_final` (1; 0–3), `fragmentos_urna` (0; 0–1),
+> `urnas_pagantes_run_max` (2; 0–4). Pedido às Portas: `orcamento_portas_run` (4; 0–8).
+> A faixa `0–10` sugerida para `fragmentos_chefe` passa a `1–3`.
 
 | Knob | Padrão | Faixa | Categoria | Efeito e racional |
 |---|---|---|---|---|

@@ -1,8 +1,8 @@
 # Save e perfil (MVP mínimo)
 
-> **Status**: Approved
-> **Author**: systems-designer (lote Pactos, brief `production/session-state/brief-pactos-gdds.md`; aprovado pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (consolidação de decisões aprovadas pelo usuário em 2026-11-16); 2026-11-16; 2026-11-15
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
+> **Author**: systems-designer (lote Pactos, brief `production/session-state/brief-pactos-gdds.md`; aprovado pelo usuário em 2026-11-16); emenda Alpha: level-designer, 2026-11-22
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: `profundidade_max` grava `d` e a UI mostra `d + 1` (decisão 10); ids dos reinos = slugs com migração dos ids antigos (decisão 6); AC-SP-26 a 28 com os slugs; AC-SP-30 novo); 2026-11-22 (emenda Alpha, tarefa 45: seção opaca `[arvore]` com o progresso da árvore e as descobertas de reino, gatilho "reino descoberto", ids neutros de reino); 2026-11-18 (consolidação de decisões aprovadas pelo usuário em 2026-11-16); 2026-11-16; 2026-11-15
 > **Last Verified**: 2026-11-15 contra ADR-0013 (Decision §1–§6 e Decisões do usuário 1–3), `maldicoes.md` (Summary, R2, Dependencies), `telemetria-local.md` (R2, R6, R8), `input-e-controle.md` (R8, Edge Cases › Remapeamento, Dependencies), `conteudo-orientado-a-dados.md` (R2, V9), `chefes.md` (R9) e `docs/engine-reference/godot/`
 > **Sistema**: #27 (entrega 22f) · Category: `Persistence` · Layer: `Foundation/Core` · Priority: `MVP` (mínimo)
 > **Implements Pillar**: P1 (escolha com identidade: os pactos do jogador são dele e atravessam runs)
@@ -246,6 +246,54 @@ revisar Economia R7) e save de run (`[run]`, com seed e fluxos mascarados com
 `& 0xFFFFFFFF` na leitura, RNG e ADR-0013 §6). A migração única de
 `preferencias.cfg` para o perfil (Armas R4, ADR-0013 §6) também é da fatia
 vertical. Slots de perfil (R1) entram por `CaminhosDePersistencia.de(n)`.
+
+**R16-A. Progresso da árvore e descobertas (emenda Alpha, 2026-11-22).** Pedido de
+`run-e-regioes.md` R10-A passo 5 e de `portas-e-recompensas.md` R13-A (tarefa 45). A run
+**continua sem save** (R10); o que atravessa sessões é o que o jogador já viu da árvore.
+
+> **Pilar(es): Identidade, Rejogabilidade — Evidência de conclusão:** AC-SP-26 a
+> AC-SP-30 verdes; captura do portal de um reino desconhecido e, depois de visitá-lo
+> e reabrir o jogo, do mesmo portal com nome e gravura.
+
+1. **Seção nova `[arvore]`**, opaca como `[vinculo]`, com o mesmo contrato
+   `ler()`/`escrever()` (R3). **Dono do conteúdo: Run e regiões.** Campos (só tipos
+   permitidos pela R3):
+
+| Chave | Tipo | Conteúdo |
+|---|---|---|
+| `versao` | `int` | versão do conteúdo da seção (1) |
+| `reinos_vistos` | `[id]` | reinos já entrados em qualquer run, na ordem da 1ª entrada |
+| `reinos_concluidos` | `[id]` | reinos cujo chefe já saiu da luta (abate, Pactuar ou Exorcizar) |
+| `vitorias` | `int` | runs vencidas (chefe do ~~reino_8~~ `garganta_da_beira`) |
+| `profundidade_max` | `int` | maior `d` alcançado (0–6). **(emenda Alpha, 2026-11-24, decisão 10)** Grava o `RegionDef.d` (camada do grafo, Run R10-A), não a `ordem`. A "Profundidade" mostrada na UI é `profundidade_max + 1` (1–7); o Save nunca grava o valor da UI |
+
+2. **Ids.** São os ids da `RegionDef` (~~`limiar`, `reino_1`, `veio_instavel`,
+   `reino_3` … `reino_8`~~ **emenda Alpha, 2026-11-24, decisão 6:** os slugs
+   `limiar_da_beira`, `floresta_dos_sussurros`, `veio_instavel`, `fornalha_morta`,
+   `margem_alagada`, `escarpas_suspensas`, `observatorio_despedacado`,
+   `fendas_cinzentas`, `garganta_da_beira`; tabela no Conteúdo R2-A), que **nunca** são
+   renomeados depois do Alpha (Conteúdo R2). Ids antigos do código já gravados
+   (`limiar`, `colina_raizes_profundas`, `fosso_das_cinzas`, `costa_abissal`,
+   `escarpas_copa_quebrada`, `santuario_partido`, `terras_baldias_subterraneas`) são
+   **migrados** na carga pela tabela `id_antigo → id` da história de renomeação
+   (story-015), antes da checagem de órfãos; o arquivo é regravado no próximo ponto
+   seguro. `schema_version` não muda (a migração é de valor, não de formato).
+   Pilar(es): Qualidade técnica — Evidência de conclusão: AC-SP-30 verde. `reinos_vistos` e
+   `reinos_concluidos` entram em `campos_de_ids()` da seção: id desconhecido no catálogo
+   de `RegionDef` vira **órfão preservado** (R9), não some. O nome mostrado vem da chave
+   de tradução, nunca do Save.
+3. **Gatilhos novos** (somam-se à R5): `reino_descoberto(id)` e `reino_concluido(id)`
+   da Run marcam o perfil **pendente**; a gravação sai no próximo ponto seguro (R5.1),
+   que na prática é a Transição de reino ou a sala limpa. O fim da run (R5) já cobre
+   `vitorias` e `profundidade_max`.
+4. **Versão.** `schema_version` continua **1**: a seção é aditiva, e um build antigo a
+   preserva como seção desconhecida (R9). Migrações de conteúdo de `[arvore]` são da Run
+   (R6).
+5. **Reset (R11):** "Apagar progresso" passa a apagar também `[arvore]` (o texto da
+   confirmação diz "pactos e descobertas"). Uma opção separada só para a árvore fica fora
+   do Alpha.
+6. **Fora desta seção:** ecos lidos e Bestiário são de outros sistemas e entram como
+   seções próprias quando tiverem GDD (R15).
 
 ### States and Transitions
 
@@ -501,6 +549,31 @@ de verificação pelo ADR que tratar a saída do jogo.
   **WHEN** uma sessão faz um pacto (dublê), fecha, e uma segunda sessão carrega
   **THEN** a espécie aparece como pactuada na segunda sessão.
 
+**(emenda Alpha, 2026-11-22)**
+
+- **AC-SP-26 [L] R16-A ida e volta.** **GIVEN** uma Run dublê cujo `escrever()` devolve
+  `reinos_vistos = ["limiar_da_beira", "veio_instavel"]` (~~`"limiar"`~~; emenda Alpha,
+  2026-11-24), `vitorias = 0`, `profundidade_max = 1`
+  **WHEN** o Save grava e uma sessão nova carrega **THEN** a Run recebe os mesmos valores
+  em `ler()`.
+- **AC-SP-27 [L] R16-A gatilho.** **GIVEN** estado Jogo e `reino_descoberto("fornalha_morta")`
+  (~~`"reino_3"`~~; emenda Alpha, 2026-11-24)
+  **WHEN** o passo termina **THEN** nada é gravado **AND** na Transição seguinte grava 1
+  vez com `fornalha_morta` em `reinos_vistos`.
+- **AC-SP-28 [L] R16-A órfão.** **GIVEN** `reinos_vistos = ["limiar_da_beira", "reino_9"]`
+  e um catálogo sem `reino_9` **WHEN** carrega **THEN** a Run recebe só
+  `["limiar_da_beira"]` **AND** a próxima gravação mantém `reino_9`.
+- **AC-SP-30 [L] R16-A migração de ids (emenda Alpha, 2026-11-24, decisão 6).** **GIVEN**
+  um arquivo com `reinos_vistos = ["limiar", "fosso_das_cinzas"]` e
+  `reinos_concluidos = ["limiar"]` **WHEN** carrega **THEN** a Run recebe
+  `["limiar_da_beira", "fornalha_morta"]` e `["limiar_da_beira"]`, 0 órfãos **AND** a
+  próxima gravação escreve só os slugs. Com `profundidade_max = 6` gravado, a UI mostra
+  Profundidade 7.
+- **AC-SP-29 [L] R16-A build antigo.** **GIVEN** um arquivo com `[arvore]` lido por um
+  Save sem a seção registrada **WHEN** grava **THEN** `[arvore]` sai igual (R9).
+- **AC-SP-30 [L] R11 com a árvore.** **GIVEN** perfil com pactos e `[arvore]` **WHEN** o
+  reset é confirmado **THEN** os dois são apagados, com backup feito antes.
+
 ## Open Questions
 
 1. **OQ1 — Slots (R1):** o MVP fica com perfil único? Slots dependem de Menus
@@ -524,3 +597,9 @@ de verificação pelo ADR que tratar a saída do jogo.
    referência local; precisa de verificação no ADR de UI/saída antes da story.
 8. **OQ8 — Duas instâncias:** aceitar "última grava vence" no MVP ou criar uma
    trava simples de arquivo?
+9. **OQ9 (emenda Alpha) — Save de run:** com 35 salas por run (até ~35 min), fechar o
+   jogo perde muito; a seção reservada `[run]` (R15) entra no Alpha? Decisão do usuário
+   (Run OQ 16).
+10. **OQ10 (emenda Alpha) — Ids do código:** o código usa ids com os nomes antigos dos
+    reinos (`arvore_dos_reinos.gd`); trocar para os ids neutros antes da primeira
+    gravação de `[arvore]`, senão os reinos viram órfãos.

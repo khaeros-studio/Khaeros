@@ -1,9 +1,9 @@
 # Cena 3/4 e câmera
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Status anterior**: Approved (2026-11-10: correções de contrato do `/review-all-gdds` 3ª passada — C-B1, camada `contorno de telégrafo` em z 5 e 11 camadas; S-B1, corte da câmera no quadro da metade do wipe, no estado Transição; mantido Approved por decisão do usuário. Antes: re-review de 2026-11-08: APPROVED, 0 bloqueantes, depois dos warnings do `/review-all-gdds` de 2026-11-06 — C-W6 a C-W9, C-I2, C-I3)
 > **Author**: usuário + Claude (design-system)
-> **Last Updated**: 2026-11-10 (C-B1 e S-B1 do cross-review: R4, R10, AC-09, AC-10, AC-22, OQ1). Antes, 2026-11-08 (re-review: justificativa do hitstop sem `time_scale` corrigida na R7, relógio injetado na R12 e AC-28, caso sem `CameraTuning` em Edge Cases e AC-39). Antes, 2026-11-06: hitstop sem `time_scale`, hitstop como referência ao `CombatTuning`, `unit_to_px` só na importação, OQ8 fechada
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: R6 ganha exceção da `ArenaDef` até 3800×2100 validada pela CA-A3/F9 (decisão 9); evidência de playtest com número, ≥ 4/5 testadores nos reinos 7 e 8 em 720p e 1080p); 2026-11-22 (emenda Alpha, tarefa 43: R13-A zoom base por reino e por arena de chefe, F8 zoom final com teto relativo, F9 piso de leitura, CA-A1–CA-A3, AC-40 a AC-43); 2026-11-10 (C-B1 e S-B1 do cross-review: R4, R10, AC-09, AC-10, AC-22, OQ1). Antes, 2026-11-08 (re-review: justificativa do hitstop sem `time_scale` corrigida na R7, relógio injetado na R12 e AC-28, caso sem `CameraTuning` em Edge Cases e AC-39). Antes, 2026-11-06: hitstop sem `time_scale`, hitstop como referência ao `CombatTuning`, `unit_to_px` só na importação, OQ8 fechada
 > **Last Verified**: 2026-11-08
 > **Implements Pillar**: P3 *Reflexo que se lê* (arena e telégrafos sempre legíveis)
 > **Creative Director Review (CD-GDD-ALIGN)**: pulada (modo Lean)
@@ -160,6 +160,16 @@ diferente de 1, vale a F7.
 **R6. Câmara.**
 
 - Retângulo **jogável** entre **1920×1080 e 2880×1620** (1,5 tela por eixo).
+- **Exceção da arena do chefe (emenda Alpha, 2026-11-24, decisão 9).** A `ArenaDef`
+  (Conteúdo R1-A) pode ir **até 3800×2100**. Ela só passa se a CA-A3 e a F9 (R13-A)
+  validarem o `camera_zoom_arena` dela: `z_base ≥ z_min_leitura` e arena ≥ vista no
+  `z_base`. Pela mesma decisão, as Câmaras deixam de cortar os modelos `emboscada` e
+  `combate_denso` (2900 de largura no código): os `RoomModelDef` vão até **2900×1620**,
+  com a mesma validação (CA-A3 e F9 no `camera_zoom_sala`). Fora disso, as salas comuns
+  continuam em 1920×1080–2880×1620.
+  A sangria exigida é a mesma (≥ 370 px laterais, ≥ 40 px em cima e embaixo).
+  Pilar(es): Identidade, Sensação de jogo — Evidência de conclusão: as 9 `ArenaDef`
+  carregam com 0 erros CA-A1 e 0 avisos CA-A2/CA-A3; captura de cada arena no `z_base`.
 - **Sangria de arte** além do jogável: ≥ 370 px nas laterais (330 visíveis em
   43:18 + 40 do chute), para o ultrawide e o chute, e ≥ 40 px em cima e embaixo,
   para o chute e o tremor nunca mostrarem vazio. O lookahead não pede sangria:
@@ -257,6 +267,101 @@ chute, tremor e zoom, teto do zoom (1,15) e parallax por camada.
 O relógio de apresentação da R7 (`t_apres`, Pipeline F8) também é injetado, assim
 como o `CameraTuning` (Conteúdo). Os testes injetam câmera falsa, impulsos
 roteirizados e relógio roteirizado.
+
+#### Emenda Alpha — zoom por reino (emenda Alpha, 2026-11-22)
+
+O Alpha tem 9 reinos (nomes aprovados pelo usuário em 2026-11-22; tabela em `chefes.md`,
+emenda Alpha), com arenas de chefe de 2 800 × 1 760 a 3 800 × 2 100 px no código.
+
+**Fato do código:** `arvore_dos_reinos.gd:10` usa `CAMERA_ZOOM_ORIGINAL = 1,12` nos reinos
+0, 2, 3 e 6; os outros usam o `camera_zoom` da arena (`catalogo_mapas_bosses.gd`): 1,08
+(reino 1), 0,92 (4), 0,94 (5), 0,90 (7), 0,82 (8). Este GDD só tinha zoom 1 como base e
+teto absoluto de 1,15 (F5): com base 1,12, sobram só 2,7% para impulsos e intro.
+
+**R13-A. Zoom base por reino.**
+1. A câmera tem um **zoom base** `z_base`: `RegionDef.camera_zoom_sala` nas salas do
+   reino e `ArenaDef.camera_zoom_arena` na arena do chefe (Conteúdo R1-A).
+2. ~~O teto de 1,15 vale para o zoom total~~ → o teto de 1,15 vale para o zoom
+   **relativo** ao `z_base` (F8). Impulsos e intro de chefe têm a mesma margem em todo
+   reino.
+3. `z_base` muda só no corte da metade do wipe (Transição, R10), nunca em jogo.
+4. Com **Redução de movimento**, `z_base` continua (não é movimento); impulsos e intro
+   ficam desligados, como antes.
+5. O piso `z_min_leitura` (F9) garante que o Iniciado e os telégrafos leiam.
+- **Valores de partida:** salas `1,00` em todos os reinos, até as Câmaras definirem o
+  tamanho de sala por reino (tarefa 29); arenas com os valores do código, presos a
+  `0,82–1,12`. **(emenda Alpha, 2026-11-24, decisão 9)** As arenas de 2 800 × 1 760 a
+  3 800 × 2 100 da tabela abaixo **não** estão mais fora da R6: valem pela exceção da
+  `ArenaDef` (R6), desde que passem na CA-A3 e na F9. O texto antigo que tratava o limite
+  de 2880×1620 como teto também da arena fica superado.
+
+| Ordem | Reino | `camera_zoom_sala` | `camera_zoom_arena` | Arena (código, px) |
+|---|---|---|---|---|
+| 0 | Limiar da Beira | 1,00 | 1,00 (sala 1 920 × 1 080 da R2 de Chefes; código 1,12) | 1 920 × 1 080 |
+| 1 | Floresta dos Sussurros | 1,00 | 1,08 | 2 800 × 1 760 |
+| 2 | Veio Instável | 1,00 | 1,12 | a definir (GDD do reino) |
+| 3 | Fornalha Morta | 1,00 | 1,12 | a definir |
+| 4 | Margem Alagada | 1,00 | 0,92 | 3 400 × 1 920 |
+| 5 | Escarpas Suspensas | 1,00 | 0,94 | 3 200 × 1 880 |
+| 6 | Observatório Despedaçado | 1,00 | 1,12 | a definir |
+| 7 | Fendas Cinzentas | 1,00 | 0,90 | 3 500 × 1 840 |
+| 8 | Garganta da Beira | 1,00 | 0,82 | 3 800 × 2 100 |
+
+- Pilar(es): Sensação de jogo, Identidade — Evidência de conclusão: CA-A1 a CA-A3 sem
+  aviso; captura de cada arena no `z_base`; ~~playtest sem queixa de "não vejo o
+  telégrafo" nos reinos 7 e 8.~~ **(emenda Alpha, 2026-11-24)** playtest em que
+  **≥ 4 de 5 testadores identificam o telégrafo nos reinos 7 e 8, em 720p e em 1080p**.
+
+**F8. Zoom final com base por reino (`realm_zoom`).**
+
+`zoom_rel = min(zoom_teto_rel; zoom_intro × zoom)` (`zoom` e `zoom_intro` da F5) ;
+`zoom_final = z_base × zoom_rel`
+
+| Símbolo | Tipo | Faixa | Descrição |
+|---|---|---|---|
+| `z_base` | float | 0,82–1,12 | `camera_zoom_sala` ou `camera_zoom_arena` |
+| `zoom_teto_rel` | float | 1,15 | o teto da F5, agora relativo |
+| `zoom_rel` | float | 1,00–1,15 | impulsos e intro |
+| `zoom_final` | float | 0,82–1,288 | escala da `Camera2D` |
+
+**Saída:** mínimo `0,82 × 1 = 0,82`; máximo `1,12 × 1,15 = 1,288`. **Exemplo:** arena do
+`reino_8` (`z_base = 0,82`), intro 1,10 e um pesado (1,04): `zoom_rel = min(1,15; 1,144) =
+1,144`; `zoom_final = 0,82 × 1,144 = 0,938`. Vista: `1 920 / 0,938 ≈ 2 047` px de largura
+de mundo.
+
+**F9. Piso de leitura (`zoom_readability_floor`).**
+
+`raio_tela_px = raio_jogador_px × z_base × (altura_tela / 1 080)` ;
+`z_min_leitura = raio_tela_min_px / raio_jogador_px`
+
+| Símbolo | Tipo | Faixa | Descrição |
+|---|---|---|---|
+| `raio_jogador_px` | float | 27 | raio do Iniciado em px de mundo |
+| `raio_tela_min_px` | float | 20–24 (padrão 22) | `CameraTuning`; raio mínimo na tela de 1 080p |
+| `z_min_leitura` | float | 0,74–0,89 (padrão 0,815) | piso do `z_base` |
+
+**Saída:** com o padrão, `z_min_leitura = 22 / 27 = 0,815`; o `reino_8` (0,82) passa por
+0,005. Em 720p o raio cai para `27 × 0,82 × 720/1 080 = 14,8` px: a leitura em telas
+menores é **NOT ASSESSED** (captura em 720p pedida). O traço do telégrafo engrossa e
+afina com o zoom (Pipeline F3): o `art-director` confere a espessura mínima a 0,82.
+
+**Validação nova (prefixo CA).**
+
+| Código | Nível | Condição |
+|---|---|---|
+| CA-A1 | erro | `z_base` fora de `0,82–1,12` |
+| CA-A2 | aviso | `z_base < z_min_leitura` (F9) |
+| CA-A3 | aviso | arena menor que a vista no `z_base` (`largura < 1 920 / z_base` ou `altura < 1 080 / z_base`): a F4 prende a vista e a câmera fica parada |
+
+**Critérios novos (emenda Alpha, 2026-11-22).**
+- **AC-40 (R13-A.2, F8):** **GIVEN** `z_base = 1,12` e impulsos que somam 1,20, **WHEN**
+  a câmera aplica, **THEN** `zoom_final = 1,12 × 1,15 = 1,288`.
+- **AC-41 (R13-A.3):** **GIVEN** a saída do `reino_7` (0,90) para o `reino_8` (0,82),
+  **WHEN** o wipe passa da metade, **THEN** o `z_base` muda nesse quadro e não antes.
+- **AC-42 (F9, CA-A2):** **GIVEN** `z_base = 0,80` num dado de teste, **WHEN** carrega,
+  **THEN** sai erro CA-A1; com `raio_tela_min_px = 24` e `z_base = 0,85`, sai aviso CA-A2.
+- **AC-43 (R13-A.4):** **GIVEN** Redução de movimento ligada na arena do `reino_8`,
+  **WHEN** um pesado acerta, **THEN** `zoom_final = 0,82`.
 
 ### States and Transitions
 

@@ -54,7 +54,7 @@
 #   in any other shape is reported as unsupported layout, with its number.
 
 version: 1
-last_updated: "2026-11-12"
+last_updated: "2026-11-24"
 
 # ─── ENTITIES ────────────────────────────────────────────────────────────────
 # Named game-world objects: enemies, NPCs, characters, factions, bosses.
@@ -65,7 +65,196 @@ last_updated: "2026-11-12"
 # Attribute fields: any key stats that could appear in another GDD
 #   (health, damage, drops, faction, etc.)
 
-entities: []
+entities:
+  # ── Armas (lote Alpha 2026-11-23) ──
+  - name: laco_dos_pactos
+    status: active
+    source: design/gdd/armas-das-doutrinas.md   # R2c
+    referenced_by:
+      - design/gdd/armas-das-doutrinas.md
+      - design/gdd/maldicoes.md   # marca do Laço (R4), Chamado do Pacto via Círculo (R13)
+      - design/gdd/selo-e-fluxo.md   # F5 (geração de Fluxo do Chicote e do Círculo)
+      - design/gdd/combate-nucleo.md   # R3.1 pede o Chamado no disparo do Círculo
+    display_name: "Laço dos Pactos"
+    doutrina: pactos
+    vida_max: 95
+    velocidade_pxs: 378
+    ataque: "Chicote do Vínculo — arco, alcance 180 px, meio ângulo 53,13°, dano 12, recarga 20 passos (0,3333 s), empurrão 360 px/s"
+    especial: "Círculo de Pacto — círculo, raio 180 px, dano 16, recarga 120 passos (2,0 s; a confirmar, cânone 100 ticks), empurrão 900 px/s (pesado); dispara o Chamado do Pacto"
+    added: 2026-11-24
+    revised: ""
+  - name: adagas_do_veu
+    status: active   # nome canônico; arma fora do Alpha (adiada)
+    source: design/gdd/armas-das-doutrinas.md
+    referenced_by:
+      - design/gdd/armas-das-doutrinas.md
+    display_name: "Adagas do Véu"
+    notes: "Substitui o nome provisório Véu (emenda Alpha 2026-11-23)."
+    added: 2026-11-24
+    revised: ""
+  - name: escudo_bastiao
+    status: active   # nome canônico; arma fora do Alpha (adiada)
+    source: design/gdd/armas-das-doutrinas.md
+    referenced_by:
+      - design/gdd/armas-das-doutrinas.md
+    display_name: "Escudo-Bastião"
+    notes: "Substitui o nome provisório Guardião (emenda Alpha 2026-11-23)."
+    added: 2026-11-24
+    revised: ""
+  - name: besta_do_vinculo
+    status: deprecated   # 2026-11-23: substituída pelo laco_dos_pactos (Armas R2c; R2b riscada). Registro só para a checagem de consistência.
+    source: design/gdd/armas-das-doutrinas.md
+    referenced_by:
+      - design/gdd/armas-das-doutrinas.md
+      - design/gdd/maldicoes.md
+    display_name: "Besta do Vínculo"
+    notes: "Saem junto: Virote (projétil, dano 10), forma chamado, ponto mirado e evento acerto_virote. O Chamado do Pacto deixa de ser Especial e vira efeito do Círculo de Pacto."
+    added: 2026-11-24
+    revised: 2026-11-24
+  - name: virote
+    status: deprecated   # 2026-11-23: ataque da besta_do_vinculo, removido com ela (Armas R2c)
+    source: design/gdd/armas-das-doutrinas.md
+    referenced_by:
+      - design/gdd/armas-das-doutrinas.md
+    added: 2026-11-24
+    revised: 2026-11-24
+  # ── Reinos do Alpha (ordem 0–8; ids slug da emenda Alpha 2026-11-24) ──
+  - name: limiar_da_beira
+    status: active
+    source: design/gdd/run-e-regioes.md
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/gdd/conteudo-orientado-a-dados.md
+      - design/levels/reino-limiar-da-beira.md
+    # ANTIGO: id limiar e "Limiar sem chefe" (só câmaras). Agora tem chefe_reino_0.
+    ordem: 0
+    chefe: soberano_do_limiar
+    chefe_pactuavel: true
+    added: 2026-11-24
+    revised: ""
+  - name: floresta_dos_sussurros
+    status: active
+    source: design/gdd/run-e-regioes.md
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/levels/reino-floresta-dos-sussurros.md
+    ordem: 1
+    chefe: devorador_de_sussurros
+    chefe_pactuavel: false
+    added: 2026-11-24
+    revised: ""
+  - name: veio_instavel
+    status: active
+    source: design/gdd/run-e-regioes.md
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/levels/reino-veio-instavel.md
+    ordem: 2
+    chefe: guardiao_do_rito
+    chefe_pactuavel: true
+    added: 2026-11-24
+    revised: ""
+  - name: fornalha_morta
+    status: active
+    source: design/gdd/run-e-regioes.md
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/levels/reino-fornalha-morta.md
+    ordem: 3
+    chefe: colosso_de_cinza
+    chefe_pactuavel: false
+    added: 2026-11-24
+    revised: ""
+  - name: margem_alagada
+    status: active
+    source: design/gdd/run-e-regioes.md
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/levels/reino-margem-alagada.md
+    ordem: 4
+    chefe: serpente_da_mare_errante
+    chefe_pactuavel: false
+    added: 2026-11-24
+    revised: ""
+  - name: escarpas_suspensas
+    status: active
+    source: design/gdd/run-e-regioes.md
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/levels/reino-escarpas-suspensas.md
+    ordem: 5
+    chefe: vigia_das_escarpas
+    chefe_pactuavel: true
+    added: 2026-11-24
+    revised: ""
+  - name: observatorio_despedacado
+    status: active
+    source: design/gdd/run-e-regioes.md
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/levels/reino-observatorio-despedacado.md
+    ordem: 6
+    chefe: credor_da_fenda
+    chefe_pactuavel: false
+    added: 2026-11-24
+    revised: ""
+  - name: fendas_cinzentas
+    status: active
+    source: design/gdd/run-e-regioes.md
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/levels/reino-fendas-cinzentas.md
+    ordem: 7
+    chefe: quebra_grilhoes
+    chefe_pactuavel: false
+    added: 2026-11-24
+    revised: ""
+  - name: garganta_da_beira
+    status: active
+    source: design/gdd/run-e-regioes.md
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/gdd/conteudo-orientado-a-dados.md
+      - design/levels/reino-garganta-da-beira.md
+    ordem: 8
+    chefe: pesadelo_da_garganta
+    chefe_pactuavel: false   # chefe final nunca pactuável (Chefes R9-A, CH12)
+    added: 2026-11-24
+    revised: ""
+  # ── Primordiais (Maldições dos chefes pactuáveis; Chefes R9-A opção B) ──
+  - name: soberano_do_limiar
+    status: active
+    source: design/gdd/maldicoes.md   # ficha Primordial; chefe em design/gdd/chefes.md
+    referenced_by:
+      - design/gdd/chefes.md   # chefe_reino_0, Anomalia Maior do Limiar
+      - design/gdd/run-e-regioes.md
+    display_name: "Soberano do Limiar"
+    especie: primordial
+    reino: limiar_da_beira
+    added: 2026-11-24
+    revised: ""
+  - name: guardiao_do_rito
+    status: active
+    source: design/gdd/maldicoes.md
+    referenced_by:
+      - design/gdd/chefes.md   # chefe_reino_2
+      - design/gdd/run-e-regioes.md
+    display_name: "Guardião do Rito"
+    especie: primordial
+    reino: veio_instavel
+    added: 2026-11-24
+    revised: ""
+  - name: vigia_das_escarpas
+    status: active
+    source: design/gdd/maldicoes.md
+    referenced_by:
+      - design/gdd/chefes.md   # chefe_reino_5
+      - design/gdd/run-e-regioes.md
+    display_name: "Vigia das Escarpas"
+    especie: primordial
+    reino: escarpas_suspensas
+    added: 2026-11-24
+    revised: ""
 
 # Example (remove when first real entry is added):
 #
@@ -583,9 +772,10 @@ formulas:
       - fragmentos_passo_prof
     output_range: [2, 3]
     expression: "fragmentos(p) = fragmentos_base + floor(p / fragmentos_passo_prof) ; p = profundidade da câmara limpa"
-    notes: "F1 de Portas. A porta paga só depois das câmaras de índice 0, 1 e 3: 2, 2 e 3 (7 no máximo no Limiar). O índice 5 não dá recompensa. Sem teto se p > p_max."
+    # ANTIGO (até 2026-11-24): "7 no máximo no Limiar" e "sem teto se p > p_max". Emenda Alpha: Portas R14-A limita a soma por run a orcamento_portas_run (4).
+    notes: "F1 de Portas. Paga min(fragmentos(p), orcamento_portas_run − frag_portas_acumulado); com o orçamento esgotado, o tipo fragmentos tem peso 0 (Portas R14-A, emenda Alpha 2026-11-24)."
     added: 2026-11-11
-    revised: ""
+    revised: 2026-11-24
   - name: door_heal_reward
     status: active
     source: design/gdd/portas-e-recompensas.md
@@ -1571,10 +1761,11 @@ constants:
       - design/gdd/run-e-regioes.md
       - design/gdd/economia-de-fragmentos.md   # origem vitoria
       - design/gdd/conteudo-orientado-a-dados.md   # RunTuning (sai da EconomyRates)
+      - design/gdd/chefes.md   # vitória ao matar chefe_reino_8
     value: 15
-    unit: Fragmentos de bônus de vitória (fragmentos_vitoria; cânone victoryFragments; faixa 0–35)
+    unit: Fragmentos de bônus de vitória (fragmentos_vitoria; cânone victoryFragments; faixa 0–35; confirmado na revisão final Alpha, decisão 5, alvo de vitória 24–30)
     added: 2026-11-11
-    revised: ""
+    revised: 2026-11-24
   - name: default_weapon
     status: active
     source: design/gdd/run-e-regioes.md
@@ -1669,7 +1860,7 @@ constants:
     added: 2026-11-11
     revised: ""
   - name: boss_fragments
-    status: active
+    status: deprecated   # 2026-11-24: no Alpha de 9 reinos vale RegionDef.fragmentos_chefe por reino (2 no pactuável e no final, 1 nos demais; Economia F3-A, Chefes nota de 2026-11-22). O 6 vale só para a run só no Limiar (MVP).
     source: design/gdd/economia-de-fragmentos.md
     referenced_by:
       - design/gdd/economia-de-fragmentos.md
@@ -1719,7 +1910,7 @@ constants:
     added: 2026-11-12
     revised: 2026-11-13
   - name: run_fragments_max_limiar
-    status: active
+    status: deprecated   # 2026-11-24: 7 de portas + 15 contradiz orcamento_portas_run 4 e a renda de vitória 24–30 do Alpha (Economia F3-A); ver victory_income_target
     source: design/gdd/economia-de-fragmentos.md
     referenced_by:
       - design/gdd/economia-de-fragmentos.md
@@ -1785,6 +1976,165 @@ constants:
     value: 6
     unit: números de dano simultâneos na tela (teto_numeros; repete Art Bible §7.7; faixa 4–8)
     added: 2026-11-11
+    revised: ""
+  # ── Lote Alpha 2026-11-22/24: Selo, Ultimate e Input ──
+  - name: ultimate_charge_max
+    status: active
+    source: design/gdd/selo-e-fluxo.md   # R2b, Carga do Selo
+    referenced_by:
+      - design/gdd/selo-e-fluxo.md
+      - design/gdd/hud.md   # lê a carga
+    value: 100
+    unit: Carga do Selo (carga_max; gasta inteira na Ultimate selo_supremo)
+    added: 2026-11-24
+    revised: ""
+  - name: ultimate_charge_per_seal
+    status: active
+    source: design/gdd/selo-e-fluxo.md
+    referenced_by:
+      - design/gdd/selo-e-fluxo.md
+    # ANTIGO: 12,5 (8 Selos). Ajustado em 2026-11-22 para a meta da F8 do Selo.
+    value: 15
+    unit: Carga por círculo plantado (carga_por_selo; 7 Selos enchem; 0 durante o Domínio)
+    added: 2026-11-24
+    revised: ""
+  - name: dominio_duration_s
+    status: active
+    source: design/gdd/selo-e-fluxo.md
+    referenced_by:
+      - design/gdd/selo-e-fluxo.md
+      - design/gdd/hud.md
+    value: 4.5
+    unit: s (duracao_dominio_s; 270 passos vivos, para no hitstop)
+    added: 2026-11-24
+    revised: ""
+  - name: seal_channeling
+    status: deprecated   # 2026-11-22: a Canalização do Selo sai; a Ultimate selo_supremo a substitui (Selo F5, proposta-alpha §9.2)
+    source: design/gdd/selo-e-fluxo.md
+    referenced_by:
+      - design/gdd/selo-e-fluxo.md
+    value: "removida"
+    unit: mecânica
+    added: 2026-11-24
+    revised: 2026-11-24
+  - name: input_bind_selo
+    status: active
+    source: design/gdd/input-e-controle.md   # R1, tabela de ações
+    referenced_by:
+      - design/gdd/input-e-controle.md
+      - design/gdd/selo-e-fluxo.md
+    # ANTIGO: Q (F) / B (LB). Emenda Alpha 2026-11-22 tirou F e LB do círculo.
+    value: "Q / B"
+    unit: teclado / gamepad (ação selo, círculo, custo 40 de Fluxo = seal_flux_cost)
+    added: 2026-11-24
+    revised: ""
+  - name: input_bind_selo_supremo
+    status: active
+    source: design/gdd/input-e-controle.md   # R1c
+    referenced_by:
+      - design/gdd/input-e-controle.md
+      - design/gdd/selo-e-fluxo.md
+    value: "F / LB"
+    unit: teclado / gamepad (ação selo_supremo, Ultimate)
+    added: 2026-11-24
+    revised: ""
+  # ── Oficina de Reforja ──
+  - name: workshop_upgrade_count
+    status: active
+    source: design/gdd/oficina-de-reforja.md   # R1-A
+    referenced_by:
+      - design/gdd/oficina-de-reforja.md
+      - design/gdd/modificadores-e-atributos.md   # AC-32
+      - design/gdd/save-e-perfil.md   # save versao 2
+    value: 6
+    unit: melhorias canônicas (vigor, impeto, fluxo_profundo, folego, juramento, recusa; antes 5, com passada_firme)
+    added: 2026-11-24
+    revised: ""
+  - name: workshop_total_levels
+    status: active
+    source: design/gdd/oficina-de-reforja.md
+    referenced_by:
+      - design/gdd/oficina-de-reforja.md
+    # ANTIGO: 19 níveis (catálogo de 5, VS).
+    value: 17
+    unit: níveis somados (5 + 4 + 3 + 1 + 2 + 2)
+    added: 2026-11-24
+    revised: ""
+  - name: workshop_total_cost
+    status: active
+    source: design/gdd/oficina-de-reforja.md
+    referenced_by:
+      - design/gdd/oficina-de-reforja.md
+      - design/gdd/economia-de-fragmentos.md   # F3/F3-P calibram a renda contra 350
+    # ANTIGO: 380 Fragmentos (VS, 5 melhorias); 355 da proposta-alpha §9.2 também descartado.
+    value: 350
+    unit: Fragmentos para maximizar a Oficina (≈ 13 vitórias; 12–24 nos extremos, F4)
+    added: 2026-11-24
+    revised: ""
+  # ── Maldições ──
+  - name: curse_pull_steps
+    status: active
+    source: design/gdd/maldicoes.md   # R13 (Chamado do Pacto), R17 (respiro)
+    referenced_by:
+      - design/gdd/maldicoes.md
+      - design/gdd/armas-das-doutrinas.md   # Círculo de Pacto dispara o Chamado
+    value: "90 + 30"
+    unit: passos de atração + passos de respiro
+    added: 2026-11-24
+    revised: ""
+  - name: curse_call_damage
+    status: active
+    source: design/gdd/maldicoes.md   # MaldicoesTuning.dano_chamado
+    referenced_by:
+      - design/gdd/maldicoes.md
+      - design/gdd/selo-e-fluxo.md   # F5 (DPS do ciclo dos Pactos)
+    value: 34
+    unit: dano do Chamado do Pacto (dano_chamado × M_chamado; de_arma falso)
+    added: 2026-11-24
+    revised: ""
+  # ── Run, Reinos e Economia ──
+  - name: realm_count
+    status: active
+    source: design/gdd/run-e-regioes.md
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/gdd/conteudo-orientado-a-dados.md
+    value: 9
+    unit: reinos na run do Alpha (ordem 0–8, cada um com chefe; ids em entities)
+    added: 2026-11-24
+    revised: ""
+  - name: pactable_realms
+    status: active
+    source: design/gdd/chefes.md   # R9-A, opção B (decisão 3 do usuário, 2026-11-24)
+    referenced_by:
+      - design/gdd/chefes.md
+      - design/gdd/maldicoes.md   # um Primordial por pactuável
+      - design/gdd/run-e-regioes.md
+    value: "[0, 2, 5]"
+    unit: ordem dos reinos com chefe pactuável (limiar_da_beira, veio_instavel, escarpas_suspensas); chefe final nunca
+    added: 2026-11-24
+    revised: ""
+  - name: door_fragments_budget_run
+    status: active
+    source: design/gdd/portas-e-recompensas.md   # R14-A, RewardTable
+    referenced_by:
+      - design/gdd/portas-e-recompensas.md
+      - design/gdd/economia-de-fragmentos.md   # F3-A
+    value: 4
+    unit: teto de Fragmentos de porta por run (orcamento_portas_run; faixa 0–8; PV12)
+    added: 2026-11-24
+    revised: ""
+  - name: victory_income_target
+    status: active
+    source: design/gdd/economia-de-fragmentos.md   # F3-A
+    referenced_by:
+      - design/gdd/economia-de-fragmentos.md
+      - design/gdd/portas-e-recompensas.md
+      - design/gdd/conteudo-orientado-a-dados.md
+      - design/gdd/oficina-de-reforja.md
+    value: "24–30"
+    unit: Fragmentos por run vitoriosa (renda_run; inclui victory_fragments 15 e door_fragments_budget_run 4)
+    added: 2026-11-24
     revised: ""
 
 # Example:

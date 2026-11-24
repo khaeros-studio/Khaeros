@@ -1,8 +1,8 @@
 # Input e controle
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Author**: usuário + Claude (design-system; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos: ação `troca` e `ponto_mira`); 2026-11-10 (contexto Transição: R10, R11, AC-22, AC-23)
+> **Last Updated**: 2026-11-24 (emenda Alpha, Laço dos Pactos: sai o campo `ponto_mira` — o Círculo de Pacto é centrado no jogador; R1b, R2, Interactions, Edge Cases, Dependencies, AC-45 e nota dos AC-01/02 riscados; OQ 12 encerrada; `selo` Q / B e `selo_supremo` F / LB mantidos); 2026-11-22 (emenda Alpha: ação `selo_supremo` no F / LB; `selo` fica só no Q / B; R1c, buffer, migração de binds, AC-48 a AC-50, OQ 11 encerrada); 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos: ação `troca` e `ponto_mira`); 2026-11-10 (contexto Transição: R10, R11, AC-22, AC-23)
 > **Last Verified**: 2026-11-06
 > **Implements Pillar**: P3 *Reflexo que se lê* ("a esquiva sempre responde")
 > **Creative Director Review (CD-GDD-ALIGN)**: pulada (modo Lean)
@@ -73,7 +73,8 @@ código de jogo. Os nomes são `StringName`.
 | Jogo | `mirar` | vetor | cursor do mouse | analógico direito |
 | Jogo | `ataque` | botão | clique esquerdo (J) | X |
 | Jogo | `especial` | botão | clique direito (K) | Y |
-| Jogo | `selo` | botão | Q (F) | B (LB) |
+| Jogo | `selo` | botão | ~~Q (F)~~ Q (emenda Alpha, 2026-11-22) | ~~B (LB)~~ B (emenda Alpha) |
+| Jogo | `selo_supremo` (emenda Alpha, 2026-11-22) | botão | F | LB |
 | Jogo | `esquiva` | botão | Espaço (Shift, L) | A (RT) |
 | Jogo | `interagir` | botão | E | RB |
 | Jogo | `troca` (emenda Pactos, 2026-11-15) | botão | R (Tab) | LT |
@@ -103,26 +104,57 @@ aqui. Bind padrão escolhido por conflito com o mapa atual:
   Bênção (`ui_trocar_ofertas`), contexto diferente, o que a R8 permite. Tab não
   tem uso no MVP.
 - **Gamepad: LT (primário).** A sugestão era LB, mas LB é o
-  secundário do `selo`. LT é o único botão de ombro livre no contexto Jogo e
+  secundário do `selo` (desde a emenda Alpha, 2026-11-22, LB é o primário do
+  `selo_supremo`; a Troca continua no LT). LT é o único botão de ombro livre no contexto Jogo e
   espelha o RT (secundário da `esquiva`). Vira botão pela histerese da R12
   (aperta em ≥ 0,5, solta em < 0,4). Alternativa, se o usuário preferir LB:
   tirar LB do `selo` (que fica só com B).
 - Com o mapa padrão, nenhuma entrada fica em duas ações do contexto Jogo
   (AC-35 continua valendo).
 
-**R1b. Mira do Chamado do Pacto (emenda Pactos, 2026-11-15).** O Chamado é o
+**R1c. Ação `selo_supremo` (emenda Alpha, 2026-11-22).** Botão de jogo que pede a
+Ultimate do Selo (Selo e Fluxo R2b). Decisão do usuário de 2026-11-22: o círculo
+(`selo`) fica no **Q / B**, a tecla melhor, porque é usado a cada 2–3 s; a Ultimate
+(`selo_supremo`) vai para o **F / LB**. Os antigos secundários do `selo` (F e LB)
+saem dele, e o `selo` fica sem secundário.
+
+- Mesma regra do `selo`: entra no buffer como toque apertado neste passo, consumo
+  **só** "no buffer" (segurar não repete), contador único (F3).
+- O consumidor é o Selo e Fluxo, que testa a Ultimate **antes** do círculo no mesmo
+  passo (R6). Se ela sai, o `selo` não é consumido.
+- Usa a mesma mira do Combate (`mirar`); a Ultimate de hoje é centrada no jogador e
+  só usa a mira para orientar o leque.
+- Com o mapa padrão, nenhuma entrada fica em duas ações do contexto Jogo (AC-35).
+- Rótulo: `rotulo_acao("selo_supremo", dispositivo)` devolve "F" no teclado e o
+  glifo de LB no gamepad.
+
+Pilar(es): Sensação de jogo — Evidência de conclusão: AC-48 a AC-50 passando em
+gdUnit e captura do HUD com os dois rótulos em `production/qa/evidence/`.
+
+**R1b. Chamado do Pacto sem mira própria (emenda Alpha, 2026-11-24).** A arma
+dos Pactos é o **Laço dos Pactos** (Armas R2c). O Chamado é efeito do **Círculo
+de Pacto** (Especial, botão `especial`), centrado na posição do jogador
+(Maldições R13, Combate R3.1): não precisa de ponto mirado. O campo
+`ponto_mira` **sai da amostra**; o Especial usa só o botão `especial` e o
+Chicote usa `mirar` (R5) como qualquer `arco`. Os binds de `selo` (Q / B) e
+`selo_supremo` (F / LB) não mudam (R1c).
+
+Pilar(es): qualidade técnica — Evidência de conclusão: AC-01/AC-02 passam com a
+amostra de 8 campos, sem `ponto_mira`.
+
+~~**R1b. Mira do Chamado do Pacto (emenda Pactos, 2026-11-15).** O Chamado é o
 Especial da Besta do Vínculo e usa a **mesma mira do Especial**: `mirar` (R5) e
 o botão `especial`. O salto precisa de um **ponto** (Maldições F4,
-`pos_mirada`), por isso a amostra ganha o campo `ponto_mira` (R2):
+`pos_mirada`), por isso a amostra ganha o campo `ponto_mira` (R2):~~
 
-- `fonte_mira = mouse`: o ponto do cursor em mundo, o mesmo que já gera `mirar`
-  (conversão da Cena 3/4 R9/F6).
-- `fonte_mira = automatica`, critério 2 (F4): a posição do inimigo escolhido.
-- nos outros casos (analógico e critérios 3 a 5): **vazio**. O consumidor usa
+- ~~`fonte_mira = mouse`: o ponto do cursor em mundo, o mesmo que já gera `mirar`
+  (conversão da Cena 3/4 R9/F6).~~
+- ~~`fonte_mira = automatica`, critério 2 (F4): a posição do inimigo escolhido.~~
+- ~~nos outros casos (analógico e critérios 3 a 5): **vazio**. O consumidor usa
   `pos_jogador + mirar × alcance` (no Chamado, `alcance_chamado_px`, salto ao
-  alcance máximo na direção da mira).
+  alcance máximo na direção da mira).~~
 
-Esta camada não conhece o alcance do Chamado; só entrega o ponto ou vazio.
+~~Esta camada não conhece o alcance do Chamado; só entrega o ponto ou vazio.~~
 
 **R2. Amostragem.** Uma vez por passo de física (60/s), **antes** de qualquer
 sistema de jogo, esta camada produz uma **amostra de entrada**:
@@ -132,7 +164,8 @@ sistema de jogo, esta camada produz uma **amostra de entrada**:
 - `fonte_mira`: `mouse`, `analogico` ou `automatica` (R5);
 - `intensidade_mira`: o módulo do analógico direito depois da zona morta (F2),
   de 0 a 1; vale 0 quando `fonte_mira` não é `analogico`;
-- `ponto_mira`: vec2 de mundo ou vazio (R1b; emenda Pactos, 2026-11-15);
+- ~~`ponto_mira`: vec2 de mundo ou vazio (R1b; emenda Pactos, 2026-11-15);~~
+  (sai, emenda Alpha, 2026-11-24, R1b)
 - botões **segurados**;
 - botões **apertados neste passo**;
 - o **buffer** (R6);
@@ -219,6 +252,12 @@ Ele decide a fonte da mira (R5) e os ícones de comando da UI.
   de um Ataque ou de uma Esquiva. Emitir `troca_indisponivel` uma vez por toque
   novo é do GDD de Maldições (R11), com a flag "apertado neste passo" desta
   camada, como em `selo_sem_fluxo`.
+
+- **Selo supremo (emenda Alpha, 2026-11-22):** `selo_supremo` entra no buffer
+  como o `selo` (só buffer, contador único, prazo congelado no hitstop). O Selo e
+  Fluxo o consome no mesmo item do `selo`, **antes** dele: a ordem de prioridade
+  passa a ser **Esquiva > Especial > Ataque > Selo supremo > Selo > Troca**. A ordem
+  de execução dos consumidores não muda (Movimento → Combate → Selo → Maldições).
 
 As regras de cancelamento (a esquiva cancela a recuperação etc.) são do GDD de
 Movimento e esquiva.
@@ -370,8 +409,8 @@ injetam sequências roteirizadas de amostras, sem dispositivo real.
 |---|---|---|---|
 | Movimento e esquiva | `mover`, `esquiva` (só buffer) | — | este GDD (amostra), Movimento (cancelamentos) |
 | Combate núcleo / Armas | `ataque`, `especial`, `mirar`, segurados, buffer | consumo do buffer ("executei X") | idem |
-| Selo e Fluxo | `selo` (só buffer), `mirar` | consumo do buffer | idem |
-| Maldições (emenda Pactos, 2026-11-15) | `troca` (só buffer, apertado neste passo); `mirar` e `ponto_mira` para o Chamado (via Armas, Especial) | consumo do buffer ("executei troca") | este GDD (amostra), Maldições (condições e recusa) |
+| Selo e Fluxo | `selo` (só buffer), `mirar`; **(emenda Alpha, 2026-11-22)** `selo_supremo` (só buffer) | consumo do buffer | idem |
+| Maldições (emenda Pactos, 2026-11-15) | `troca` (só buffer, apertado neste passo); ~~`mirar` e `ponto_mira` para o Chamado (via Armas, Especial)~~ (emenda Alpha, 2026-11-24: o Chamado não lê mira) | consumo do buffer ("executei troca") | este GDD (amostra), Maldições (condições e recusa) |
 | Cena 3/4 e câmera | `fonte_mira`, `intensidade_mira` (amostra) e consulta de cursor (render), para o lookahead (Cena F2) | conversão tela → mundo do cursor | Cena 3/4 (conversão), este GDD (amostra e consulta) |
 | IA / Câmaras e ondas | — | consulta de alvos (inimigo mais próximo, ≤ raio, fora do spawn) | este GDD (pergunta), IA (resposta) |
 | Tela de bênção / Menus | `ui_*`, atalhos 1–3, troca de ofertas, contexto Texto | troca de contexto (Jogo, Bênção, Menu, Texto) | este GDD |
@@ -446,6 +485,12 @@ termina em `> troca` (consumidor Maldições, depois do Selo; R6). A fórmula n�
 muda: com `troca`, `P = apertados_neste_passo ∩ {esquiva, especial, ataque,
 selo, troca}`. Ex.: Troca tocada no passo 0 durante um hitstop de 6 passos
 (0–5): T fica em 10 até o passo 5, a Troca vale do passo 6 ao 14 e some no 15.
+
+**Emenda Alpha (2026-11-22):** o conjunto passa a `{esquiva, especial, ataque,
+selo_supremo, selo, troca}`, e a ordem de consumo é **esquiva > especial > ataque >
+selo_supremo > selo > troca**. A fórmula não muda. Ex.: `selo_supremo` tocado no
+passo 0 com carga 87,5; o círculo completa a carga no passo 2; a Ultimate sai no
+passo 3 (T ainda > 0).
 
 **Variables:**
 | Variable | Type | Range | Source | Description |
@@ -619,11 +664,22 @@ contínuos.
   lista R, Tab, G, C (teclado) ou LT, D-pad baixo, D-pad esquerda (gamepad), sem
   tirar bind de outra ação, e o aviso `INPUT_ACAO_NOVA` aparece uma vez por
   sessão na tela de remapeamento.
-- **Se o cursor estiver sobre o personagem ao usar o Chamado** (vetor zero):
+- **(emenda Alpha, 2026-11-22) Se um arquivo de binds antigo (sem
+  `selo_supremo`) for carregado:** se o `selo` do arquivo ainda tem F (teclado)
+  ou LB (gamepad) como secundário **padrão antigo**, esse bind **passa** para o
+  `selo_supremo` e sai do `selo` (é o mapa novo, não uma escolha do usuário). Se o
+  usuário pôs F ou LB em outra ação, o `selo_supremo` recebe o primeiro bind livre
+  da lista F, G, V, C (teclado) ou LB, D-pad cima, D-pad direita (gamepad), sem
+  tirar bind de outra ação, e o aviso `INPUT_ACAO_NOVA` aparece uma vez por sessão.
+- **Se `selo` e `selo_supremo` forem tocados no mesmo passo:** os dois entram no
+  buffer; o Selo e Fluxo decide (Ultimate primeiro; Selo R2b).
+- ~~**Se o cursor estiver sobre o personagem ao usar o Chamado** (vetor zero):
   `mirar` mantém a direção anterior (R5) e `ponto_mira` vale a posição do
-  jogador; Maldições F4 trata `||u|| = 0` com `mira × alcance_chamado_px`.
-- **Se o inimigo da mira automática sumir no passo do Chamado:** a amostra
-  daquele passo já escolheu (F4); `ponto_mira` é a posição dele naquele passo.
+  jogador; Maldições F4 trata `||u|| = 0` com `mira × alcance_chamado_px`.~~
+- ~~**Se o inimigo da mira automática sumir no passo do Chamado:** a amostra
+  daquele passo já escolheu (F4); `ponto_mira` é a posição dele naquele passo.~~
+  (emenda Alpha, 2026-11-24: sem `ponto_mira`, os dois casos deixam de existir;
+  a mira do Círculo é irrelevante, ele é centrado no jogador.)
 
 ## Dependencies
 
@@ -649,8 +705,8 @@ diretamente.
 | Combate núcleo | Forte | `ataque`, `especial`, `mirar`, segurados, buffer |
 | Armas das Doutrinas | Forte (via Combate) | Ataque e Especial segurados (R7) |
 | Selo e Fluxo | Forte | `selo`, `mirar`, buffer |
-| Maldições (emenda Pactos, 2026-11-15) | Forte | `troca` (buffer, apertado neste passo); `mirar` e `ponto_mira` do Chamado, via Armas (Especial). Maldições lista o Input em "Depends On" (Forte, emenda) |
-| Armas das Doutrinas — Besta do Vínculo (emenda Pactos, 2026-11-15) | Forte (via Combate) | `ponto_mira` no Especial `Chamado do Pacto` (R1b) |
+| Maldições (emenda Pactos, 2026-11-15) | Forte | `troca` (buffer, apertado neste passo); ~~`mirar` e `ponto_mira` do Chamado, via Armas (Especial)~~ (emenda Alpha, 2026-11-24). Maldições lista o Input em "Depends On" (Forte, emenda) |
+| Armas das Doutrinas — ~~Besta do Vínculo~~ Laço dos Pactos (emenda Alpha, 2026-11-24) | ~~Forte (via Combate)~~ — | ~~`ponto_mira` no Especial `Chamado do Pacto` (R1b)~~; usa `ataque`, `especial` e `mirar` como as outras armas |
 | Tela de bênção e componente de carta | Forte | `ui_*`, atalhos 1–3, troca de ofertas, contexto Bênção; consulta `rotulo_acao(acao, dispositivo)` |
 | Menus | Forte | `ui_*`, `pausar`, estado Remapeando |
 | HUD | Suave | Dispositivo ativo (ícones de comando); consulta `rotulo_acao(acao, dispositivo)` |
@@ -967,8 +1023,9 @@ Requirements). Som de navegação de menu é do GDD de Áudio.
 
 **Troca e mira do Chamado (emenda Pactos, 2026-11-15)**
 
-> AC-01 e AC-02 passam a contar a ação `troca` e o campo `ponto_mira`: o
-> conjunto de ações é o da R1 com `troca`, e a amostra tem **9 campos**. Os
+> AC-01 e AC-02 passam a contar a ação `troca` ~~e o campo `ponto_mira`~~: o
+> conjunto de ações é o da R1 com `troca`, e a amostra tem ~~**9 campos**~~
+> **8 campos** (emenda Alpha, 2026-11-24: sem `ponto_mira`). Os
 > demais ACs antigos não mudam.
 
 - **AC-41 [L] R1a — binds padrão da Troca.** **GIVEN** o mapa padrão **WHEN** se
@@ -987,10 +1044,13 @@ Requirements). Som de navegação de menu é do GDD de Áudio.
   passo roda **THEN** a esquiva e o ataque são consumidos pelos seus donos e a
   Troca pelo consumidor Maldições no mesmo passo **AND** consumir a Troca não
   remove os outros nem muda o prazo.
-- **AC-45 [L] R1b — `ponto_mira`.** **GIVEN** mouse ativo com o cursor no ponto
+- **AC-45 [L] R1b — sem `ponto_mira` (emenda Alpha, 2026-11-24).** **GIVEN**
+  qualquer fonte de mira **THEN** a amostra não tem o campo `ponto_mira` **AND**
+  o Especial do Laço lê só o botão `especial`.
+  ~~**AC-45 [L] R1b — `ponto_mira`.** **GIVEN** mouse ativo com o cursor no ponto
   de mundo (1000, 500) **THEN** `ponto_mira` = (1000, 500) **AND** com gamepad,
   analógico direito na zona morta e um inimigo em (900, 500) no raio, `ponto_mira`
-  = (900, 500) **AND** com o analógico direito ativo, `ponto_mira` é vazio.
+  = (900, 500) **AND** com o analógico direito ativo, `ponto_mira` é vazio.~~
 - **AC-46 [I] Edge — arquivo de binds sem `troca`.** **GIVEN** um
   `input_binds.cfg` antigo sem `troca` e com R atribuído ao `especial` no teclado
   **WHEN** o jogo carrega **THEN** `troca` recebe Tab (primeiro livre), o
@@ -999,6 +1059,22 @@ Requirements). Som de navegação de menu é do GDD de Áudio.
 - **AC-47 [L] rótulo da Troca.** Com os binds padrão, `rotulo_acao("troca",
   teclado)` devolve "R" e `rotulo_acao("troca", gamepad)` o glifo de LT; com a
   Troca remapeada para G, a consulta seguinte devolve "G".
+
+**Selo supremo (emenda Alpha, 2026-11-22)**
+
+- **AC-48 [L] R1c — binds padrão.** Mapa padrão: `selo` = Q (teclado) e B
+  (gamepad), sem secundário; `selo_supremo` = F e LB; a varredura do AC-35 não acha
+  nenhuma entrada em duas ações do contexto Jogo; `rotulo_acao("selo_supremo",
+  teclado)` devolve "F" e, no gamepad, o glifo de LB.
+- **AC-49 [L] R6/F3 — buffer.** `selo_supremo` tocado no passo 0 fica no buffer;
+  segurar F não repete; com `selo` e `selo_supremo` no buffer, a consulta do Selo e
+  Fluxo vê os dois e consumir `selo_supremo` não remove `selo`; o prazo é o
+  contador único (10 passos, congelado no hitstop).
+- **AC-50 [L] Edge — migração.** **GIVEN** um `input_binds.cfg` antigo com
+  `selo` = Q (F) / B (LB) **WHEN** o jogo carrega **THEN** `selo` = Q / B,
+  `selo_supremo` = F / LB e nenhum `INPUT_ACAO_NOVA`; com F remapeado para
+  `interagir` no arquivo antigo, `selo_supremo` recebe G e `INPUT_ACAO_NOVA` aparece
+  uma vez.
 
 Fora do escopo: "a Esquiva sempre responde" (P3) é critério do GDD de
 Movimento. Aqui só se garantem o AC-16 e o AC-18. Cobertura: R1–R13 e F1–F5 têm
@@ -1022,6 +1098,7 @@ cross-review de 2026-11-06 entrou o AC-38.
 | 8 | O RNG (UI Requirements, campo de seed) diz que o campo é "usável por teclado e gamepad"; aqui o gamepad só navega até ele e não digita (R10 Texto). Alinhar o texto do RNG | game-designer | Próxima revisão do GDD de RNG |
 | 9 | ~~`ui_*` durante o passe de morte~~ **Resolvida (2026-11-13):** não valem; o Menu só abre na tela final (Edge Cases, States, AC-40) | — | — |
 | 10 | Trava de 500 ms / 300 ms contra escolha acidental (Art Bible §7.6) | ux-designer | GDD da Tela de bênção |
-| 11 | **(emenda Pactos, 2026-11-15)** Bind padrão da `troca`: R / Tab e LT (R1a), em vez de Q / Tab e LB da Maldições OQ1, que colidem com o `selo`. Alternativa: LB na Troca e o `selo` só com B | usuário | aprovação da emenda |
-| 12 | **(emenda Pactos, 2026-11-15)** Campo `ponto_mira` (R1b) e salto ao alcance máximo com analógico. Alternativa: escalar a distância pela `intensidade_mira` | usuário + game-designer | aprovação da emenda |
+| 11 | **(emenda Pactos, 2026-11-15)** Bind padrão da `troca`: R / Tab e LT (R1a), em vez de Q / Tab e LB da Maldições OQ1, que colidem com o `selo`. Alternativa: LB na Troca e o `selo` só com B. **(emenda Alpha, 2026-11-22)** Encerrada: a Troca fica em R / Tab e LT; o `selo` fica só com Q / B e o LB vai para o `selo_supremo` (decisão do usuário) | usuário | resolvida (2026-11-22) |
+| 14 | **(emenda Alpha, 2026-11-22)** O `selo` ficou sem bind secundário no teclado (F foi para o `selo_supremo`). Dar outro secundário ao `selo`? | usuário + ux-designer | `/ux-design` do HUD |
+| 12 | **(emenda Pactos, 2026-11-15)** Campo `ponto_mira` (R1b) e salto ao alcance máximo com analógico. Alternativa: escalar a distância pela `intensidade_mira`. **(emenda Alpha, 2026-11-24)** Encerrada: `ponto_mira` sai (Círculo centrado no jogador) | usuário + game-designer | resolvida (2026-11-24) |
 | 13 | **(emenda Pactos, 2026-11-15)** Chave nova `INPUT_ACAO_NOVA` e lista de binds livres para ação nova em arquivo antigo (Edge Cases) | usuário | aprovação da emenda |

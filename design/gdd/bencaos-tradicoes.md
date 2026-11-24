@@ -1,8 +1,8 @@
 # Bênçãos (Tradições)
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-24: bênção repetida sobe de raridade)
 > **Author**: usuário + Claude (design-system, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (AC-BN-07 alinhado à R13-P); 2026-11-16 (emenda Pactos, 2026-11-15: R13-P, R14-P, F4-P, Edge Cases, AC-BN-24 a 26, OQ 12–13)
+> **Last Updated**: 2026-11-24 (emenda Alpha, decisão 4 do usuário: oferta de Tradição já possuída aprimora a raridade, Comum → Rara → Épica; na Épica sai do sorteio — R2-A, R5-A, F4-A, Overview, F4-P, Edge Cases, AC-BN-27 a 31, OQ 1 e 14); 2026-11-18 (AC-BN-07 alinhado à R13-P); 2026-11-16 (emenda Pactos, 2026-11-15: R13-P, R14-P, F4-P, Edge Cases, AC-BN-24 a 26, OQ 12–13)
 > **Last Verified**: 2026-11-11
 > **Implements Pillar**: P1 *Toda bênção é uma filosofia*; P4
 
@@ -29,7 +29,10 @@ oferta quando a câmara limpa dá bênção; este sistema sorteia 3 cartas, deix
 jogador escolher e entrega a escolhida ao Modificadores, que aplica o efeito.
 
 - **O pool:** as **18 Tradições** do cânone, de todas as Doutrinas, para qualquer
-  arma (decisão do usuário, 2026-11-11). Uma bênção nunca se repete nem evolui.
+  arma (decisão do usuário, 2026-11-11). ~~Uma bênção nunca se repete nem evolui.~~
+  **(emenda Alpha, 2026-11-24)** Uma Tradição já possuída pode voltar à oferta como
+  **aprimorar**: sobe um degrau de raridade (Comum → Rara → Épica). Na Épica, sai do
+  sorteio (R2-A).
 - **A oferta:** 3 cartas (bênçãos distintas), cada uma com raridade sorteada (60%
   Comum, 30% Rara, 10% Épica; ×1, ×1,5, ×2). **Sorteio puro**, sem garantia de
   Doutrina: é possível uma run sem nenhuma Tradição da arma (OQ 8).
@@ -39,6 +42,10 @@ jogador escolher e entrega a escolhida ao Modificadores, que aplica o efeito.
   defensivo: o Limiar dá no máximo 4 bênçãos (o pool termina em 14), e o caso só se
   testa por injeção. **(emenda Pactos, 2026-11-15)** Com o chefe, o Limiar dá até
   **5** (Portas F3-P): o pool termina em **13** e continua sem esgotar (R13-P).
+  ~~(o pool termina em 13)~~ **(emenda Alpha, 2026-11-24)** O pool passa a ser "Tradições
+  ainda não Épicas". Na árvore do Alpha (até ~21 recompensas de bênção por run, Portas
+  F3-A) ele não esgota: a oferta tem 3 cartas garantidas até a 16ª tomada e o
+  esgotamento total exige ≥ 18 tomadas (F4-A).
 - **Sem Mestre:** no MVP a oferta é anônima; o Mestre de cada Doutrina é da fatia
   vertical.
 
@@ -62,8 +69,8 @@ puro e troca com base 0.
 **R1. Escopo.** As 18 `BoonDef` (Tradições, ids `trad_*` do cânone) formam o pool.
 Nome, descrição e efeito vêm do dado; os efeitos são do Modificadores.
 
-**R2. Pool.** 18 menos as já tomadas. Uma bênção **nunca se repete nem evolui**
-(cânone).
+**R2. Pool.** ~~18 menos as já tomadas. Uma bênção **nunca se repete nem evolui**
+(cânone).~~ Substituída pela R2-A (emenda Alpha, 2026-11-24).
 
 **R3. Oferta.** As Portas pedem com `pedir_oferta(região, índice_câmara)` (o índice
 da câmara na região, o mesmo de Portas R7; no MVP, com uma região, igual ao número
@@ -139,13 +146,13 @@ as de índice **0, 1, 2, 4 e 5** (3 é o santuário; 6 é o chefe, cuja recompen
 dos Chefes), com as chaves desses índices (R4). O aviso PV8 das Portas (pool da
 região < `1 + k`) não dispara com o catálogo de fábrica (18 ≥ 5).
 
-**R14-P. Bênçãos com a Besta do Vínculo.** Nenhum efeito novo; esta regra só
-registra como os efeitos de hoje valem quando a arma é a Besta (Armas R2b) e a
+**R14-P. Bênçãos com ~~a Besta do Vínculo~~ o Laço dos Pactos (emenda Alpha, 2026-11-24).** Nenhum efeito novo; esta regra só
+registra como os efeitos de hoje valem quando a arma é ~~a Besta (Armas R2b)~~ o Laço dos Pactos (Armas R2c; emenda Alpha, 2026-11-24) e a
 Maldição luta junto. A Maldição é um portador sem slot (Modificadores R14):
 - **Propagam para a Maldição** (hipótese do Modificadores R14, `tipos_propagados_maldicao`
   **[a confirmar]** lá, OQ 7): `dano_todo_pct` e `velocidade_pct`, como espelho em
   cada portador da dupla, inclusive a Exausta na reserva.
-- **Só no jogador** (não propagam): `dano_ataque_pct` (sobe o Virote),
+- **Só no jogador** (não propagam): `dano_ataque_pct` (sobe ~~o Virote~~ o Chicote do Vínculo; emenda Alpha, 2026-11-24),
   `dano_especial_pct` (sobe o Pouso do Chamado, que usa o grupo Especial do
   jogador, Modificadores R12), `dano_vida_baixa_pct`, `dano_enesimo_acerto` e
   `dano_apos_esquiva` (os acertos da Maldição não contam acerto) e os gatilhos
@@ -155,13 +162,48 @@ Maldição luta junto. A Maldição é um portador sem slot (Modificadores R14):
 - **Cura por acerto:** nenhuma Tradição do pool nem arma de fábrica cura por
   acerto (Modificadores R12, l. 292; a cura do Laço não foi herdada, Armas R2b).
   Nada a anotar no MVP.
-- **Risco declarado:** a Maldição faz ~60% do DPS composto da Besta (Armas F7);
+- **Risco declarado:** a Maldição faz ~~~60% do DPS composto da Besta (Armas F7)~~ ~45% do DPS composto do Laço dos Pactos (Armas F7-A, [a confirmar]; emenda Alpha, 2026-11-24);
   as Tradições de slot (ex.: **Traço Único**, +25% Ataque) sobem só a parte do
   jogador, e a de Especial vale +3,3% do composto contra 6,3% na Lâmina (Armas OQ
   14). Com Pactos, as Tradições de `dano_todo_pct` ficam relativamente mais fortes.
   Não se corrige aqui: medir no `/balance-check` antes da fatia de Pactos (OQ 12).
 - **Sem Tradições nem Mestre de Pactos novos no MVP:** o pool continua o das 18
   (R1). As 3 Tradições próprias de Pactos e a Mestre Sorcha ficam para depois.
+
+#### Regras da emenda Alpha (emenda Alpha, 2026-11-24)
+
+> Decisão 4 do usuário (`production/session-state/decisoes-revisao-final.md`). Motivo:
+> a árvore de 9 reinos dá 12–15 bênçãos por run, até ~21 com o Altar do Preço (Portas
+> F3-A); o pool "sem repetição" de 18 esgotaria e converteria bênção em Fragmentos.
+> Diverge do cânone ("nunca evolui"), declarado.
+>
+> Pilar(es): Profundidade, Rejogabilidade — Evidência de conclusão: AC-BN-27 a 31
+> verdes; telemetria de playtest com 0 `sem_bencao` em runs vencedoras e ≥ 1
+> aprimoramento escolhido em ≥ 60% delas.
+
+**R2-A. Pool com aprimoramento.** Substitui R2. Cada Tradição tem um **nível na run**:
+`nenhum`, `comum`, `rara` ou `epica`.
+- `livres` = as Tradições com nível ≠ `epica`, **na ordem do manifesto** (como R4). O
+  pool `n` = nº de `livres`. `restantes()` devolve `n`.
+- Uma Tradição em `comum` ou `rara` pode sair na oferta como carta de **aprimorar**.
+- Uma Tradição que chega a `epica` (tomada Épica, ou aprimorada até Épica) **sai** de
+  `livres` e nunca mais é ofertada nesta run.
+- R9 (reset) zera todos os níveis para `nenhum`.
+
+**R4-A. Raridade da carta de aprimorar.** O sorteio R4 não muda: F7 sobre `livres`, 6
+reais por oferta e por troca. Na carta de uma Tradição possuída, o real de `raridade`
+dessa carta é **consumido e descartado**; a raridade da carta é **nível atual + 1
+degrau** (Comum → Rara; Rara → Épica). O `raridade_bonus` (R7) **não** se aplica a ela
+(o degrau é sempre 1). A carta leva `aprimorar = true` no `CartaView` (Tela de bênção).
+
+**R5-A. Escolha de aprimorar.** Acrescenta à R5. Ao pegar uma carta de aprimorar:
+1. o Modificadores **troca** a raridade do efeito já aplicado (`valor × escala[antiga]`
+   → `valor × escala[nova]`); não soma uma 2ª instância;
+2. `tomadas()` mantém **uma entrada por Tradição**, na ordem da 1ª tomada, com a
+   raridade atualizada;
+3. emite `bencao_tomada(id, raridade, aprimorada = true)` (Telemetria, HUD) e
+   `bencao_escolhida`.
+Uma carta nova (nível `nenhum`) emite `aprimorada = false`, como antes.
 
 ### States and Transitions
 
@@ -203,7 +245,34 @@ n termina em 14 e o pool não esgota sem debug.
 
 **F4-P. Pool com chefe** (emenda Pactos, 2026-11-15). Teto de 5 bênçãos (Portas
 F3-P): n termina em **13**; F1 na última oferta = 3/13 (**0,231**). Com a média
-4,58, o pool final médio é 13,42. Folga até esgotar: 18 − 5 = 13 cartas.
+4,58, o pool final médio é 13,42. ~~Folga até esgotar: 18 − 5 = 13 cartas.~~
+**(emenda Alpha, 2026-11-24)** Com a R2-A, no Limiar o pool só cai quando uma Tradição
+chega à Épica: n ≥ 13 continua valendo (5 tomadas tiram no máximo 5); a folga até
+esgotar passa a ser a da F4-A.
+
+**F4-A. Esgotamento do pool com aprimoramento** (emenda Alpha, 2026-11-24).
+
+`passos(t) = 3 − r0(t)` ; `T_esg = Σ_{t=1}^{18} passos(t)` ; `n(k) = 18 − E(k)`
+
+| Variável | Tipo | Faixa | Descrição |
+|---|---|---|---|
+| `r0(t)` | int | 0–2 | raridade da 1ª tomada da Tradição t (0 Comum, 1 Rara, 2 Épica) |
+| `passos(t)` | int | 1–3 | tomadas da Tradição t até ela sair do sorteio |
+| `T_esg` | int | 18–54 | tomadas da run até o pool zerar (todas Épicas) |
+| `E(k)` | int | 0–18 | Tradições em Épica depois de k tomadas |
+| `n(k)` | int | 0–18 | pool depois de k tomadas |
+
+- **Esperado:** `E[passos] = 0,6 × 3 + 0,3 × 2 + 0,1 × 1 = 2,5` → `E[T_esg] = 18 × 2,5 = 45`.
+- **Garantias:** `T_esg ≥ 18` (pool nunca zera antes da 18ª tomada); oferta de 3
+  cartas exige `n ≥ 3`, isto é, `E(k) ≤ 15`, garantida para `k ≤ 15` e, na prática,
+  muito além.
+- **Run de 21 recompensas** (teto do Alpha): zerar exigiria ≥ 15 Tradições tomadas
+  **já Épicas** na 1ª vez (`18 + nº de não Épicas ≤ 21`). Com P(Épica) = 0,1 por carta,
+  é desprezível (< 10⁻⁹). **Example:** run com 21 tomadas, 6 delas aprimoramentos (4
+  Comum → Rara, 2 Rara → Épica) e 1 Épica direta: 15 Tradições distintas, `E(21)` =
+  3, `n` = **15**; a última oferta tem 3 cartas e F1 = 3/15 (0,2).
+- **Leitura:** as 18 Tradições bastam para runs de até ~21 recompensas de bênção
+  (decisão 4); `sem_bencao` continua código defensivo, testado por injeção.
 
 **F5. Exemplo de sorteio (F7 do RNG).** n = 18 (índices 0 a 17 do manifesto), u =
 (0,5; 0; 0,99): i = 0 → j = 0 + `F4(18)` = 9, troca 0 ↔ 9; i = 1 → j = 1 + `F4(17)` =
@@ -226,6 +295,14 @@ ou `trocas_iniciais` negativa; BN2 (erro) `RarityTable` com pesos que não somam
 ou escalas não crescentes.
 
 ## Edge Cases
+
+**(emenda Alpha, 2026-11-24) Aprimoramento**
+- **A troca vira uma carta nova em aprimorar (ou o contrário):** normal; a carta mostra
+  o estado da Tradição no momento do sorteio.
+- **Oferta só com cartas de aprimorar:** permitida; o jogador escolhe qual sobe.
+- **Altar do Preço (raridade mínima Rara) oferta uma Tradição em Comum:** a carta é de
+  aprimorar e vira Rara (o degrau já atende ao mínimo); em Rara, vira Épica.
+- **Mesma Tradição duas vezes na mesma oferta:** impossível (F7 sorteia distintas).
 
 **Oferta**
 - **Pool com 1 ou 2 bênçãos:** a oferta tem 1 ou 2 cartas; os 6 reais são consumidos
@@ -255,7 +332,7 @@ ou escalas não crescentes.
 - **Bênção de `dano_todo_pct` com uma Maldição Exausta ou só 1 pactuada:** o espelho
   entra em cada portador que existir (Modificadores Edge Cases); a Bênçãos não faz
   nada diferente.
-- **Traço Único com a Besta:** aplica só ao Virote; a carta mostra o mesmo texto
+- **Traço Único com ~~a Besta~~ o Laço dos Pactos:** aplica só ~~ao Virote~~ ao Chicote do Vínculo (emenda Alpha, 2026-11-24); a carta mostra o mesmo texto
   (sem nota de Pactos na carta no MVP) **[a confirmar]**.
 
 **Mundo**
@@ -330,7 +407,14 @@ quando o GDD for aprovado.
 - **AC-BN-23 [L] Validação.** `tamanho_oferta` 0 ou 6 e `trocas_iniciais` −1: BN1; pesos 0 / 0 / 0 ou escalas 1 / 1 / 2: BN2.
 - **AC-BN-24 [L] R13-P — cinco ofertas (emenda Pactos, 2026-11-15).** GIVEN a Fixture BN e 5 pedidos com as chaves 0, 1, 2, 4 e 5, pegando sempre a carta 0, WHEN a 5ª oferta abre, THEN ela tem 3 cartas distintas, nenhuma já tomada; depois da escolha, `restantes()` = 13, `tomadas()` tem 5 entradas e nenhum `sem_bencao` foi emitido.
 - **AC-BN-25 [L] F4-P — presença com 13 livres.** Com seed fixa, pool 13 e 100 000 ofertas num fluxo contínuo, cada bênção aparece com frequência 0,2308 (± 0,005).
-- **AC-BN-26 [I] R14-P — Besta.** GIVEN a Besta com 1 Maldição em campo, WHEN o jogador pega Traço Único Comum, THEN o M do Virote sobe e o `dano_todo` da Maldição não muda; WHEN pega uma bênção de `dano_todo_pct`, THEN o portador da Maldição ganha o espelho no mesmo passo (dublê do Modificadores; números no Modificadores AC-34/35).
+- **AC-BN-26 [I] R14-P — ~~Besta~~ Laço dos Pactos.** GIVEN ~~a Besta~~ o Laço dos Pactos com 1 Maldição em campo, WHEN o jogador pega Traço Único Comum, THEN o M ~~do Virote~~ do Chicote do Vínculo (emenda Alpha, 2026-11-24) sobe e o `dano_todo` da Maldição não muda; WHEN pega uma bênção de `dano_todo_pct`, THEN o portador da Maldição ganha o espelho no mesmo passo (dublê do Modificadores; números no Modificadores AC-34/35).
+
+**(emenda Alpha, 2026-11-24)**
+- **AC-BN-27 [L] R2-A — aprimorar.** GIVEN O Muro de Pedras tomada Comum, WHEN ela sai numa oferta, THEN a carta tem `aprimorar = true` e raridade Rara (com qualquer u de `raridade`); ao pegar, a Vida máxima base 100 vai de 125 a 138, `tomadas()` tem 1 entrada (Rara) e sai `bencao_tomada(id, rara, true)`.
+- **AC-BN-28 [L] R2-A — Épica sai.** GIVEN uma Tradição em Rara, WHEN é aprimorada, THEN fica Épica, `restantes()` cai 1 e ela não aparece em 10 000 ofertas seguidas; uma Tradição tomada Épica de primeira também sai.
+- **AC-BN-29 [L] R4-A — consumo e bônus.** Uma oferta com 1 carta de aprimorar consome 6 reais, como as outras; com `raridade_bonus` 1, a carta de aprimorar de uma Comum mostra Rara (não Épica).
+- **AC-BN-30 [L] F4-A — capacidade.** Com seed fixa, 21 pedidos pegando sempre a carta 0: nenhum `sem_bencao`, toda oferta com 3 cartas distintas e `restantes()` ≥ 3; com uma Fixture que força Épica em toda carta, a 18ª tomada zera o pool e o 19º pedido dá `sem_bencao`.
+- **AC-BN-31 [I] R9 — reset dos níveis.** Após Nova run, todas as Tradições voltam a `nenhum` e `restantes()` = 18.
 
 ## Open Questions
 
@@ -346,6 +430,7 @@ quando o GDD for aprovado.
 | 8 | Sinergia garantida com a Doutrina da arma e pool filtrado por arma: revisitar depois do playtest | game-designer | primeiro playtest |
 | 9 | Eventos novos: `bencao_tomada`, `oferta_aberta`, `oferta_trocada`, `oferta_ja_aberta` ainda não existem em Run, Portas, HUD e Telemetria | donos de cada GDD | próxima edição de cada um |
 | 10 | O RNG chama a profundidade de "número da câmara na run" e Portas R7 de "índice na região": iguais no MVP (uma região); alinhar quando houver mais de uma | RNG / Portas | Alpha (Veio Instável) |
-| 12 | (emenda Pactos, 2026-11-15) Tradições de slot sobem só a Besta (~60% do DPS é da Maldição); a hipótese do Modificadores R14 (propagam `dano_todo_pct` e `velocidade_pct`) está **[a confirmar]**. Medir se Pactos fica atrás da Lâmina com as bênçãos de slot | usuário + systems-designer / `/balance-check` | antes da fatia de Pactos |
-| 13 | (emenda Pactos, 2026-11-15) A carta de uma Tradição de slot deveria avisar, com a Besta, que não vale para a Maldição? Hoje não avisa **[a confirmar]** | ux-designer | playtest de Pactos |
+| 12 | (emenda Pactos, 2026-11-15) Tradições de slot sobem só ~~a Besta (~60% do DPS é da Maldição)~~ o Laço dos Pactos (~45% do DPS é da Maldição, Armas F7-A; emenda Alpha, 2026-11-24); a hipótese do Modificadores R14 (propagam `dano_todo_pct` e `velocidade_pct`) está **[a confirmar]**. Medir se Pactos fica atrás da Lâmina com as bênçãos de slot | usuário + systems-designer / `/balance-check` | antes da fatia de Pactos |
+| 13 | (emenda Pactos, 2026-11-15) A carta de uma Tradição de slot deveria avisar, com ~~a Besta~~ o Laço dos Pactos (emenda Alpha, 2026-11-24), que não vale para a Maldição? Hoje não avisa **[a confirmar]** | ux-designer | playtest de Pactos |
+| 14 | (emenda Alpha, 2026-11-24) ~~Pool × 12–15 bênçãos por run~~ **Fechada:** decisão 4 (R2-A, F4-A). Pendente nos donos: Modificadores troca a escala em vez de somar (R5-A); Telemetria grava `aprimorada`; Tela mostra "aprimorar" (feito) | Modificadores / Telemetria | próxima edição de cada um |
 | 11 | `trocas_oferta` (atributo do Modificadores) × `trocas_iniciais` (`BencaosTuning`): o dono único da base de trocas é `trocas_iniciais`; o Modificadores só soma. Ajustar o texto do Modificadores e conferir que a R6 lê o total sem contar a base duas vezes | Bênçãos / Modificadores | próxima edição do Modificadores |

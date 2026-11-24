@@ -1,8 +1,8 @@
 # Run e regiões
 
-> **Status**: Approved
-> **Author**: usuário + Claude (design-system, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos)
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
+> **Author**: usuário + Claude (design-system, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16; emenda Alpha: level-designer, 2026-11-22)
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: Fragmento de chefe passa a citar a Economia F3-A; `fragmentos_vitoria` 15; 3 chefes pactuáveis (reinos 0, 2, 5); chefes multiplicam a Vida pela `hp_mult` da F4-A, OQ 18 fechada; ids = slugs; campos da `RegionDef` com os nomes do Conteúdo R1-A; "Profundidade" = `d + 1` na UI; Besta → Laço dos Pactos; AC-RN-08, 48, 50 e 51 ajustados); 2026-11-22 (emenda Alpha, tarefas 19–24: árvore de 9 reinos, 5 camadas por reino com 7 modelos de sala, vitória no chefe do reino_8, renda e multiplicadores por reino com fórmula, resumo com reinos e ramos, chaves de RNG da árvore); 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos)
 > **Last Verified**: 2026-11-11
 > **Implements Pillar**: P2 *A Beira cobra*; P4
 
@@ -26,17 +26,30 @@
 
 **Run e regiões** é o dono do ciclo de vida da run: começa (seed, arma, estado
 inicial, primeira câmara), percorre a sequência da região e termina em **vitória**,
-**morte** ou **abandono**, com um resumo para a tela final e a Telemetria. No MVP há
-uma região, o Limiar da Beira sem chefe, e a vitória vem ao limpar a 6ª câmara.
+**morte** ou **abandono**, com um resumo para a tela final e a Telemetria. ~~No MVP há
+uma região, o Limiar da Beira sem chefe, e a vitória vem ao limpar a 6ª câmara.~~
 
 **(emenda Pactos, 2026-11-15)** Substitui a última frase acima: no MVP o Limiar tem
 **7 câmaras jogáveis**, e a 7ª (índice 6) é a da **Maldição-chefe *Soberano do
 Limiar*** (`chefes.md`). A vitória vem quando o chefe é **derrotado** (Lâmina,
 Ressonância) ou **subjugado** e resolvido (Pactos: a escolha Pactuar ou Exorcizar
 acontece **antes** da vitória). A Doutrina é escolhida entre 3 cartas (Lâmina,
-Ressonância, Besta do Vínculo). Com Pactos, a dupla de Maldições é escolhida antes da
+Ressonância, ~~Besta do Vínculo~~ **Laço dos Pactos** (emenda Alpha, 2026-11-24; Armas R2c)). Com Pactos, a dupla de Maldições é escolhida antes da
 expedição. Ao fim da run nada da run passa adiante, exceto o saldo de Fragmentos e o
 registro de pactos e vínculo (`maldicoes.md` R14).
+
+**(emenda Alpha, 2026-11-22)** Substitui "7 câmaras" e "uma região". O Alpha tem
+**9 reinos** numa árvore fixa `0→{1,2}→3→{4,5}→6→7→8` (R10-A). Uma run percorre
+**7 reinos** e escolhe o ramo duas vezes (depois do reino_0 e do reino_3). Cada reino
+tem **5 camadas** montadas a partir de **7 modelos de sala** (R3-A): 5 salas por reino,
+**35 por run vencedora**. Cada reino termina num chefe. A vitória vem no chefe do
+**reino_8** (R4-A). A renda de uma run completa mira ~~**22–30 Fragmentos**~~ **24–30
+Fragmentos** numa vitória (F2-A, Economia F3-A; emenda Alpha, 2026-11-24).
+~~Ids: `limiar` (reino_0, Limiar da Beira) e `veio_instavel` (reino_2, Veio Instável);
+os outros 7 usam o id neutro `reino_<ordem>`, com o nome aprovado na tabela da R10-A
+(`proposta-nomes-9-reinos.md` §1).~~
+**(emenda Alpha, 2026-11-24)** Ids: os **slugs** dos nomes aprovados, estáveis
+(tabela da R10-A). "reino_N" no texto é apelido pela `ordem`, não id.
 
 > **Quick reference** — Layer: `Feature` · Priority: `MVP` · Key deps: `Câmaras e ondas, Portas e recompensas, Conteúdo orientado a dados, RNG com seed` · **(emenda Pactos, 2026-11-15)** + `Chefes, Vínculo e pactos (por contrato), Maldições (suave)`
 
@@ -62,7 +75,7 @@ dela** (o resumo e os Fragmentos).
 **(emenda Pactos, 2026-11-15)** Os quatro tópicos acima passam a ser:
 
 - **Começo:** a tela de escolha (Armas R4) mostra **3 cartas**: Lâmina, Ressonância e
-  Besta do Vínculo (`WeaponDef pactos`, `maldicoes.md:462`). A carta é o juramento do
+  ~~Besta do Vínculo~~ **Laço dos Pactos** (emenda Alpha, 2026-11-24; Armas R2c) (`WeaponDef pactos`, `maldicoes.md:462`). A carta é o juramento do
   MVP: fixa a Doutrina (`lamina`, `ressonancia`, `pactos`). Com Pactos, vem em seguida a
   **escolha da dupla** de Maldições (regras: Vínculo e pactos). Depois, seed nova e a
   1ª câmara, que dá uma bênção.
@@ -118,7 +131,7 @@ Ativa, como antes. Dentro de Ativa, a câmara do chefe pode ter a fase `Subjugad
 uma parte do passo 3:
 
 1. a tela de escolha (dona: Armas R4) mostra **3 cartas**: Lâmina, Ressonância e
-   Besta do Vínculo. A última confirmada vem marcada; na primeira vez, `arma_padrao`.
+   ~~Besta do Vínculo~~ **Laço dos Pactos** (emenda Alpha, 2026-11-24). A última confirmada vem marcada; na primeira vez, `arma_padrao`.
    **No MVP a carta é o juramento:** a arma fixa a Doutrina da run (`lamina`,
    `ressonancia` ou `pactos`), porque Rito e Campus são da fatia vertical (OQ 6). A
    Run guarda a Doutrina e a expõe por `doutrina()` (consulta pedida por Chefes R12).
@@ -258,7 +271,7 @@ Fragmentos" significa em R5 e R6.
 
 **R8-P (emenda Pactos, 2026-11-15).** O reset total inclui também:
 - tudo das Maldições na run (`maldicoes.md` R14): dupla, Vida, Pronta ou Exausta,
-  recarga da Troca, marca do Virote, atrações e imobilizações;
+  recarga da Troca, marca ~~do Virote~~ do Laço (`marca_laco`; emenda Alpha, 2026-11-24), atrações e imobilizações;
 - o chefe e os lacaios invocados, com a fase `Subjugado`.
 Ficam **fora do reset**, como o saldo: o **registro de pactos e o vínculo** de cada
 espécie (dono: Vínculo e pactos; `maldicoes.md` R14: "ao fim da run nada passa
@@ -274,8 +287,8 @@ alias.
 **R10. Várias regiões (reservado).** A interface já aceita uma lista de regiões (o
 Veio Instável depois do Limiar), com `camaras_jogaveis` **por região**: ao esgotar
 uma região que não é a última, a próxima começa na câmara 0 e o índice da região
-entra no orçamento de onda (Câmaras F1). No MVP há **uma região**; o resto fica
-reservado (Alpha).
+entra no orçamento de onda (Câmaras F1). ~~No MVP há **uma região**; o resto fica
+reservado (Alpha).~~ *(Substituída pela R10-A, emenda Alpha, 2026-11-22.)*
 
 **R11. Injeção.** Recebe `RegionDef`, `RunTuning` (arma padrão, `camaras_jogaveis`,
 `fragmentos_vitoria`), o RNG (com um provedor de entropia injetável) e os eventos de
@@ -286,6 +299,148 @@ Câmaras, Portas e Combate. Os testes montam tudo em memória.
 chamada `pedir_dupla()` de Vínculo e pactos. Fornece `doutrina()` a Chefes (R12 de
 Chefes). `RunTuning.camaras_jogaveis` do Limiar = 7; `arma_padrao` aceita `pactos`.
 Os testes usam dublês de Chefes e de Vínculo e pactos.
+
+#### Regras da emenda Alpha (emenda Alpha, 2026-11-22)
+
+> Pedidas por `tarefas-alpha-gdds.md` (tarefas 19–24) e `proposta-alpha.md` §9.3.
+> O texto antigo fica; onde diverge, vale a regra "-A". Estado do código descrito,
+> não editado: `arvore_dos_reinos.gd` (9 nós, sem RNG), `mapa_masmorra.gd` (7
+> modelos em 5 camadas), `bioma_fauna.gd` (3 comuns + 1 guarda por reino),
+> `catalogo_campanha.gd` (4 regiões antigas).
+>
+> **Pilar(es): Rejogabilidade, Profundidade, Identidade — Evidência de conclusão:**
+> testes gdUnit de AC-RN-39 a AC-RN-50 verdes; uma run vencedora jogada do reino_0
+> ao reino_8 pelos dois ramos, com captura da árvore na Transição de reino; telemetria
+> de playtest com renda média de uma run completa entre 22 e 30 Fragmentos.
+
+**Vocabulário.** `r` = reino, pela ordem na árvore (0–8). `d(r)` = ~~profundidade na
+árvore~~ camada do grafo de reinos (0–6). `t(r)` = tier (1–3). `a(r)` = marca de ramo:
+−1 seguro, +1 arriscado, 0 sem irmão. Valores fixos do Alpha, guardados na `RegionDef`
+(Conteúdo, tarefa 37):
+
+**(emenda Alpha, 2026-11-24) Nomes de campo e "Profundidade".** A `RegionDef` usa a
+tabela única do **Conteúdo R1-A**: `id`, `ordem`, `conexoes`, `d`, `a`, `tier` (aqui
+`t`), `hp_mult`/`dmg_mult` (valores da F4-A), `fragmentos_chefe` (Economia F3-A),
+`arena_escala`, `fauna {comuns, guarda, encontros}`, `props`, paleta, mecânica, arena
+do chefe e chaves de texto. Onde este GDD diz `filhos`, leia `conexoes`; onde diz
+`frag_chefe` como campo, leia `fragmentos_chefe`. **"Profundidade"** só existe na UI:
+`profundidade = d + 1` (1–7). Não há campo `profundidade`: o antigo vira `ordem`; no RNG
+o termo é "índice da sala"; nas Câmaras o `p` é "nível de onda".
+
+| Ordem | Id | Nome | `d` | `t` | `a` | Filhos (`conexoes`) |
+|---|---|---|---|---|---|---|
+| 0 | ~~`limiar`~~ `limiar_da_beira` | Limiar da Beira (canônico) | 0 | 1 | 0 | 1, 2 |
+| 1 | ~~`reino_1`~~ `floresta_dos_sussurros` | Floresta dos Sussurros (canônico) | 1 | 1 | −1 | 3 |
+| 2 | `veio_instavel` | Veio Instável (canônico) | 1 | 1 | +1 | 3 |
+| 3 | ~~`reino_3`~~ `fornalha_morta` | Fornalha Morta | 2 | 2 | 0 | 4, 5 |
+| 4 | ~~`reino_4`~~ `margem_alagada` | Margem Alagada | 3 | 2 | −1 | 6 |
+| 5 | ~~`reino_5`~~ `escarpas_suspensas` | Escarpas Suspensas | 3 | 2 | +1 | 6 |
+| 6 | ~~`reino_6`~~ `observatorio_despedacado` | Observatório Despedaçado | 4 | 3 | 0 | 7 |
+| 7 | ~~`reino_7`~~ `fendas_cinzentas` | Fendas Cinzentas | 5 | 3 | 0 | 8 |
+| 8 | ~~`reino_8`~~ `garganta_da_beira` | Garganta da Beira | 6 | 3 | 0 | — |
+
+Nomes aprovados em `design/narrative/proposta-nomes-9-reinos.md` §1 (aprovação
+repassada pela coordenação em 2026-11-22; linha de cânone [PROPOSTA] a registrar pelo
+usuário no repo Khaeros, tarefa 47). Os ids ~~ficam neutros e~~ **nunca** são renomeados
+(emenda Alpha, 2026-11-24: ids = slugs estáveis; os ids antigos do código migram na
+story-015): o nome mora na chave de tradução da `RegionDef`, o id mora no Save (R16-A). No texto
+in-world, "zona" no lugar de "reino" é decisão do usuário (proposta §1).
+
+O ramo arriscado (reino_2, reino_5) bate mais forte (F4-A) e paga mais no chefe
+(F2-A). O código já trata o reino 2 e o reino 5 como mais duros que os irmãos
+(`arvore_dos_reinos.gd`, `hp_mult` 1,65 × 1,35 e 2,80 × 2,40).
+
+**R3-A. Sequência dentro do reino** (tarefa 19). Substitui R3, R3-P e a sequência linear
+"combate ×3, santuário, combate ×2, chefe". Todo reino usa o mesmo grafo de **7 modelos
+de sala** (`RoomModelDef`, Conteúdo) em **5 camadas**:
+
+| Índice | Camada | Modelo | Tipo (Câmaras R1-A) | Combate? | Saídas |
+|---|---|---|---|---|---|
+| 0 | 0 | `atrio` | `combate` | sim | 1, 2 |
+| 1 | 1 | `emboscada` | `emboscada` | sim | 3, 4 |
+| 2 | 1 | `santuario_cura` | `santuario` | não (pacífica) | 3, 4 |
+| 3 | 2 | `combate_denso` | `combate_denso` | sim | 5 |
+| 4 | 2 | ~~`altar_pacto`~~ `altar_preco` (Altar do Preço, emenda Alpha, 2026-11-24) | `altar_preco` (tipo das Câmaras; renomear lá) | não (pacífica) | 5 |
+| 5 | 3 | `elite_guarda` | `elite_guarda` | sim | 6 |
+| 6 | 4 | `camara_chefe` | `chefe` | chefe | portal(is) de reino (R10-A) |
+
+- A Run guarda o **reino** `r` e o **índice da sala** `i` (0–6) e responde às Câmaras e
+  às Portas com as saídas do grafo. Cada reino visita **exatamente 5 salas**, uma por
+  camada. A escolha na camada 1 e na 2 é feita pela porta (Portas R6-A).
+- O grafo é **fixo** no Alpha: o RNG não muda os modelos nem as ligações. A variação
+  vem das ondas, do layout, das recompensas sorteadas e do ramo (decisão de design:
+  estrutura legível; variação de modelos por reino fica para depois do Alpha, OQ 15).
+- `RunTuning.camaras_jogaveis` deixa de ser lido na árvore. Fica só para o modo de
+  teste linear do MVP (Limiar com 7 câmaras), que continua válido em fixture.
+- `p` de cada sala é das Câmaras (Câmaras R3-A: `p = camada × t(r)`).
+
+**R10-A. Árvore dos reinos** (tarefa 20). Substitui R10.
+1. **Grafo.** Acíclico, com uma raiz (reino_0), uma folha (reino_8) e as ligações da
+   tabela acima, lidas da `RegionDef` (~~`filhos`~~ `conexoes`, emenda Alpha, 2026-11-24). Todo caminho da raiz à folha tem
+   **7 reinos**. A validação (RN4, Conteúdo) recusa ciclo, nó sem caminho até a
+   folha, mais de uma raiz ou folha, e caminhos de comprimentos diferentes.
+2. **Fim do reino.** Quando o chefe de um reino `r ≠ 8` sai da luta (R4-A), a câmara
+   fica limpa e as Portas abrem **um portal por filho** de `r` (Portas R6-A): 2 no
+   reino_0 e no reino_3, 1 nos outros.
+3. **Escolha de ramo.** Interagir com um portal escolhe o reino filho. A escolha é
+   **irreversível** na run: o irmão fica `bloqueado`. A Run emite
+   `ramo_escolhido(de, para, opcoes)` (mesmo com 1 portal, `opcoes` de tamanho 1).
+4. **Transição de reino.** O portal abre a Transição (Combate R1) com a cartela do
+   reino (apresentação: nome ou "Reino desconhecido", tier, marca de ramo). No quadro
+   da metade do wipe a Run troca `r`, zera `i` para 0 e emite
+   `reino_entrou(r, d, t, a)`. Vida, Fluxo, Carga do Selo, bênçãos, Maldições e
+   recursos da run **passam** de um reino a outro sem mudança; só o estado da câmara
+   é desfeito (Câmaras).
+5. **Descoberta.** A primeira entrada num reino em qualquer run emite
+   `reino_descoberto(id)` para o Save (`save-e-perfil.md` R16-A). A árvore inteira
+   aparece desde o início da run; o que a descoberta revela é regra de Portas R13-A.
+
+**R4-A. Vitória e chefes intermediários** (tarefa 21). Substitui o gatilho da R4-P.
+- **Vitória:** só no chefe do **reino_8**: `camara_limpa(4 × t, chefe)` com `r = 8` e
+  `i = 6`. Valem os passos 1 a 3 da R4 aplicados a essa câmara (sem recompensa de
+  Portas, `fim_da_run`, crédito de `fragmentos_vitoria`, resumo, tela final sem
+  Transição).
+- **Chefe intermediário** (`r < 8`): o desfecho segue Chefes R9 igual ao do reino_8
+  (abate; ou, em Pactos e com chefe pactuável, `Subjugado` → escolha → limpa; quais
+  são pactuáveis é de Chefes, tarefa 36; **emenda Alpha, 2026-11-24:** os chefes dos
+  reinos **0, 2 e 5** — Soberano do Limiar, Guardião do Rito e o chefe das Escarpas
+  Suspensas; os outros 6 só saem por abate). Depois de `camara_limpa`: nenhuma recompensa
+  de Portas, **nenhum** `fim_da_run`, a run segue `Ativa` e as Portas abrem os portais
+  (R10-A passo 2). "Abandonar run" fica desabilitado em `Subjugado`, como na R4-P.
+- **Papel dos chefes intermediários:** fecham o reino, pagam `frag_chefe(r)` (~~F2-A~~
+  Economia F3-A, emenda Alpha, 2026-11-24; creditado pelos Chefes) e são o pico de intensidade de cada reino. Não dão bênção
+  nem cura (a recompensa antes do pico vem da sala de elite, Portas R1-A).
+
+**R7-A. Resumo com reinos e ramos** (tarefa 23). Acrescenta 3 campos aos 12 da R7-P
+(**15 campos**):
+- `reinos`: lista ordenada dos reinos entrados, cada um com `id`, `d`, `a`,
+  `salas_limpas` (0–5) e `desfecho_chefe` (`abatido`, `exorcizado`, `pactuado` ou
+  `nenhum`);
+- `ramos`: lista das escolhas de ramo, cada uma `{de, para, opcoes}`;
+- `reino_final`: id do reino em que a run terminou.
+O campo `desfecho_chefe` da R7-P passa a ser o do **reino_final**. "Câmaras limpas"
+conta todas as salas da run: uma vitória dá **35**.
+
+**R8-A. Reset da árvore.** A `nova_run` também zera o reino atual, o índice da sala,
+os bloqueios de ramo e a lista `reinos`. As descobertas (R10-A passo 5) ficam: são do
+perfil, como o saldo de Fragmentos.
+
+**R11-A. Injeção.** Recebe as 9 `RegionDef` (com ~~`d`, `t`, `a`, `filhos`,
+`hp_mult`, `dmg_mult`, `frag_chefe`~~ `id`, `ordem`, `d`, `tier`, `a`, `conexoes`,
+`hp_mult`, `dmg_mult`, `fragmentos_chefe` — nomes do Conteúdo R1-A, emenda Alpha,
+2026-11-24), os 7 `RoomModelDef` e o perfil de descobertas
+(leitura, do Save). Emite `reino_entrou`, `ramo_escolhido`, `reino_descoberto` e
+`reino_concluido(id)` (quando o chefe do reino sai da luta, R4-A). É dona do conteúdo
+da seção `[arvore]` do Save (`save-e-perfil.md` R16-A: `escrever()`/`ler()`). Os
+testes montam uma árvore dublê em memória (por exemplo 3 nós `0→{1,2}`).
+
+**R12-A. RNG da árvore e das salas** (tarefa 24, com `rng-com-seed.md` R3-A). A Run
+informa ao RNG a chave **região = ordem do reino na árvore** (0–8), não a posição do
+reino na run; e ~~**profundidade = índice da sala no reino**~~ **índice da sala** no
+reino (0–6; termo da emenda Alpha, 2026-11-24). Assim o reino_3 tem
+as mesmas salas pela mesma seed, venha a run do reino_1 ou do reino_2. A árvore em si
+**não sorteia nada** (como no código). As escolhas de ramo entram no caminho do
+contrato de reprodução (RNG R7-A).
 
 ### States and Transitions
 
@@ -340,6 +495,17 @@ chefe)` → vitória. Em `Subjugado` o mundo segue em passos vivos, a pausa abre
 | Armas das Doutrinas | 3 cartas na tela de escolha | a arma e a Doutrina | Armas (**contrato pedido**: R4 com 3 cartas) |
 | Telemetria | resumo com `desfecho_chefe` e `dupla` | — | Telemetria |
 
+**(emenda Alpha, 2026-11-22)** Dentro de Ativa, a árvore acrescenta subestados:
+
+| Subestado de Ativa | Entra quando | Sai para |
+|---|---|---|
+| Sala `i` do reino `r` | Transição de sala ou de reino | Sala seguinte (porta) ou Fim de reino (chefe limpo) |
+| Fim de reino (`r < 8`) | `camara_limpa(chefe)` com `r < 8` | Transição de reino (portal escolhido) |
+| Transição de reino | interação com um portal | Sala 0 do reino filho (`reino_entrou`) |
+| Vitória | `camara_limpa(chefe)` com `r = 8` | Encerrada (R4-A) |
+
+A pausa não abre na Transição de reino (como em qualquer Transição, R6).
+
 ## Formulas
 
 **F1. Câmaras jogáveis e `p_max`.** Câmaras jogáveis = índice da última câmara
@@ -380,12 +546,126 @@ Portas com o índice 5 recompensado (R3-P): Fragmentos nos índices 1,
 28 / 28 / 22 / 21 / 15 / 7.~~ (emenda Pactos, 2026-11-15) Chefes F6 foi emendado
 (10/25/31) e já segue esta tabela (aprovado em 2026-11-16).
 
+### Fórmulas da emenda Alpha (emenda Alpha, 2026-11-22)
+
+> `systems-designer` e `economy-designer` não consultados: modo Lean. Balanceamento
+> **NOT ASSESSED** em jogo; os valores são proposta inicial com faixa segura. `round`
+> arredonda x,5 para longe do zero (Conteúdo F7).
+
+**F1-A. Salas e `p_max` na árvore.** Substitui F1 e F1-P na árvore.
+
+`salas_run_vencedora = camadas_por_reino × reinos_por_caminho = 5 × 7 = 35`
+`p(sala) = camada × t(r)` (dono: Câmaras R3-A) ; `p_max(r) = 4 × t(r)`
+
+| Variável | Tipo | Faixa | Fonte |
+|---|---|---|---|
+| camada | int | 0–4 | `RoomModelDef` |
+| `t(r)` | int | 1–3 | `RegionDef` |
+| `p_max(r)` | int | 4, 8 ou 12 | calculado |
+
+**Exemplo:** Limiar (`t` 1): `p_max` = 4, igual ao MVP; o chefe usa `p = 4`, como
+Chefes R2. Reino_8 (`t` 3): a sala de elite tem `p = 9`, o chefe `p = 12`.
+
+**F2-A. Renda por reino e por run** (tarefa 22). Substitui F2-P na árvore.
+
+`renda_run = Σ renda(r) para r nos reinos entrados + bonus`
+`renda(r) = frag_portas(r) + frag_chefe(r)`
+`frag_portas(r) = Σ fragmentos(p)` nas salas limpas de `r` cuja recompensa foi Fragmentos (Portas F1-A)
+~~`frag_chefe(r) = chefe_base + floor(d(r) / chefe_passo) + chefe_ramo × [a(r) = +1]` ; 0 se pactuado ou sem desfecho~~
+**(emenda Alpha, 2026-11-24)** `frag_chefe(r) = RegionDef.fragmentos_chefe` do reino,
+calculado pela **Economia F3-A** (dona única da fórmula; a Run só soma). Vale 0 se
+pactuado ou sem desfecho. Com os padrões da Economia: 2/1/2/1/1/2/1/1/2 (reinos 0–8).
+`frag_portas_run = Σ frag_portas(r) ≤ orcamento_portas_run` (4, Portas R14-A)
+`bonus = fragmentos_vitoria` se vitória, senão 0
+
+| Variável | Tipo | Faixa segura | Inicial (proposta) | Fonte |
+|---|---|---|---|---|
+| `d(r)` | int | 0–6 | tabela R10-A | `RegionDef` |
+| `a(r)` | int | −1, 0, +1 | tabela R10-A | `RegionDef` |
+| ~~`chefe_base`~~ | ~~int~~ | ~~0–3~~ | ~~1~~ | ~~`RegionDef`/Economia~~ (sai: Economia F3-A) |
+| ~~`chefe_passo`~~ | ~~int~~ | ~~2–6~~ | ~~3~~ | ~~Economia~~ (sai) |
+| ~~`chefe_ramo`~~ | ~~int~~ | ~~0–2~~ | ~~1~~ | ~~Economia~~ (sai) |
+| `fragmentos_chefe` | int | 1–3 | Economia F3-A | `RegionDef` |
+| `fragmentos_vitoria` | int | ~~0–15~~ 0–35 | ~~**6** (era 15)~~ **15** (emenda Alpha, 2026-11-24) | `RunTuning` |
+| `fragmentos(p)` | int | 1–3 | Portas F1-A | `RewardTable` |
+| `orcamento_portas_run` | int | 0–8 | 4 | `RewardTable` (Portas R14-A) |
+
+**Alvo (nota da Oficina, 2026-11-22):** com a Oficina em **350**, a renda média de
+uma **run completa vencedora** fica em **22–30 Fragmentos**. A Economia calibra os
+números (tarefa 39); esta fórmula só fixa a forma e o alvo.
+
+~~`frag_chefe` com os valores iniciais: d 0, 1, 2 → 1; d 3, 4, 5 → 2; d 6 → 3; +1 no
+reino_2 e no reino_5. Soma num caminho: **12** (dois ramos seguros) a **14** (dois
+arriscados).~~
+
+~~Tabela de perfis com `fragmentos_vitoria` 6 (18 / 27 / 55 / 14), exemplo 27 e
+divergências da versão de 2026-11-22: substituídos abaixo.~~
+
+**(emenda Alpha, 2026-11-24) Contas com a Economia F3-A.** Chefes num caminho (abate):
+rota pobre `0,1,3,4,6,7,8` = **9**; rota rica `0,2,3,5,6,7,8` = **11**; rotas mistas
+= 10. Portas de Fragmentos somam no máximo `orcamento_portas_run` = 4.
+
+| Perfil (vitória) | Portas de Fragmentos | Chefes | Vitória | Total |
+|---|---|---|---|---|
+| Mínimo: nunca escolhe Fragmentos, rota pobre, abate tudo | 0 | 9 | 15 | **24** |
+| Típico: pega Fragmentos quando aparece (P ≈ 0,81, Economia F3-A), rota mista | 3 | 10 | 15 | **28** |
+| Teto: orçamento de portas cheio, rota rica | 4 | 11 | 15 | **30** |
+| Pactos pactua os 3 pactuáveis (reinos 0, 2, 5), rota rica, típico | 3 | 11 − 6 = 5 | 15 | **23** |
+
+Morte no chefe do reino_3, rota pobre: chefes 2 + 1 + portas 0–4 = **3–7**.
+**Example:** caminho 0→2→3→4→6→7→8, 3 Fragmentos de porta: chefes 2 + 2 + 1 + 1 + 1 +
+1 + 2 = 10; portas 3; vitória 15 → **28**.
+
+**Divergências declaradas:** o código paga 24 a 75 por chefe (`arvore_dos_reinos.gd`,
+`catalogo_campanha.gd`), ≈ 310 por run — incompatível com o alvo (história de código,
+Economia "Contrato com a programação"). O perfil Pactos (23) fica 1 abaixo da faixa de
+vitória: é o preço de Pactuar (P2), declarado na Economia F3-A.
+
+**F4-A. Multiplicadores de Vida e dano por reino** (tarefa 22).
+
+`hp_mult(r) = (1 + hp_lin × d + hp_quad × d²) × (1 + ramo_hp × a)`
+`dmg_mult(r) = (1 + dmg_lin × d) × (1 + ramo_dmg × a)` ; ambos com `round` a 2 casas
+
+| Variável | Tipo | Faixa segura | Inicial | O que muda |
+|---|---|---|---|---|
+| `hp_lin` | float | 0,30–0,55 | 0,43 | subida da Vida por reino |
+| `hp_quad` | float | 0–0,06 | 0,035 | aceleração no fim da árvore |
+| `ramo_hp` | float | 0–0,15 | 0,08 | diferença entre ramo seguro e arriscado |
+| `dmg_lin` | float | 0,10–0,25 | 0,19 | subida do dano por reino |
+| `ramo_dmg` | float | 0–0,10 | 0,04 | idem, no dano |
+
+| Reino | d | a | `hp_mult` | código | `dmg_mult` | código |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 1,00 | 1,00 | 1,00 | 1,00 |
+| 1 | 1 | −1 | 1,35 | 1,35 | 1,14 | 1,15 |
+| 2 | 1 | +1 | 1,58 | 1,65 | 1,24 | 1,25 |
+| 3 | 2 | 0 | 2,00 | 2,00 | 1,38 | 1,35 |
+| 4 | 3 | −1 | 2,40 | 2,40 | 1,51 | 1,48 |
+| 5 | 3 | +1 | 2,81 | 2,80 | 1,63 | 1,60 |
+| 6 | 4 | 0 | 3,28 | 3,30 | 1,76 | 1,75 |
+| 7 | 5 | 0 | 4,03 | 3,90 | 1,95 | 1,92 |
+| 8 | 6 | 0 | 4,84 | 4,80 | 2,14 | 2,15 |
+
+A fórmula reproduz os valores do código com erro ≤ 4% (reino_2). **Aplicação:** Vida e
+dano da fauna do reino (3 comuns e o guarda). ~~**Os chefes não multiplicam:** cada chefe
+tem Vida e dano próprios nos dados (Chefes), para não contar o reino duas vezes.~~
+**(emenda Alpha, 2026-11-24, decisão 1 do usuário) Os chefes multiplicam a Vida pela
+`hp_mult` da F4-A:** `vida_chefe = vida_base × hp_mult(r)`, sem o termo de `p`. A F4-A é
+a **única** fonte de `hp_mult` (não a tabela do código); Chefes F8-A, os ACs e os GDDs
+de reino usam estes valores. O dano do chefe segue próprio (Chefes). Ex.: chefe com
+`vida_base` 1000 no reino_5 → 2810; no reino_8 → 4840.
+Pilar(es): Profundidade, Rejogabilidade — Evidência de conclusão: AC-RN-52 verde. A
+Vida +5% por `p` da IA continua e se soma: `vida = vida_base × hp_mult(r) × (1 + 0,05 ×
+p)`; no reino_8, sala de elite (`p` 9): 4,84 × 1,45 = **7,02×**. **Risco declarado:** a
+curva do jogador (bênçãos, Oficina) não foi medida contra 7×; playtest decide
+(`hp_lin` é o primeiro knob a mexer).
+
 ## Tuning Knobs
 
 | Knob | Padrão | Faixa | Categoria | Efeito e racional |
 |---|---|---|---|---|
 | `camaras_jogaveis` (por região) | 6 | 1 – tamanho da região | gate | quantas câmaras o MVP joga; 6 tira o chefe (índice 6) |
-| `fragmentos_vitoria` | 15 | 0–35 | curva | cânone `victoryFragments`; acima de 35 (10% da Oficina, 350 = 66 + 76 + 38 + 30 + 45 + 95 em `ARENA_UPGRADES`) a vitória sozinha vira inflação |
+| `fragmentos_vitoria` | 15 | 0–35 | curva | cânone `victoryFragments`; acima de 35 (10% da Oficina, 350 = 66 + 76 + 38 + 30 + 45 + 95 em `ARENA_UPGRADES`) a vitória sozinha vira inflação. **(emenda Alpha, 2026-11-24)** Conferido: 15 também na árvore (Economia F3-A) |
 | `arma_padrao` | `lamina` | `lamina` ou `ressonancia` | gate | arma sugerida na primeira run; token inválido: erro RN1 |
 
 **(emenda Pactos, 2026-11-15)**
@@ -393,9 +673,21 @@ Portas com o índice 5 recompensado (R3-P): Fragmentos nos índices 1,
 | Knob | Padrão | Faixa | Categoria | Efeito e racional |
 |---|---|---|---|---|
 | `camaras_jogaveis` (Limiar) | **7** | 1–7 | gate | 7 inclui o chefe (índice 6); 6 volta ao MVP sem chefe (só para teste: a câmara 5 vira a última e as Portas voltam a `ultima`) |
-| `arma_padrao` | `lamina` | `lamina`, `ressonancia` ou `pactos` | gate | `pactos` é o `WeaponDef` da Besta (`maldicoes.md:462`); token inválido: RN1 |
+| `arma_padrao` | `lamina` | `lamina`, `ressonancia` ou `pactos` | gate | `pactos` é o `WeaponDef` ~~da Besta~~ do **Laço dos Pactos** (emenda Alpha, 2026-11-24; Armas R2c); token inválido: RN1 |
 
 `fragmentos_chefe` (6) **não** é knob daqui: fica na `RegionDef` (Economia R2).
+
+**(emenda Alpha, 2026-11-22)** Knobs novos (faixas e efeito na F2-A e na F4-A):
+`hp_lin`, `hp_quad`, `ramo_hp`, `dmg_lin`, `ramo_dmg` (dono: Run; tipo `RunTuning`) e
+~~`chefe_base`, `chefe_passo`, `chefe_ramo`~~ (emenda Alpha, 2026-11-24: os knobs do
+Fragmento de chefe são `base_chefe`, `bonus_pactuavel` e `bonus_final`, da Economia
+F3-A; a Run só soma).
+~~`fragmentos_vitoria` passa a ter proposta **6** e faixa **0–15** na árvore (o alvo de
+22–30 por run não cabe com 15).~~ **(emenda Alpha, 2026-11-24)** `fragmentos_vitoria`
+fica **15** (faixa 0–35); o alvo de 24–30 cabe com o teto de portas
+(`orcamento_portas_run` 4). `camaras_jogaveis` vale só no modo linear de teste.
+Os `hp_mult`/`dmg_mult` gravados na `RegionDef` são derivados da F4-A; o validador
+avisa se um valor de dados se afasta mais de 5% da fórmula (RN5, Conteúdo).
 
 ## Edge Cases
 
@@ -462,6 +754,27 @@ montar o índice 6: RN3" acima valem só com `camaras_jogaveis = 6`. Com 7:
   segue proibido. **RN3 (emenda):** `camaras_jogaveis` 0 ou > 7; montar índice
   `≥ camaras_jogaveis`. Contrato pedido a Conteúdo (RN1–RN3).
 
+**(emenda Alpha, 2026-11-22) Árvore**
+- **Chefe de reino intermediário abatido no mesmo passo da morte:** vale a morte; sem
+  `frag_chefe`, sem portal, `reino_final` = esse reino com `desfecho_chefe = nenhum`.
+- **Dois portais e uma só interação:** a interação escolhe um portal por passo
+  (Câmaras R13); o outro fica `bloqueado` no mesmo passo.
+- **Pausa na Transição de reino:** não abre (R6). Abandonar no Fim de reino (portais
+  abertos): permitido; `reino_final` = o reino cujo chefe acabou de cair.
+- **Fechar o jogo no meio:** perde a run inteira (até 35 salas); a descoberta de reino
+  já gravada fica (Save R16-A). O peso disto cresce com a árvore (OQ 16).
+- **Pactos pactua um chefe intermediário:** `frag_chefe(r)` = 0; a run segue; o pacto
+  é de Vínculo e pactos. **(emenda Alpha, 2026-11-24)** Só nos reinos 0, 2 e 5; nos
+  outros o chefe não entra em `Subjugado`.
+- **Reino_8 sem filhos e chefe limpo:** vitória; nenhum portal; nenhum
+  `ramo_escolhido`.
+- **`RegionDef` de um reino ausente ou com `filhos` (`conexoes`) apontando para id inexistente:**
+  erro RN4; a run não começa (sem árvore parcial).
+- **Valor de `hp_mult` na `RegionDef` fora de 5% da F4-A:** aviso RN5; o jogo usa o
+  valor dos dados.
+- **Descoberta com Save em modo Sem gravação:** `reino_descoberto` sai, o Save não
+  grava; a revelação vale só nesta sessão.
+
 ## Dependencies
 
 | Sistema | Força | Interface | Se faltar |
@@ -481,12 +794,26 @@ montar o índice 6: RN3" acima valem só com `camaras_jogaveis = 6`. Com 7:
 |---|---|---|---|
 | Chefes | **Forte** (antes: reservado) | câmara 6; `doutrina()`; `chefe_subjugado`; `camara_limpa(4, chefe)` (Chefes R9) | sem vitória no MVP com 7 câmaras |
 | Vínculo e pactos | Forte, **por contrato** ~~(GDD em escrita)~~ (`vinculo-e-pactos.md`) | `pedir_dupla`, `dupla_confirmada`, `chefe_escolhido` | dupla vazia; chefe de Pactos sem desfecho |
-| Maldições | Suave | dupla no início; reset (`maldicoes.md` R2, R14) | Pactos só com a Besta |
+| Maldições | Suave | dupla no início; reset (`maldicoes.md` R2, R14) | Pactos só com ~~a Besta~~ o Laço dos Pactos (emenda Alpha, 2026-11-24) |
 | Armas das Doutrinas | Forte | tela de escolha com 3 cartas (**contrato pedido**, R4) | só 2 Doutrinas |
 | Portas e recompensas | Forte | índice 5 recompensado, porta livre depois do 4 e forçada `chefe` depois do 5 (**contrato pedido**) | índice 5 sem recompensa (Chefes F6) |
 | Conteúdo orientado a dados | Forte | `camaras_jogaveis` 7, `arma_padrao` com `pactos`, RN2/RN3 (**contrato pedido**) | — |
 
 Bidirecional: Chefes já lista Run como dependente (Chefes, Depended On By).
+
+**(emenda Alpha, 2026-11-22)**
+
+| Sistema | Força | Interface | Se faltar |
+|---|---|---|---|
+| Conteúdo orientado a dados | Forte | 9 `RegionDef` com `d`, `t`, `a`, `filhos`, multiplicadores, `frag_chefe`; 7 `RoomModelDef`; RN4/RN5 (**contrato pedido**, tarefa 37) | sem árvore |
+| Câmaras e ondas | Forte | `p = camada × t` e `p_max` (Câmaras R3-A); salas do grafo (R3-A) | sem salas |
+| Portas e recompensas | Forte | 1–2 portas pelo grafo, portais de reino, revelação do grafo (Portas R6-A, R13-A) | sem escolha de ramo |
+| RNG com seed | Forte | chave região = ordem do reino; finalidade `sala` (RNG R3-A) | estrutura muda conforme o ramo |
+| Chefes | Forte | um chefe por reino; desfecho R9; `frag_chefe` creditado pelos Chefes | reino sem fim |
+| Economia de Fragmentos | Forte | calibra ~~`chefe_*` e `fragmentos_vitoria` para o alvo 22–30~~ o Fragmento de chefe (F3-A, dona da fórmula) para o alvo 24–30, com `fragmentos_vitoria` 15 (emenda Alpha, 2026-11-24) | renda fora do alvo |
+| Save e perfil | Suave | `reino_descoberto` → seção `[arvore]` (Save R16-A) | descoberta só na sessão |
+| Telemetria local | Suave | `reino_entrou`, `ramo_escolhido`, resumo de 15 campos (Telemetria R4-A) | sem dado de ramo |
+| HUD | por contrato | lê `estado_grafo()` das Portas (Portas R13-A); regra do minimapa é do HUD (tarefa 38) | sem minimapa |
 
 ## Visual/Audio Requirements
 
@@ -531,7 +858,7 @@ quando o GDD for aprovado.
 - **AC-RN-05 [L] R2 — estado inicial.** A Vida começa igual à Vida máxima: 100 com a Lâmina e 80 com a Ressonância.
 - **AC-RN-06 [L] R3 — próxima câmara.** No índice 2 a próxima é `santuario`; no índice 3, `combate`.
 - **AC-RN-07 [L] R3 — fim e chefe.** No índice 5 a próxima é `fim_da_run`; pedir para montar o índice 6 devolve o erro RN3.
-- **AC-RN-08 [I] R4 — santuário.** `camara_limpa(p, santuario)` no índice 3 não encerra a run (estado Ativa) e as Portas abrem 2 ou 3 portas.
+- **AC-RN-08 [I] R4 — santuário.** `camara_limpa(p, santuario)` no índice 3 não encerra a run (estado Ativa) e as Portas abrem 2 ou 3 portas. **(emenda Alpha, 2026-11-24)** Vale para a **fixture linear** do MVP (Limiar com 7 câmaras, R3-A); na árvore, o santuário é o índice 2 (AC-RN-39).
 - **AC-RN-09 [I] R4 — vitória sem portas e sem recompensa.** Com saldo injetado 11, limpar o índice 5: 0 portas abertas, nenhum evento `recompensa`, `run_encerrada(vitória)` emitido exatamente 1 vez e saldo = 11 + 15 = 26.
 - **AC-RN-10 [I] R4 — ordem dos eventos na última.** A ordem é `camara_limpa`, `fim_da_run`, crédito da vitória, `run_encerrada`; nenhum `pedir_oferta`, `recompensa` nem `bencao_escolhida`; o mundo não para.
 - **AC-RN-11 [L] R4/R5/R6 — sem Transição no fim.** Após vitória, morte ou abandono, nenhuma Transição é pedida; a tela final é aberta 1 vez.
@@ -599,6 +926,54 @@ Os antigos seguem válidos com `camaras_jogaveis = 6`.
 - **AC-RN-38 [L] Validação (emenda).** `arma_padrao = pactos` é aceito;
   `camaras_jogaveis` 8: RN3; última jogável `santuario`: RN2; última `chefe`: válido.
 
+**(emenda Alpha, 2026-11-22)** Fixture RN-A: 9 `RegionDef` de fábrica pela tabela
+R10-A, 7 `RoomModelDef`, dublês de Câmaras, Portas, Chefes e Save, seed fixa.
+
+- **AC-RN-39 [L] R3-A — salas do reino.** Do índice 0 as saídas são {1, 2}; de 1 e de
+  2, {3, 4}; de 3 e de 4, {5}; de 5, {6}; de 6, os portais. Avançar para um índice que
+  não é saída é recusado e `i` não muda.
+- **AC-RN-40 [L] R3-A — 5 salas por reino.** Qualquer caminho da sala 0 ao chefe
+  visita exatamente 5 salas, uma por camada.
+- **AC-RN-41 [L] R10-A — árvore.** Do reino_0 os filhos são {1, 2}; do reino_3, {4, 5};
+  do reino_8, nenhum. Os 4 caminhos raiz→folha têm 7 reinos.
+- **AC-RN-42 [L] R10-A — validação.** Uma árvore dublê com ciclo, com 2 raízes ou com
+  um filho inexistente dá RN4 e a run não começa.
+- **AC-RN-43 [I] R10-A — ramo.** Limpar o chefe do reino_0 abre 2 portais; escolher o
+  reino_2 emite `ramo_escolhido(0, 2, [1, 2])` e `reino_entrou(2, 1, 1, +1)`, e o reino_1
+  fica `bloqueado`.
+- **AC-RN-44 [I] R10-A — o que passa.** Com Vida 63/100, Fluxo 40 e 3 bênçãos no fim
+  do reino_0, ao entrar no reino_1: Vida 63, Fluxo 40, 3 bênçãos; `i` = 0.
+- **AC-RN-45 [I] R4-A — chefe intermediário.** `camara_limpa(chefe)` no reino_3: run
+  `Ativa`, nenhum `fim_da_run`, nenhum `run_encerrada`, 0 eventos `recompensa`.
+- **AC-RN-46 [I] R4-A — vitória.** `camara_limpa(12, chefe)` no reino_8: `run_encerrada
+  (vitória)` 1 vez, `camaras_limpas` = 35, crédito de `fragmentos_vitoria`.
+- **AC-RN-47 [L] R7-A — resumo.** Morte no reino_4, sala 3, depois de 0→1→3→4: resumo
+  com 15 campos, `reinos` com 4 itens (ids 0, 1, 3, 4; `salas_limpas` 5, 5, 5, 2),
+  `ramos` com 2 itens, `reino_final` = `reino_4`.
+- ~~**AC-RN-48 [L] F2-A — renda.** Com os valores iniciais: `frag_chefe` = 1, 2, 1, 2, 3, 2,
+  2, 3 para os reinos 0, 2, 3, 4, 5, 6, 7, 8 em ordem (`reino_1`: 1); o exemplo da F2-A
+  dá 27.~~
+- **AC-RN-48 [L] F2-A — renda (emenda Alpha, 2026-11-24).** A Run lê `frag_chefe` da
+  `RegionDef.fragmentos_chefe` (Economia F3-A) e não calcula nada: com uma `RegionDef`
+  dublê de `fragmentos_chefe` 7, o abate credita 7. Com os dados padrão (2/1/2/1/1/2/1/1/2)
+  e 3 Fragmentos de porta, o caminho 0→2→3→4→6→7→8 vencido dá `renda_run` = 28.
+- **AC-RN-49 [L] F4-A — multiplicadores.** A F4-A com os valores iniciais dá a tabela
+  da F4-A (±0,005) para os 9 reinos.
+- **AC-RN-50 [L] R12-A — chave do RNG.** Com a mesma seed, o reino_3 pedido depois do
+  reino_1 e depois do reino_2 recebe a chave (região 3, ~~profundidade~~ índice da sala
+  0–6) e as mesmas salas; a Run não pede nenhum fluxo para a árvore.
+- **AC-RN-51 [Playtest] F2-A — alvo.** Em ≥ 5 runs vencedoras de playtest, a média de
+  `renda_run` (telemetria, `fragmentos_por_origem`) fica entre ~~22 e 30~~ **24 e 30**
+  (emenda Alpha, 2026-11-24; Economia F3-A).
+- **AC-RN-52 [L] F4-A — Vida do chefe (emenda Alpha, 2026-11-24).** Um chefe dublê com
+  `vida_base` 1000 nasce com 1000 no reino_0, 2810 no reino_5 e 4840 no reino_8 (±1),
+  com qualquer `p`; o valor vem da F4-A, não de uma tabela própria.
+- **AC-RN-53 [L] R4-A — pactuáveis (emenda Alpha, 2026-11-24).** Em Pactos, o chefe
+  entra em `Subjugado` nos reinos 0, 2 e 5 e nunca nos outros 6.
+- **AC-RN-54 [L] R10-A — ids e Profundidade (emenda Alpha, 2026-11-24).** As 9
+  `RegionDef` carregadas têm os ids-slug da tabela da R10-A; a cartela do reino com `d`
+  3 mostra "Profundidade 4".
+
 ## Open Questions
 
 | # | Pergunta | Dono | Prazo |
@@ -624,3 +999,13 @@ Campus e Rito seguem para a fatia vertical.
 | 12 | Pacto feito numa run que termina em morte ou abandono fica? (R8-P) | Vínculo e pactos / usuário | GDD de Vínculo e pactos |
 | 13 | "Abandonar run" desabilitado em `Subjugado` (R4-P) | usuário / Input | revisão desta emenda |
 | 14 | Edições pendentes: Armas R4 (3 cartas), Conteúdo (RN2/RN3, `camaras_jogaveis` 7, `arma_padrao` com `pactos`), Telemetria (2 campos novos no resumo) | donos de cada GDD | próxima edição de cada um |
+
+**(emenda Alpha, 2026-11-22)**
+
+| # | Pergunta | Dono | Prazo |
+|---|---|---|---|
+| 15 | Variar os modelos de sala por reino (ex.: um reino troca o altar por outra pacífica) ou manter o grafo fixo depois do Alpha | level-designer / usuário | GDDs de reino (A2) |
+| 16 | Save de run (`[run]`): com 35 salas, fechar o jogo perde até ~40 min; entra no Alpha? | usuário / Save | antes do A3 |
+| 17 | ~~Calibração final de `chefe_*` e `fragmentos_vitoria` para o alvo 22–30; a bênção convertida em Fragmentos (Portas R3) entra na renda~~ **Fechada (emenda Alpha, 2026-11-24):** Economia F3-A, `fragmentos_vitoria` 15, alvo 24–30, portas com teto `orcamento_portas_run` 4 (a bênção convertida conta no teto) | Economia (tarefa 39) | resolvida |
+| 18 | ~~Chefes com Vida própria (não multiplicam) × código que hoje aplica `hp_mult` do reino~~ **Fechada (emenda Alpha, 2026-11-24, decisão 1 do usuário):** chefes multiplicam a Vida pela `hp_mult` da F4-A (única fonte) | Chefes (tarefa 34–36) | resolvida |
+| 19 | ~~Nomes finais dos reinos 1, 3–8~~ **Resolvida (2026-11-22):** nomes aprovados (R10-A). Fica: o código usa ids com os nomes antigos (`arvore_dos_reinos.gd`); trocar para os ids ~~neutros~~ **slug** (emenda Alpha, 2026-11-24; story-015) **antes** do Save gravar descobertas | Conteúdo / história de código | antes do A1 |

@@ -1,9 +1,9 @@
 # Câmaras e ondas
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Status anterior**: Approved (2026-11-11; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Author**: usuário + Claude (design-system, modo Lean)
-> **Last Updated**: 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos: R1-P a R20-P, F6, Edge Cases, Dependencies e AC-CO-28 a AC-CO-43)
+> **Author**: usuário + Claude (design-system, modo Lean; emenda Alpha: level-designer, 2026-11-22)
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: `custo_onda` float 0,5–3,0 (decisão 8); `emboscada`, `combate_denso` e `camara_chefe` sem corte, teto 2900×1620 para salas e 3800×2100 para `ArenaDef` (decisão 9), OQ 19 fechada, AC-CO-50 e WV14 ajustados; evidência "dano por sala de 0,20 a 0,30 da Vida"; campos da `RegionDef` pelos nomes da tabela única do Conteúdo R1-A); 2026-11-22 (emenda Alpha, tarefas 25–29: 7 tipos de sala, `p = camada × tier`, ondas por orçamento com a fauna do reino, layout, props e pacíficas por modelo, arena do chefe por reino, tamanho de sala por modelo e reino); 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos: R1-P a R20-P, F6, Edge Cases, Dependencies e AC-CO-28 a AC-CO-43)
 > **Last Verified**: 2026-11-11
 > **Implements Pillar**: P3 *Reflexo que se lê* (arena legível); P2 *A Beira cobra*
 
@@ -16,6 +16,12 @@
 nascem por um orçamento que cresce com a profundidade (0 a 4 no Limiar). Ao limpar
 a última onda, com o hitstop em 0, as portas abrem para a próxima câmara. Dona
 da profundidade p, da consulta "em combate", do spawn e do fim da câmara.
+
+**(emenda Alpha, 2026-11-22)** ~~uma arena de 1920×1080 px~~ No Alpha cada sala vem
+de um dos **7 modelos** (R1-A) e tem tamanho próprio, de 1920×1080 a 2880×1620 (R2-A).
+A profundidade passa a ser `p = camada × tier do reino` (0 a 12, R3-A). As ondas saem
+de um **orçamento** com a fauna do reino (3 comuns + 1 guarda, R6-A). Cada reino tem a
+arena do chefe em dados (R14-A).
 
 > **Quick reference** — Layer: `Feature` · Priority: `MVP` · Key deps: `IA de inimigos e elites, RNG com seed, Conteúdo orientado a dados, Cena 3/4 e câmera, Modificadores e atributos`
 
@@ -343,6 +349,164 @@ nascimento (R7-P) e a espera de `pacto_resolvido` antes das portas (R11-P).
 espécie em campo das Maldições; `chefe_subjugado(id)` e `limpar_camara_chefe()`
 dos Chefes; `distancia_seguir_px` do `MaldicoesTuning`.
 
+#### Regras da emenda Alpha (emenda Alpha, 2026-11-22)
+
+> Pedidas por `tarefas-alpha-gdds.md` (tarefas 25–29) e `run-e-regioes.md` (R3-A,
+> R10-A, F4-A). O texto antigo fica; onde diverge, vale a regra "-A". Estado do código
+> descrito, não editado: `mapa_masmorra.gd` (7 modelos, tamanhos 2600–3000 × 1440–1620,
+> pilares e props por âncoras, sem ondas por orçamento) e `bioma_fauna.gd` (ondas fixas:
+> 3 formações de 4, 5 e 5 inimigos por reino, só com comuns).
+>
+> **Pilar(es): Rejogabilidade, Sensação de jogo, Identidade — Evidência de conclusão:**
+> testes gdUnit de AC-CO-44 a AC-CO-55 verdes; captura de cada modelo de sala em 3
+> reinos (0, 3 e 8); telemetria de playtest com duração por sala dentro das faixas da
+> F5-A e dano por sala ~~perto de 0,25 da Vida~~ **de 0,20 a 0,30 da Vida máxima**
+> (IA R12; emenda Alpha, 2026-11-24).
+
+**R1-A. Tipos de sala** (tarefa 25). Substitui R1 e R1-P na árvore. Sete tipos, um por
+modelo (`RoomModelDef`, Conteúdo; grafo em Run R3-A):
+
+| Tipo | Modelo | Camada | Combate | Papel no ritmo |
+|---|---|---|---|---|
+| `combate` | `atrio` | 0 | ondas por orçamento | entrada do reino: intensidade baixa, apresenta a fauna |
+| `emboscada` | `emboscada` | 1 | ondas menores, uma a mais, nascem mais perto | pressão de surpresa |
+| `santuario` | `santuario_cura` | 1 | não (pacífica) | respiro: cura 40% (R12) |
+| `combate_denso` | `combate_denso` | 2 | orçamento × 1,30 | pico de fauna antes da elite |
+| `altar_preco` | `altar_preco` | 2 | não (pacífica) | barganha (Portas R14-A) |
+| `elite_guarda` | `elite_guarda` | 3 | ondas + o guarda do reino na última | recompensa antes do pico e ensaio do chefe |
+| `chefe` | `camara_chefe` | 4 | chefe e lacaios (Chefes) | pico do reino |
+
+O token `santuario` continua o tipo de `camara_limpa(p, santuario)`; `santuario_cura` é o
+id do modelo. Uma sala **pacífica** (santuário, altar) monta sem ondas, vai direto a
+**Limpa**, "em combate" é falso e não pede os fluxos `ondas`, `elites` e `spawn`.
+
+**R2-A. Tamanho da sala** (tarefa 29). Substitui "1920×1080 no MVP".
+`tamanho = clamp(modelo.tamanho_px × reino.arena_escala, 1920×1080, 2880×1620)`, eixo a
+eixo (F7-A). O modelo traz o tamanho base; a `RegionDef` traz `arena_escala` (0,85–1,00,
+inicial 1,00). A sala do chefe usa o tamanho da `ArenaDef` do reino (R14-A), sem escala.
+**(emenda Alpha, 2026-11-24, decisão 9)** O teto do clamp passa a **2900×1620** para
+`RoomModelDef` (exceção da Cena R6); a `ArenaDef` vai até **3800×2100** (Conteúdo R1-A,
+validada pela CA-A3/F9 da Cena). Os nomes de campo da `RegionDef` usados aqui
+(`arena_escala`, `fauna.comuns`, `fauna.guarda`, `fauna.encontros`, `props`, `d`,
+`tier`, `hp_mult`, `dmg_mult`, `arena_chefe`, `modelos_sala`) são os da tabela única do
+Conteúdo R1-A.
+Todas as coordenadas deste GDD dadas em px para 1920×1080 (pedras, nascimento, entrada,
+portas) passam a ser **frações** do tamanho: `x' = x × L / 1920`, `y' = y × A / 1080`,
+exceto as distâncias (raios, folgas, `spawn_dist_jogador_px`), que ficam em px. Motivo:
+a leitura de corpo e de telégrafo não pode mudar com o tamanho da sala.
+
+Tamanhos base (dados do `RoomModelDef`, vindos do código e cortados ao limite da Cena R6):
+
+| Modelo | Código | Alpha |
+|---|---|---|
+| `atrio` | 2800 × 1560 | 2800 × 1560 |
+| `emboscada` | 2900 × 1520 | ~~**2880** × 1520~~ **2900 × 1520** |
+| `santuario_cura` | 2600 × 1440 | 2600 × 1440 |
+| `combate_denso` | 2900 × 1560 | ~~**2880** × 1560~~ **2900 × 1560** |
+| `altar_preco` | 2640 × 1460 | 2640 × 1460 |
+| `elite_guarda` | 2860 × 1560 | 2860 × 1560 |
+| `camara_chefe` | 3000 × 1620 | pela `ArenaDef` (~~≤ 2880 × 1620~~ **≤ 3800 × 2100**) |
+
+~~O código passa do limite da Cena R6 em 3 modelos; aqui eles são cortados. Se a Cena
+quiser salas mais largas, o limite muda lá (tarefa 43), não aqui.~~ **(emenda Alpha,
+2026-11-24, decisão 9)** Nenhum modelo é cortado: a Cena R6 ganhou a exceção (salas até
+2900×1620; `ArenaDef` até 3800×2100, validadas pela CA-A3/F9). Pilar(es): Identidade,
+Sensação de jogo — Evidência de conclusão: AC-CO-50 verde com `emboscada` 2900 × 1520;
+0 avisos WV14 e 0 avisos CA-A3 no catálogo de fábrica.
+
+**R3-A. Profundidade na árvore** (tarefa 26). Substitui R3 e R3-P na árvore:
+`p = camada × t(r)` (Run R10-A; F1-A da Run). Vale para **toda** sala, pacífica ou
+não. `p` volta a 0 na sala 0 de cada reino; a subida entre reinos vem do `d(r)` no
+orçamento (F1-A) e dos multiplicadores (Run F4-A). `p_max(r) = 4 × t(r)` continua das
+Câmaras. O chefe usa `p = 4 × t(r)` (no Limiar, 4, como Chefes R2). A **chave do RNG**
+continua sendo o índice da sala (0–6) e a ordem do reino (Run R12-A).
+
+**R5-A. Layout por modelo** (tarefa 28; fluxo `layout`). Substitui R5 na árvore. Cada
+`RoomModelDef` traz:
+- **pilares:** `pilares_min + inteiro em [0, pilares_var)` pilares; cada um num conjunto
+  de **âncoras** (frações da sala) embaralhado pelo fluxo, com raio em
+  `[pilar_raio_min, pilar_raio_max]` e desvio até `(jitter_x, jitter_y)`; até
+  `posicao_tentativas` (36) tentativas perto da âncora, depois em qualquer ponto seguro;
+  sem lugar, o pilar é omitido. Seguro = fora de `margem_seguranca_px` (180) da entrada,
+  de cada porta e do nascimento do chefe, e a `folga_entre_objetos_px` (92) de outro
+  objeto;
+- **combate** (`atrio`, `emboscada`, `combate_denso`, `elite_guarda`): 5 âncoras (0,28;
+  0,42), (0,72; 0,42), (0,28; 0,68), (0,72; 0,68), (0,50; 0,46); `atrio` 2–4,
+  `emboscada` 3–5, `combate_denso` 3–5, `elite_guarda` 3–4 pilares;
+- **pacíficas:** 2 âncoras fixas (0,22; 0,62) e (0,78; 0,62), 2 pilares; o centro fica
+  livre para a fonte ou o altar. Substitui a pedra única do R12 no santuário;
+- **chefe:** sem sorteio (R14-A).
+A ordem no fluxo é sempre: pilares, depois mais nada (props e interativos usam o fluxo
+`sala`, R5b-A). Mudar os props nunca move um pilar.
+
+**R5b-A. Props e interativos** (tarefa 28; fluxo `sala`, RNG R3-A).
+- **Props** são cenário do reino (`RegionDef.props`, ≥ 2 tipos): `props_min +
+  inteiro em [0, props_var)` em 6 âncoras de flanco a ~250 px das paredes laterais
+  (4–5 por sala comum; 6–8 na do chefe, em pares simétricos). Bloqueiam corpos como
+  um pilar baixo e **não** bloqueiam projéteis (contrato pedido à IA e ao Combate). Ficam
+  sempre no flanco: nunca cortam a linha entrada → portas.
+- **Interativos por modelo** (posição daqui; efeito do dono):
+
+| Modelo | Interativos | Dono do efeito |
+|---|---|---|
+| `atrio` | 1 monólito de eco | Codex/História |
+| `emboscada` | 1 baú (efeito sem GDD: OQ 16) | — |
+| `santuario_cura` | 1 fonte (centro) + 1 monólito | este GDD (R12) / Codex |
+| `combate_denso` | 1 baú (OQ 16) | — |
+| `altar_preco` | 1 altar (centro) + 1 monólito | Portas R14-A / Codex |
+| `elite_guarda` | 1 fonte de respiro, usável depois de limpa (`fonte_elite_cura`) | este GDD |
+| `camara_chefe` | interativos da `ArenaDef` | Chefes (tarefa 35) |
+
+  A ordem dos 3 ecos do reino nos monólitos sai do fluxo (`sala`, r, 0), uma vez por
+  reino. A fonte da elite cura `fonte_elite_cura` (20%) da Vida máxima, uma vez: é o
+  respiro antes do pico (o código dá +45 fixo).
+
+**R6-A. Ondas por orçamento com a fauna do reino** (tarefa 27; fluxo `ondas`).
+Substitui as ondas fixas do código e generaliza a R6.
+1. **Pool.** Salas `combate`, `emboscada`, `combate_denso`: os **3 comuns** do reino
+   (~~`RegionDef.fauna`~~ `RegionDef.fauna.comuns`; os `fauna.encontros` não entram no
+   pool de ondas; emenda Alpha, 2026-11-24), na ordem do manifesto. `elite_guarda`: os 3 comuns nas ondas e o
+   **guarda** do reino na última onda. `chefe`: lacaios de Chefes (R14-P).
+2. **Custo.** Cada espécie tem `custo_onda` no `EnemyDef` (IA/Conteúdo; **float,
+   0,5–3,0**, emenda Alpha, 2026-11-24, decisão 8), em três
+   classes: **enxame 1,0**, **atirador 1,5**, **pesado 2,0** (cânone: Eco 1, Anomalia
+   1,5, Fenda 2). Regra de reino: o trio de comuns cobre **≥ 2 classes**, e o mais
+   barato custa ≤ `orcamento_base` (WV4). O guarda **não** sai do orçamento.
+3. **Orçamento e ondas.** Pela F1-A (com `d(r)` e `k_modelo`). Composição como na R6:
+   até 20 tentativas por onda, inteiro em [0, n) sobre o pool, desconta o custo, para
+   quando nada cabe ou a onda chega a `max_inimigos_onda` (9). Todas as ondas compostas
+   na montagem.
+4. **Elite.** Em `combate`, `emboscada` e `combate_denso`, a IA sorteia o elite como na
+   R7. Em `elite_guarda`, o guarda **é** o elite: `ja_ha_elite` começa verdadeiro e
+   `sortear_elite` não promove ninguém (o fluxo `elites` continua consumido, 1 real por
+   inimigo, consumo fixo).
+5. **Emboscada.** Uma onda a mais (até 3), orçamento × 0,75 por onda,
+   `emboscada_dist_spawn_px` (300) no lugar dos 390 da R7, e a onda seguinte nasce
+   quando restam ≤ `emboscada_gatilho_vivos` (1) inimigos vivos (com hitstop 0), em vez
+   de esperar a lista vazia. Os 14 candidatos continuam sorteados sempre (RNG R4b).
+6. **Multiplicadores.** Vida e dano de cada inimigo nascido levam `hp_mult(r)` e
+   `dmg_mult(r)` (Run F4-A), além da Vida +5% por `p` da IA.
+
+**R12-A. Pacíficas.** O santuário segue a R12 (cura 40% ao montar), com o layout da
+R5-A. O **altar** monta igual (Limpa, portas abertas na hora): o jogador pode ignorar o
+altar e seguir. A barganha é de Portas R14-A.
+
+**R13-A. Portas e portais na sala.** As posições da R13 viram frações (R2-A): fila no
+alto a `portas_y_px` do topo, centrada em `L / 2`, com `portas_espaco_px` entre portas.
+Quantas e quais: Portas R6-A (1 ou 2 pelo grafo; 1 ou 2 portais de reino na sala do
+chefe). O portal usa a mesma interação (Interagir) e pede a Transição de reino (Run
+R10-A).
+
+**R14-A. Arena do chefe por reino** (tarefa 28). Substitui as 4 pedras fixas da R14-P na
+árvore. A sala `camara_chefe` monta a `ArenaDef` do reino (Conteúdo, tarefa 37): tamanho,
+obstáculos (tipo, raio, destrutível, Vida), zonas seguras, perigos dinâmicos, mecânica
+ambiental, interativos, ponto do jogador, ponto do chefe e zoom de câmera. Sem sorteio:
+não pede `layout`, `ondas`, `spawn` nem `elites` (como a R14-P). Um objeto da `ArenaDef`
+que fica a menos de `margem_seguranca_px` da entrada, de uma porta ou do chefe é **erro
+de validação** (WV13), não omissão silenciosa (o código hoje omite). O que a mecânica
+faz com o chefe é de Chefes (tarefa 35). O Limiar mantém as 4 pedras da R14-P,
+convertidas a frações.
+
 ### States and Transitions
 
 | Fase | Entra quando | Sai para |
@@ -598,6 +762,115 @@ Somam-se às faixas do V2 do Conteúdo. **Erros** vão para a tela de erros do c
 
 **Saída do validador:** uma entrada por regra e por objeto; o erro suspende o aviso da mesma regra. WV2–WV5 e WV8 dependem de dados de outros sistemas e rodam na 2ª passada do validador do Conteúdo, como o MV1 do Movimento (decidido 2026-11-13).
 
+### Fórmulas da emenda Alpha (emenda Alpha, 2026-11-22)
+
+> `systems-designer` não consultado: modo Lean. Balanceamento **NOT ASSESSED** em
+> jogo: valores iniciais com faixa segura.
+
+### F1-A. Orçamento e ondas por sala (tarefa 27)
+
+`orçamento(sala, r) = (orcamento_base + orcamento_por_prof × p + orcamento_por_reino × d(r)) × k_modelo`
+`n_ondas = clamp(n_base(p) + Δn_modelo, 1, ondas_max)` ; `n_base(p)` = 1 se p < 2, 2 se p < 6, senão 3 (F1)
+`elite_guarda`: ondas 1 … n−1 com `orçamento × k_elite`; a última = guarda + escolta com `orçamento × k_escolta`
+
+| Variável | Tipo | Faixa segura | Inicial | Fonte |
+|---|---|---|---|---|
+| p | int | 0–12 | `camada × t(r)` | R3-A |
+| `d(r)` | int | 0–6 | Run R10-A | `RegionDef` |
+| `orcamento_base` / `_por_prof` | float | 2–5 / 0,5–1,5 | 3 / 0,9 | `WaveRules` (sem mudança) |
+| `orcamento_por_reino` | float | 0,25–1,0 | **0,5** | `WaveRules` (novo; substitui `orcamento_por_regiao` 2 na árvore) |
+| `k_modelo` | float | 0,5–1,6 | `atrio` 1,00; `emboscada` 0,75; `combate_denso` 1,30 | `RoomModelDef` |
+| `k_elite` / `k_escolta` | float | 0,5–1,0 / 0,3–0,8 | 0,80 / 0,50 | `RoomModelDef` |
+| `Δn_modelo` | int | 0–1 | `emboscada` +1; outros 0 | `RoomModelDef` |
+| `ondas_max` | int | 2–4 | 3 | `WaveRules` |
+
+**Por que 0,5 e não 2 por reino:** com `d` até 6, os 2 do cânone somariam 12 e o teto
+de 9 inimigos seria batido já no reino_3; a subida entre reinos fica com os
+multiplicadores (Run F4-A), e o orçamento cuida de quantos corpos a sala lê.
+
+**Example** (orçamento por onda; ondas entre parênteses):
+
+| Reino (d, t) | `atrio` | `emboscada` | `combate_denso` | `elite_guarda` |
+|---|---|---|---|---|
+| reino_0 (0, 1) | p0: 3,0 (1) | p1: 2,93 (2) | p2: 6,24 (2) | p3: 4,56 (1) + guarda + 2,85 |
+| reino_3 (2, 2) | p0: 4,0 (1) | p2: 4,35 (3) | p4: 9,88 (2) | p6: 7,52 (2) + guarda + 4,70 |
+| reino_8 (6, 3) | p0: 6,0 (1) | p3: 6,53 (3) | p6: 14,82 (3, teto 9) | p9: 11,28 (2) + guarda + 7,05 |
+
+Conta do reino_3 `combate_denso`: (3 + 0,9 × 4 + 0,5 × 2) × 1,30 = 7,6 × 1,30 = 9,88.
+
+### F2-A. Tamanho da onda no reino
+
+`n_max = min(max_inimigos_onda, floor(orçamento / custo_min))` (F2, sem mudança) ;
+`n_típico ≈ orçamento / custo_médio`, com `custo_médio` = média do trio do reino (1,0–2,0)
+
+**Output Range:** 1 a 9. **Example** (trio 1,0 / 1,5 / 2,0, média 1,5): reino_0 `atrio`
+2–3 inimigos; reino_3 `combate_denso` ≈ 6 por onda; reino_8 `combate_denso` 9 (teto; o
+WV5 avisa só aqui, de propósito: é o pico de fauna da run).
+
+### F5-A. Ritmo do reino (alvo de playtest)
+
+Durações-alvo por sala (telemetria, linha `camara`), jogador médio:
+
+| Tipo | Alvo | Intensidade (0–5) |
+|---|---|---|
+| `combate` (`atrio`) | 10–25 s | 2 |
+| `emboscada` | 15–35 s | 3 |
+| `santuario` / `altar_preco` | 5–20 s (o jogador decide) | 0–1 |
+| `combate_denso` | 25–60 s | 4 |
+| `elite_guarda` | 30–60 s | 4 |
+| `chefe` | 60–150 s (Chefes) | 5 |
+
+`t_reino ≈ Σ t_sala + 5 × t_transição` ≈ **2,5–5 min**; run vencedora (7 reinos)
+≈ **20–35 min** de jogo. Curva de cada reino, em dente de serra:
+
+```
+5 |                    #
+4 |          ##   ##   #
+3 |     ##   ##   ##   #
+2 | ##  ##   ##   ##   #
+1 | ##  ##   ##   ##   #    (pacífica na camada 1 ou 2 troca o degrau por 0–1)
+  +--------------------------
+    c0  c1   c2   c3   c4   -> portal (descanso) -> c0 do reino seguinte
+```
+
+A sala 0 de cada reino volta à intensidade 2 (respiro depois do chefe), mas com a
+fauna nova e os multiplicadores maiores: o jogador sente a descida sem um muro na
+entrada.
+
+### F7-A. Tamanho da sala (tarefa 29)
+
+`L = clamp(round(L_modelo × arena_escala), 1920, 2880)` ; `A = clamp(round(A_modelo × arena_escala), 1080, 1620)`
+
+| Variável | Tipo | Faixa | Fonte |
+|---|---|---|---|
+| `L_modelo`, `A_modelo` | float | ~~1920–2880~~ **1920–2900** / 1080–1620 (emenda Alpha, 2026-11-24, decisão 9) | `RoomModelDef` |
+| `arena_escala` | float | 0,85–1,00 (1,00) | `RegionDef` |
+
+**Example:** `atrio` no reino com escala 0,90: 2520 × 1404. `emboscada` (~~2880~~
+**2900** × 1520) com 1,00: igual. A `camara_chefe` usa a `ArenaDef`, sem escala.
+
+### Faixas novas (emenda Alpha)
+
+| Campo | Inicial | Faixa | O que quebra fora dela |
+|---|---|---|---|
+| `orcamento_por_reino` | 0,5 | 0,25–1,0 | > 1,0: teto de 9 batido no reino_3 |
+| `k_modelo` `combate_denso` | 1,30 | 1,1–1,6 | < 1,1: igual ao átrio; > 1,6: multidão ilegível |
+| `k_modelo` `emboscada` | 0,75 | 0,5–0,9 | > 0,9 com +1 onda: emboscada vira a sala mais longa |
+| `emboscada_dist_spawn_px` | 300 | 260–390 | < 260: nasce dentro do alcance do telégrafo (IA) |
+| `emboscada_gatilho_vivos` | 1 | 0–3 | > 3: duas ondas cheias juntas |
+| `fonte_elite_cura` | 0,20 | 0,10–0,30 | ≥ 0,40: vale o santuário |
+| `arena_escala` | 1,00 | 0,85–1,00 | < 0,85: sala menor que a pressão da onda |
+| `margem_seguranca_px` / `folga_entre_objetos_px` | 180 / 92 | 120–260 / 60–140 | < 60 de folga: corredor que o jogador não passa |
+| `posicao_tentativas` | 36 | 10–60 | < 10: pilares omitidos demais |
+| `custo_onda` (por classe; **float**, `EnemyDef`, Conteúdo R1-A; emenda Alpha, 2026-11-24, decisão 8) | 1,0 / 1,5 / 2,0 | 0,5–3,0 | > 3: uma espécie come a onda; < 0,5: enxame enche o teto de 9 |
+
+| Regra | Tipo | Condição | Por quê |
+|---|---|---|---|
+| WV11-A | erro, cruzada com Run | em cada reino, `chefe` fora do índice 6 ou mais de um | a árvore fecharia o reino no meio |
+| WV12 | erro | trio de comuns com < 2 classes de custo, ou reino sem guarda | onda sem variedade; elite sem guarda |
+| WV13 | erro | objeto da `ArenaDef` a menos de `margem_seguranca_px` da entrada, de uma porta ou do chefe | jogador ou porta presos (hoje o código omite em silêncio) |
+| WV14 | aviso | `RoomModelDef` com tamanho fora de 1920×1080–~~2880×1620~~ **2900×1620** (emenda Alpha, 2026-11-24) | é cortado pela F7-A |
+
 ## Edge Cases
 
 > `game-designer` e `level-designer` não consultados nesta seção: modo Lean.
@@ -661,6 +934,26 @@ Somam-se às faixas do V2 do Conteúdo. **Erros** vão para a tela de erros do c
 
 **Conflitos com outros GDDs:** nenhum nas partes aprovadas. Divergências do cânone, declaradas: p só de combate (R3), chão = retângulo inteiro (R2) e sorteios com consumo fixo (R5, R7). *(Emenda Pactos: o índice 5 comum depende da OQ 10 da Run, que ainda conflita com Chefes F6 — ver OQ 11.)*
 
+**(emenda Alpha, 2026-11-22) Árvore e modelos**
+- **Nenhuma espécie do trio cabe no orçamento:** impossível com WV4 e WV12 verdes; se
+  acontecer por dados quebrados, a onda nasce vazia e é pulada (a sala fica limpa sem
+  ondas) e sai um erro de integração.
+- **Emboscada com 0 inimigos na 1ª onda** (gatilho 1 vivo): a onda seguinte nasce no
+  mesmo passo, como na R9.
+- **Guarda morto antes da escolta nascer:** não acontece: guarda e escolta nascem juntos
+  na última onda; a sala só fica limpa com os dois mortos.
+- **Pilar sem lugar seguro em sala pequena (escala 0,85):** é omitido; a sala nunca
+  fica sem caminho entre entrada e portas porque as âncoras estão fora dessa linha.
+- **Prop sobre a linha de nascimento:** não bloqueia projétil; um inimigo que nasce
+  junto a um prop segue a regra de distância da R7 (props contam como pedra no teste
+  de candidatos).
+- **Sala pacífica com Maldição em campo:** a Maldição entra pela R4-P 1b; não há ondas.
+- **Altar ignorado:** as portas já estão abertas; sair perde a barganha.
+- **Fonte da elite usada com Vida cheia:** consumida; cura 0 efetivo (como Portas R5).
+- **Arena do chefe com objeto inválido:** erro WV13 no catálogo; a run não começa.
+- **Mesmo modelo em reinos com tamanhos diferentes:** as frações de âncora mantêm o
+  desenho; as distâncias em px (raios, folgas, 390/300 de nascimento) não mudam.
+
 ## Dependencies
 
 **Depende de (upstream)**
@@ -711,6 +1004,18 @@ Somam-se às faixas do V2 do Conteúdo. **Erros** vão para a tela de erros do c
   ser escrito, deve listá-las.
 - **Índice:** a linha 16 lista IA, RNG, Conteúdo, Cena e Modificadores;
   acrescentar Combate, Portas e recompensas e Run e regiões (por contrato).
+
+**(emenda Alpha, 2026-11-22)**
+
+| Sistema | Força | Interface | Se faltar |
+|---|---|---|---|
+| Run e regiões | Forte | grafo de salas (R3-A), `d`, `t`, `a` do reino, `hp_mult`/`dmg_mult` (Run F4-A) | sem sala |
+| Conteúdo orientado a dados | Forte | `RoomModelDef` (tamanho, âncoras, `k_modelo`, `Δn`, interativos), `ArenaDef`, `RegionDef.fauna`/`props`/`arena_escala`, `EnemyDef.custo_onda` (**contrato pedido**, tarefa 37) | sem modelos |
+| IA de inimigos e elites | Forte | `custo_onda` por classe; guarda como elite; ≥ 2 padrões por espécie (tarefa 41); props não bloqueiam projéteis | ondas sem custo |
+| RNG com seed | Forte | fluxos `layout` e `sala` (RNG R3-A) | layout não reproduzível |
+| Chefes | Forte | mecânica da `ArenaDef` (tarefa 35) | arena sem regra |
+| Cena 3/4 e câmera | Forte | limite 2880×1620 e zoom por reino (tarefa 43) | salas cortadas |
+| Portas e recompensas | Forte | 1–2 portas pelo grafo, portais, altar (Portas R6-A, R14-A) | sem saída |
 
 ## Visual/Audio Requirements
 
@@ -855,6 +1160,39 @@ contrariam os abaixo (portas do Limiar e chefe reservado foram substituídos).
 - **AC-CO-42 [L] WV10/WV11 — validação.** `spawn_dist_acuada_px` 400: aviso WV10; uma `RegionDef` com `chefe` no índice 4: erro WV11 e a run não começa; o catálogo de fábrica não gera WV10 nem WV11.
 - **AC-CO-43 [M] Game Feel — encontro legível.** Registro com testador, build e contagem: em ≥ 80% das câmaras de encontro, nenhum inimigo fere a acuada nos primeiros 2 s depois de nascer (proposta; alavanca `spawn_dist_acuada_px`).
 
+**(emenda Alpha, 2026-11-22)** Fixture CO-A: 3 `RegionDef` (reino_0, reino_3, reino_8)
+com trio de custos 1,0 / 1,5 / 2,0 e um guarda, os 7 `RoomModelDef` de fábrica, seed fixa.
+
+- **AC-CO-44 [L] R1-A — pacíficas.** Montar `santuario_cura` ou `altar_preco`: fase Limpa
+  no mesmo passo, "em combate" falso, 0 reais consumidos de `ondas`, `elites` e `spawn`.
+- **AC-CO-45 [L] R3-A — p.** No reino_3 (`t` 2) as salas das camadas 0–4 têm p 0, 2, 4,
+  6 e 8; no reino_8, 0, 3, 6, 9 e 12; `p_max` 8 e 12.
+- **AC-CO-46 [L] F1-A — orçamento.** Os 12 valores da tabela da F1-A (±0,01) e o nº de
+  ondas entre parênteses.
+- **AC-CO-47 [L] R6-A — pool.** Em `atrio`, `emboscada` e `combate_denso` só nascem os 3
+  comuns do reino; em `elite_guarda`, o guarda nasce 1 vez, na última onda, e
+  `sortear_elite` não promove ninguém; nenhuma espécie de outro reino aparece.
+- **AC-CO-48 [L] R6-A — emboscada.** Com 2 vivos a próxima onda não nasce; com 1 vivo e
+  hitstop 0, nasce no mesmo passo; um candidato a 299 px do jogador é recusado e um a
+  301 px é aceito.
+- **AC-CO-49 [L] R6-A — multiplicadores.** Um comum de Vida base 40 no reino_3, sala p 4:
+  Vida = 40 × 2,00 × 1,20 = 96.
+- **AC-CO-50 [L] R2-A/F7-A — tamanho.** `emboscada` com escala 1,00 → ~~2880~~ **2900** × 1520;
+  `atrio` com 0,90 → 2520 × 1404; um `RoomModelDef` de 3000 de largura dá WV14 e monta
+  com ~~2880~~ **2900**; a `camara_chefe` do reino_8 monta com a `ArenaDef` de 3800 × 2100,
+  sem corte (emenda Alpha, 2026-11-24, decisão 9).
+- **AC-CO-51 [L] R5-A — layout por modelo.** Com a mesma seed, trocar o número de props
+  do reino não muda nenhum pilar (fluxo `layout` intocado); os pilares das pacíficas
+  ficam perto das âncoras (0,22; 0,62) e (0,78; 0,62).
+- **AC-CO-52 [L] R5-A — linha livre.** Em 200 seeds, nenhum pilar nem prop fica a menos
+  de 180 px da entrada ou de uma porta.
+- **AC-CO-53 [L] R14-A — arena do chefe.** Montar a `camara_chefe` do reino_3 usa o
+  tamanho e os objetos da `ArenaDef` e consome 0 reais de `layout`, `ondas`, `spawn` e
+  `elites`; uma `ArenaDef` com obstáculo sobre a entrada dá WV13.
+- **AC-CO-54 [L] WV12 — trio.** Um reino com os 3 comuns de custo 1,0 dá WV12.
+- **AC-CO-55 [M] F5-A — ritmo.** Telemetria de ≥ 5 runs: mediana da duração de cada tipo
+  dentro da faixa da F5-A; uma faixa fora vira ajuste de `k_modelo` registrado.
+
 ## Open Questions
 
 | # | Pergunta | Dono | Resolver até |
@@ -874,3 +1212,7 @@ contrariam os abaixo (portas do Limiar e chefe reservado foram substituídos).
 | 13 *(emenda Pactos)* | ~~Maldição "atrás" = abaixo do jogador na entrada (F6)~~ **Resolvida (2026-11-16):** sim, abaixo do jogador na entrada | — | — |
 | 14 *(emenda Pactos)* | ~~Nome da chamada `limpar_camara_chefe()` e quem emite `camara_limpa(4, chefe)` (Chefes R9 diz "as Câmaras emitem" num ramo e "emite" no outro): contrato pedido a Chefes~~ **Resolvida:** Chefes R9b fecha o contrato: só as Câmaras emitem `camara_limpa(4, chefe)`; com Pactos, os Chefes chamam `limpar_camara_chefe()` depois de `resolver_subjugado(id, escolha)`; fora de Pactos, sai pela lista vazia | Chefes | ~~próxima edição de Chefes~~ — |
 | 15 *(emenda Pactos)* | Campo `ordem` no nascimento: contrato pedido à IA (V44) | IA de inimigos e elites | emenda da IA |
+| 16 *(emenda Alpha)* | Baú de relíquia (código: +12% de dano e 25 Fragmentos) não tem GDD: some, vira recompensa da `RewardTable` ou ganha sistema próprio? Até decidir, fica fora do Alpha | usuário / game-designer | antes do A1 |
+| 17 *(emenda Alpha)* | OQ 7 resolvida em parte: salas maiores que 1920×1080 entram (R2-A); layouts à mão ficam para os GDDs de reino | level-designer | A2 |
+| 18 *(emenda Alpha)* | Props bloqueiam corpos e não projéteis (R5b-A): contrato com IA e Combate | IA / Combate | emenda da IA |
+| 19 *(emenda Alpha)* | ~~Limite de largura 2880 da Cena R6 corta 3 modelos do código: subir o limite ou estreitar os modelos~~ **Resolvida (emenda Alpha, 2026-11-24, decisão 9):** a Cena R6 ganhou a exceção (salas até 2900×1620; `ArenaDef` até 3800×2100, validadas pela CA-A3/F9); `emboscada`, `combate_denso` e `camara_chefe` não são mais cortados (R2-A) | Cena | ~~antes do A1~~ — |

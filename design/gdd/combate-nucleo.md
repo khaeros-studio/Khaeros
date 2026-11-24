@@ -1,8 +1,8 @@
 # Combate núcleo
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-24)
 > **Author**: usuário + Claude (design-system, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos, encontro de pacto: R25 `ferir_acuada`, F13, R1, R7, R10, States, Interactions, Edge Cases "Acuada", Dependencies, AC-113–AC-119, OQ15; contrato V44 de `vinculo-e-pactos.md`); 2026-11-15 (emenda Pactos: R1 item 6.1, R3.1 forma `chamado`, AC-112, R7, R8, R10, R14, R16, R17, R19–R24, F12, States, Interactions, Edge Cases, Dependencies, AC-98–AC-111, OQ12–OQ14); antes, 2026-11-10 (cross-review: R1, R10, R15, R17, V1, V6, V10–V12, CV22, AC-10, AC-78, AC-95–AC-97, OQ11)
+> **Last Updated**: 2026-11-24 (emenda Alpha, Laço dos Pactos: R3.1 refeita — o Círculo de Pacto pede `pedir_chamado(centro)`, o Especial não tem mais recusa, sai a forma `chamado`; evento `acerto_laco` na R17; `chamado` e `chamado_indisponivel` revistos; Virote riscado em Edge Cases e AC-115; AC-112 refeita); 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos, encontro de pacto: R25 `ferir_acuada`, F13, R1, R7, R10, States, Interactions, Edge Cases "Acuada", Dependencies, AC-113–AC-119, OQ15; contrato V44 de `vinculo-e-pactos.md`); 2026-11-15 (emenda Pactos: R1 item 6.1, R3.1 forma `chamado`, AC-112, R7, R8, R10, R14, R16, R17, R19–R24, F12, States, Interactions, Edge Cases, Dependencies, AC-98–AC-111, OQ12–OQ14); antes, 2026-11-10 (cross-review: R1, R10, R15, R17, V1, V6, V10–V12, CV22, AC-10, AC-78, AC-95–AC-97, OQ11)
 > **Last Verified**: 2026-11-09
 > **Implements Pillar**: P3 *Reflexo que se lê* (hitstop, buffer, cancelamento; baseline §55)
 
@@ -207,32 +207,62 @@ Ao disparar, no mesmo passo e nesta ordem:
    recuperação" = recuperação > 0 (Movimento R4). A esquiva a cancela.
 8. **Forma** (R4–R6), que testa os alvos e aplica o impacto (R8).
 
-**R3.1. Forma `chamado`** (emenda Pactos, 2026-11-15; pedido de
+**R3.1. Chamado do Pacto no disparo do Círculo de Pacto** (emenda Alpha,
+2026-11-24; `armas-das-doutrinas.md` R2c; `maldicoes.md` R13 e F4 emendadas em
+2026-11-23).
+
+Pilar(es): identidade, sensação de jogo — Evidência de conclusão: AC-112 refeita
+passa e a AC-AR-45/46 de Armas passam com o Combate real.
+
+O Especial do Laço dos Pactos é o **Círculo de Pacto**: forma `circulo` comum
+(R5), `deslocamento_px` 0, golpe de arma (`de_arma` verdadeiro). Não há forma
+própria para o Chamado.
+
+1. **Sem recusa.** O Círculo passa pelo teste de disparo da R3 como qualquer
+   Especial e **sempre sai** quando a recarga está em 0, com ou sem Maldição.
+   Itens 1–8 da R3 valem por inteiro: recarga `passos(recarga_s)` (120),
+   hitbox, teste de alvos (item 5), impacto (R8), recuperação (12, F2), hitstop
+   pesado (6, R10; empurrão 900 = `empurrao_pesado`), `acerto_de_arma` e Fluxo.
+2. **Pedido do Chamado.** No mesmo passo, **depois** do golpe do Círculo (item 8),
+   se a arma é `pactos` e o slot é Especial, o Combate chama
+   `pedir_chamado(player_id, centro, M_chamado)`, com `centro` = posição do
+   jogador no disparo. O pedido corre no item 6.1 (R23) e o pouso aplica o golpe
+   pela R20 com `MaldicoesTuning.dano_chamado` (34) × `M_chamado`, `de_arma`
+   falso. Se `pode_chamar` é falso (sem Maldição em campo, ou ela `Saltando`), o
+   Combate não chama `pedir_chamado` e emite `chamado_indisponivel` (aviso, sem
+   efeito em regra), uma vez por toque novo.
+3. **M do Chamado:** `M_chamado` = o `M_sem` do jogador no grupo **Especial**,
+   congelado no disparo (R3.2), sem 4º acerto **[a confirmar]**. Sem mudança.
+4. **Hitstop:** o do Círculo (6, pesado). O pouso da Maldição não pede hitstop
+   (R10, linha do golpe de Maldição).
+5. Evento `chamado` (`player_id`, centro) quando o pedido é feito.
+
+~~**R3.1. Forma `chamado`** (emenda Pactos, 2026-11-15; pedido de
 `armas-das-doutrinas.md`, emenda da Besta do Vínculo; `maldicoes.md` R13, F4).
 Forma do Especial da Besta (*Chamado do Pacto*). Params do `AttackDef`: `dano`,
-`recarga_s`. A geometria do salto e do pouso é do `MaldicoesTuning`.
+`recarga_s`. A geometria do salto e do pouso é do `MaldicoesTuning`.~~
 
-- **Recusa antes do disparo:** quando o Especial passaria no teste de disparo da
+- ~~**Recusa antes do disparo:** quando o Especial passaria no teste de disparo da
   R3 e a forma é `chamado`, o Combate consulta as Maldições. Sem Maldição em
   campo, ou com ela `Saltando`, o Especial **não dispara**: a recarga não é
   gasta, o combo e a janela `apos_esquiva` não mudam, o toque sai do buffer e o
   evento `chamado_indisponivel` sai uma vez por toque novo (segurar não repete o
   evento, como `esquiva_sem_carga`). O teste do Ataque segue no mesmo passo,
-  porque a recusa não é disparo.
-- **No disparo**, os itens 1–4 da R3 valem (sem combo; a recarga passa a
+  porque a recusa não é disparo.~~
+- ~~**No disparo**, os itens 1–4 da R3 valem (sem combo; a recarga passa a
   `passos(recarga_s)`). A forma **não gera hitbox do jogador** e não testa alvos
   no item 5. Ela pede às Maldições o salto até o ponto mirado
   (`pedir_chamado(player_id, ponto_mirado, dano_golpe, M_chamado)`), que corre no
-  item 6.1 (R23) e aplica o golpe do pouso pela R20.
-- **M do Chamado:** `M_chamado` = o `M_sem` do jogador no grupo **Especial**,
+  item 6.1 (R23) e aplica o golpe do pouso pela R20.~~
+- ~~**M do Chamado:** `M_chamado` = o `M_sem` do jogador no grupo **Especial**,
   congelado no disparo (R3.2), sem 4º acerto (não conta acerto)
-  **[a confirmar]**: assim as bênçãos de Especial valem para o Chamado.
-- **Sem recuperação** (item 7) e sem guarda: o jogador não golpeia.
-  Sem finalizador (sem combo).
-- **Hitstop:** nenhum no disparo nem no pouso (R10, linha do golpe de Maldição).
-- Evento `chamado` (posição do jogador, ponto mirado) no disparo. A forma
+  **[a confirmar]**: assim as bênçãos de Especial valem para o Chamado.~~
+- ~~**Sem recuperação** (item 7) e sem guarda: o jogador não golpeia.
+  Sem finalizador (sem combo).~~
+- ~~**Hitstop:** nenhum no disparo nem no pouso (R10, linha do golpe de Maldição).~~
+- ~~Evento `chamado` (posição do jogador, ponto mirado) no disparo. A forma
   `chamado` só é válida no slot Especial (contrato pedido ao Conteúdo: validação
-  de forma por slot).
+  de forma por slot).~~
 
 **R4. Forma `arco` (corpo a corpo).** Params: `alcance_px`, `meio_angulo_graus`
 (Conteúdo F5).
@@ -597,8 +627,9 @@ testes os montam pela fixture. Campos dos eventos:
 | `jogador_morreu` | `causa` (pedido pela Telemetria: `atacante_tipo` e `ataque_id` do último `jogador_atingido`; `null` se faltarem) |
 | `maldicao_atingida` (emenda Pactos, 2026-11-15) | `player_id` do dono, `curse_id`, dano, Vida nova, direção do atacante à Maldição (projétil: voo), `atacante_id`, `ataque_id` |
 | `maldicao_exausta` (emenda Pactos, 2026-11-15) | `player_id` do dono, `curse_id`, posição, `atacante_id`, `ataque_id` |
-| `chamado` (emenda Pactos, 2026-11-15) | `player_id`, posição do jogador, ponto mirado (R3.1) |
-| `chamado_indisponivel` (emenda Pactos, 2026-11-15) | `player_id`, motivo (`sem_maldicao` / `saltando`) (R3.1) |
+| `acerto_laco` (emenda Alpha, 2026-11-24; substitui `acerto_virote`) | `alvo`, `autor_player_id`, `passo` — filtro sobre `acerto_de_arma` com a arma `pactos`, nos dois slots (Chicote e Círculo); um por golpe, `alvo` = o mais perto do jogador (empate: menor id); sai depois da Vida descontada, inclusive com dano 0 e se o golpe mata (Armas R2c; Maldições R4) |
+| `chamado` (emenda Pactos, 2026-11-15; **emenda Alpha, 2026-11-24**) | `player_id`, ~~posição do jogador, ponto mirado~~ **centro** (posição do jogador no disparo do Círculo) (R3.1) |
+| `chamado_indisponivel` (emenda Pactos, 2026-11-15; **emenda Alpha, 2026-11-24**: só aviso — o Círculo saiu, mas não houve Chamado) | `player_id`, motivo (`sem_maldicao` / `saltando`) (R3.1) |
 | `chefe_vencido` (emenda Pactos, 2026-11-15) | alvo, posição, `subjugado` (verdadeiro em Pactos), `autor_player_id`, `impact_passos` = passos(`impact_chefe_s`) |
 
 (emenda Pactos, 2026-11-15) Campos novos nos eventos existentes: `acerto` sem
@@ -1425,7 +1456,7 @@ O CV12, o CV14, o CV16, o CV17 e o CV18 dependem de dados de outros sistemas
 
 **Maldições** (emenda Pactos, 2026-11-15)
 
-- **Se um golpe do jogador (Virote, Selo, explosão, reflexo, status) passar pela
+- **Se um golpe do jogador (~~Virote~~ Chicote ou Círculo — emenda Alpha, 2026-11-24 —, Selo, explosão, reflexo, status) passar pela
   Maldição:** nada acontece com ela; ela não está na lista de atingíveis (R19).
 - **Se a Maldição abater um inimigo com o jogador já morto no mesmo passo:** o
   abate conta, mas sem cura (R14, morto não cura). A morte vence a câmara limpa
@@ -3325,14 +3356,25 @@ Provisórios até as Maldições e a IA implementarem os contratos.
   `chefe_vencido(subjugado = verdadeiro, autor_player_id = 0)`, 0
   `inimigo_morreu` do chefe, contagem sem mudança e Vida do jogador 70; nos
   passos seguintes a varredura não o reprocessa.
-- **AC-112 [L] R3.1 — forma `chamado`.** GIVEN a Besta com Especial `chamado`
+- **AC-112 [L] R3.1 — Chamado no disparo do Círculo (emenda Alpha,
+  2026-11-24).** GIVEN o Laço dos Pactos (Especial *Círculo de Pacto*: `circulo`,
+  `raio_px` 180, dano 16, `recarga_s` 2,0, empurrão 900), o jogador em
+  (960; 540), um inimigo a 100 px e recarga 0, WHEN o Especial é tocado (a) sem
+  Maldição em campo, (b) com a Maldição `Saltando` e (c) com a Maldição em campo
+  parada, THEN nos três: o Círculo dispara, recarga 120, recuperação 12, o
+  inimigo perde 16 × M, 1 `acerto_de_arma`, 1 `acerto_laco` com esse alvo e 1
+  pedido de hitstop 6 (pesado); em (a) e (b): 0 `pedir_chamado` e 1
+  `chamado_indisponivel` por toque (0 a mais segurando por 10 passos); em (c): 1
+  `pedir_chamado(player_id, (960; 540), M_sem do Especial)` depois do golpe do
+  Círculo e 1 evento `chamado` com centro (960; 540).
+- ~~**AC-112 [L] R3.1 — forma `chamado`.** GIVEN a Besta com Especial `chamado`
   (`dano` 17, `recarga_s` 2,0) e recarga 0, WHEN o Especial é tocado (a) sem
   Maldição em campo, (b) com a Maldição `Saltando` e (c) com a Maldição em campo
   parada, THEN em (a) e (b): nenhum disparo, recarga 0, 1 `chamado_indisponivel`
   por toque (0 a mais segurando por 10 passos) e o Ataque tocado no mesmo passo
   dispara; em (c): recarga 120, 1 `pedir_chamado` com `dano_golpe` 17 e o
   `M_sem` do Especial, 1 evento `chamado`, nenhum alvo testado no item 5,
-  recuperação 0 e 0 pedidos de hitstop.
+  recuperação 0 e 0 pedidos de hitstop.~~ (substituída, emenda Alpha, 2026-11-24)
 - **AC-111 [L] R24 — resolução.** GIVEN o chefe em `Subjugado` da AC-110, WHEN
   `resolver_subjugado(id, exorcizar)`, THEN ele sai da lista, contagem +1,
   `inimigo_morreu` (chefe, `impact_passos` 0), jogador 74/90, 0 pedidos de
@@ -3356,7 +3398,7 @@ e a IA implementarem o contrato V44.
   retorno, 0 `inimigo_morreu`, 0 `jogador_morreu`, 0 hitstop e a lista de
   inimigos não muda; uma 2ª `ferir_acuada` no mesmo passo não faz nada.
 - **AC-115 [L] R25.7 — sem fogo amigo.** GIVEN um Eco encostado na acuada, WHEN
-  o jogador acerta um arco que cobre os dois, um Virote que passa pelos dois, uma
+  o jogador acerta um arco que cobre os dois, ~~um Virote que passa pelos dois~~ um Círculo de Pacto que cobre os dois (emenda Alpha, 2026-11-24), uma
   explosão ao abater de raio 120, um Selo sobre a área e um
   `aplicar_golpe_maldicao` em círculo sobre os dois, THEN o Eco recebe o dano de
   cada fonte, a acuada continua com Vida 114 e nenhum `acuada_atingida` é

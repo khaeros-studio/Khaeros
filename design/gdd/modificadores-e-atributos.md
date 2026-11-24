@@ -1,8 +1,8 @@
 # Modificadores e atributos
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Author**: usuário + Claude (design-system; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (esclarecimento de `12,54` / `14,08` em F2 e AC-04b; consolidação de decisões aprovadas em 2026-11-16); 2026-11-16 (alinhamento da emenda Pactos: R14 criação do portador no meio da run, States, AC-40); 2026-11-15 (emenda Pactos: Overview, R2, `ModifiersTuning`, R3, R12, R14, F6, States, Interactions, Edge Cases, Dependencies, AC-33–AC-39, OQ7); antes, 2026-11-06 (tokens de forma em PT na R12, AC-29 com arma de fábrica, V11 e `ModifiersTuning` citados do Conteúdo; 2ª passada do cross-review: Câmaras e ondas e Chefes como dependentes, Cross-References)
+> **Last Updated**: 2026-11-24 (revisão final: Domínio ×1,15 como `mult` na F2 antes do teto, decisão 12; AC-41); 2026-11-22 (emenda Alpha da Oficina: AC-32 com nota das 6 melhorias canônicas e mapa de ids; Interactions com as 6 fontes `meta:reforja_*`); 2026-11-18 (esclarecimento de `12,54` / `14,08` em F2 e AC-04b; consolidação de decisões aprovadas em 2026-11-16); 2026-11-16 (alinhamento da emenda Pactos: R14 criação do portador no meio da run, States, AC-40); 2026-11-15 (emenda Pactos: Overview, R2, `ModifiersTuning`, R3, R12, R14, F6, States, Interactions, Edge Cases, Dependencies, AC-33–AC-39, OQ7); antes, 2026-11-06 (tokens de forma em PT na R12, AC-29 com arma de fábrica, V11 e `ModifiersTuning` citados do Conteúdo; 2ª passada do cross-review: Câmaras e ondas e Chefes como dependentes, Cross-References)
 > **Last Verified**: 2026-11-08
 > **Implements Pillar**: P1 *Toda bênção é uma filosofia* (bênçãos como dado; só os 8 gatilhos têm executor próprio); P2 *A Beira cobra* (preços visíveis)
 > **Creative Director Review (CD-GDD-ALIGN)**: pulada (modo Lean)
@@ -369,8 +369,8 @@ R6, R8, OQ3).
   espelho nasce e some junto com a fonte original (aplicar, remover, expirar,
   substituir). Vale para qualquer origem (bênção ou Oficina).
   - **`dano_todo_pct` propaga** (hipótese de `maldicoes.md` confirmada): a
-    Maldição faz ~40% do dano da Doutrina (`maldicoes.md` F6). Sem propagar, o
-    "+% em todo dano" das Tradições subiria só os ~60% da Besta, e o TTK de
+    Maldição faz ~~~40% do dano da Doutrina (`maldicoes.md` F6)~~ ~45% do dano da Doutrina (Armas F7-A, [a confirmar]; emenda Alpha, 2026-11-24). Sem propagar, o
+    "+% em todo dano" das Tradições subiria só ~~os ~60% da Besta~~ os ~55% do Laço dos Pactos (emenda Alpha, 2026-11-24), e o TTK de
     Pactos se afastaria da Lâmina e da Ressonância ao longo da run (paridade de
     Armas AV2, `maldicoes.md` ML8).
   - **`velocidade_pct` propaga** (escolha deste GDD): a Maldição segue o
@@ -415,7 +415,7 @@ a mesma montagem e os espelhos ativos nesse passo (R14, criação no meio da run
 |---|---|---|---|
 | Conteúdo orientado a dados | lista de tipos de efeito e params exigidos (V4, V1/V2) | `EffectDef`, `ModifiersTuning`, bases | este GDD (lista), Conteúdo (formato) |
 | Bênçãos (Tradições) | — | aplica/remove a fonte da bênção com valor escalado | este GDD |
-| Oficina de Reforja | — | fonte por melhoria (níveis) no começo da run | este GDD |
+| Oficina de Reforja | — | fonte por melhoria (níveis) no começo da run; **(emenda Alpha, 2026-11-22)** 6 fontes: `meta:reforja_vigor` (`vida_max_plano`), `meta:reforja_impeto` (`dano_todo_pct`), `meta:reforja_fluxo_profundo` (`dano_selo_pct`, só o círculo), `meta:reforja_folego` (`cargas_esquiva`), `meta:reforja_juramento` (`trocas_oferta`), `meta:reforja_recusa` (`recusas_morte`) | este GDD |
 | Efeitos de status | gatilhos de status (`golpe_*`, `selo_abala`) | modificadores temporários (Abalo: `dano_todo` × 0,7) | este GDD (modelo), Status (regras) |
 | Combate núcleo | `valor`, `multiplicador_de_dano`, gatilhos | contexto (Vida, contador de acertos, janela pós-esquiva) | este GDD |
 | Movimento e esquiva | `velocidade`, `cargas_esquiva`, gatilho `corte_da_esquiva` | marca a esquiva (abre `apos_esquiva`) | este GDD |
@@ -507,6 +507,15 @@ teto. DPS máximo de Armas F1 ≈ 66,47 × 4 = **265,9**. Os exemplos abaixo (M
 - No 4º acerto (Linha Contada +60%): 2,00 × 1,6 = 3,20.
 - Mais a Penumbra Comum (+50%): 4,80.
 - Errado, multiplicando os grupos: 2,36, cerca de 18% acima.
+
+**Domínio da Ultimate (emenda Alpha, 2026-11-24; decisão 12 da revisão final).**
+Enquanto o Domínio está ativo (Selo e Fluxo R2b), `mult_dominio` (`SealTuning`,
+1,15; faixa 1,00–1,30) entra em `Π multiplicadores` do jogador, em **todos** os
+slots (Ataque, Especial, Selo e golpes `ultimate`), **antes** do teto:
+`M_efetivo = min(max(0, 1 + P_todo + P_slot) × Π mult × mult_dominio, teto_multiplicador_dano)`.
+Não vale para a Maldição (F6) nem para inimigos. Ex.: M 2,00 → 2,30; M 3,80 → 4,37
+→ **4,0** (teto). O código aplica hoje depois do M; a regra é esta.
+Pilar(es): Sensação de jogo, Profundidade — Evidência de conclusão: AC-41 em gdUnit.
 
 ### F3. Dano recebido
 
@@ -930,6 +939,15 @@ escolha na hora.
 - **AC-32 [I] (teste de tabela)**
   - **Casos:** 18 Tradições × 3 raridades = 54 linhas, mais as 6 melhorias em
     todos os seus níveis (17 níveis no total).
+  - **Nota (emenda Alpha, 2026-11-22):** a divergência está fechada. O usuário
+    aprovou as 6 melhorias canônicas na Oficina (`oficina-de-reforja.md` R1-A):
+    `vigor` 5, `impeto` 4, `fluxo_profundo` 3, `folego` 1, `juramento` 2,
+    `recusa` 2 = 17 níveis, custos do cânone, total 350. Fontes
+    `meta:reforja_<id>`. O script de paridade mapeia `fluxo_profundo` ↔ `fluxo`
+    do cânone; os outros ids são iguais. As chaves antigas (`tempera_vital`,
+    `passada_firme`, `fio_afiado`, `reserva_esquiva`, `canalizacao_selo`,
+    `selo_amplificado`) não entram no oráculo. Pilar(es): Identidade, Qualidade
+    técnica — Evidência de conclusão: AC-32 e AC-OR-20 da Oficina passam.
   - **Oráculo:** `tests/fixtures/modifiers/paridade_canon.gd`, gerado do cânone
     por um script em `tools/canon-parity/` (dono: tools-programmer), fora do
     runtime.
@@ -984,6 +1002,10 @@ escolha na hora.
   (`reducao_dano` 0,15), a fonte `vinculo`, um espelho de `dano_todo_pct` e um
   de `velocidade_pct` com 120 restantes; com a dupla cheia, o mesmo pacto não
   cria portador.
+- **AC-41 (F2, Domínio; emenda Alpha, 2026-11-24):** GIVEN Domínio ativo, WHEN
+  um Ataque tem M 2,00 sem Domínio, THEN o M efetivo é 2,30; WHEN M 3,80, THEN
+  4,0 (o ×1,15 entra antes do teto: 4,37 → 4,0, nunca 4,6); o M da Maldição não
+  muda; após `dominio_fim`, M volta a 2,00.
 
 Cobertura: R1–R13 e F1–F5 têm pelo menos um critério cada (o consumo da janela
 pós-esquiva fica no GDD de Combate). (emenda Pactos, 2026-11-15) R14 AC-33–AC-35,
@@ -999,4 +1021,4 @@ AC-38, AC-39, AC-40; F6 AC-34, AC-36, AC-37.
 | 4 | A guarda do Guardião (× 0,5) deve virar modificador temporário em vez de regra do Combate? Hoje é regra do Combate (F3) | game-designer | GDD de Armas das Doutrinas (fatia vertical) |
 | 5 | Script `tools/canon-parity/` que gera `tests/fixtures/modifiers/paridade_canon.gd` (AC-32) | tools-programmer | Antes da primeira story deste sistema |
 | 6 | ~~Pedidos ao GDD de Conteúdo: incluir `ModifiersTuning` na R1 e a checagem nova de params divergentes entre fontes do mesmo tipo~~ **Resolvida em 2026-11-06:** o Conteúdo lista o `ModifiersTuning` (pisos, tetos, `fator_empurrao_chefe`) na tabela de `*Tuning` da R1, em Interactions e em Dependencies, e criou a **V11** (params iguais entre todos os `EffectDef` do mesmo tipo de efeito, de bênçãos ou de melhorias), coberta pela AC-50 do Conteúdo. A referência "R8", os nomes finais, o empurrão em px/s e o campo `reducao_dano_causado` do Abalo já tinham sido acertados lá | — | ✅ |
-| 7 | (emenda Pactos, 2026-11-15) Confirmar a resposta à OQ3 de `maldicoes.md`: propagam `dano_todo_pct` (hipótese deles) e `velocidade_pct` (escolha deste GDD), com `fator_propagacao_maldicao` 1,0; nenhum gatilho propaga. Risco a medir no `/balance-check`: Tradições de slot (Traço Único) sobem só a Besta (~60% do dano), então a Doutrina de Pactos ganha menos com elas que a Lâmina | usuário + systems-designer | aprovação da emenda; `/balance-check` antes da fatia de Pactos |
+| 7 | (emenda Pactos, 2026-11-15) Confirmar a resposta à OQ3 de `maldicoes.md`: propagam `dano_todo_pct` (hipótese deles) e `velocidade_pct` (escolha deste GDD), com `fator_propagacao_maldicao` 1,0; nenhum gatilho propaga. Risco a medir no `/balance-check`: Tradições de slot (Traço Único) sobem só ~~a Besta (~60% do dano)~~ o Laço dos Pactos (~55% do dano, Armas F7-A; emenda Alpha, 2026-11-24), então a Doutrina de Pactos ganha menos com elas que a Lâmina | usuário + systems-designer | aprovação da emenda; `/balance-check` antes da fatia de Pactos |

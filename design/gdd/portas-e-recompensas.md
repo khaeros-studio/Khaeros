@@ -1,9 +1,9 @@
 # Portas e recompensas
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Status anterior**: Approved (2026-11-11; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Author**: usuário + Claude (design-system, modo Lean)
-> **Last Updated**: 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos: R1-P, R2-P passo 2b, R6-P, R9-P, R12-P, F1-P, F3-P, Edge Cases, Dependencies e AC-PR-26 a AC-PR-37)
+> **Author**: usuário + Claude (design-system, modo Lean; emenda Alpha: level-designer, 2026-11-22)
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: `orcamento_portas_run` 4 na `RewardTable` com regra e AC-PR-50; `fragmentos_por_urna` sai (dono é a Economia); altar vira **Altar do Preço** (`altar_preco`), a porta mostra só o símbolo, OQ 13 e 15 fechadas; ícone de cura = broto de duas folhas; pool de bênçãos pela decisão 4, OQ 14 fechada); 2026-11-22 (emenda Alpha, tarefas 30–33: portas pelo grafo e portais de reino, o que a porta mostra por tipo de sala, revelação do grafo e contrato com o HUD, urnas proibidas e altar na `RewardTable`); 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos: R1-P, R2-P passo 2b, R6-P, R9-P, R12-P, F1-P, F3-P, Edge Cases, Dependencies e AC-PR-26 a AC-PR-37)
 > **Last Verified**: 2026-11-11
 > **Implements Pillar**: P2 *A Beira cobra* (escolher uma porta custa as outras); P4
 
@@ -24,6 +24,13 @@ Fragmentos, ou 30% de cura) e quais portas aparecem depois: 2 ou 3 portas de tip
 **distintos**, cada uma mostrando a recompensa da próxima câmara. A primeira câmara
 da run dá uma bênção. Entrar numa porta custa as outras (P2). Dona da `RewardTable`,
 do fluxo `portas` (consumo fixo) e da curva de Fragmentos por porta.
+
+**(emenda Alpha, 2026-11-22)** Na árvore, ~~2 ou 3 portas~~ o número de portas vem do
+**grafo de salas** (1 ou 2) e a sala do chefe abre **1 ou 2 portais de reino** (R6-A).
+A porta mostra o **tipo da sala** de destino e, se ela for de combate, a recompensa
+sorteada (R8-A). As Portas passam a ser donas da **revelação do grafo** e do contrato
+`estado_grafo()` com o HUD (R13-A). Urnas não dão Fragmentos; o altar entra na
+`RewardTable` como barganha (R14-A).
 
 > **Quick reference** — Layer: `Feature` · Priority: `MVP` · Key deps: `Câmaras e ondas, RNG com seed, Conteúdo orientado a dados`
 
@@ -214,7 +221,8 @@ Pactuar) mais a vitória da Run (+15). A porta mostra o símbolo do chefe e
 nenhuma quantidade: o preço do Pactuar (perder os 6) é mostrado
 na tela da escolha (Vínculo V18), não na porta.
 
-**R12-P. Encontro não muda a porta.** A câmara do encontro (índice 1 ou 2) recebe
+**R12-P. Encontro não muda a porta.** A câmara do encontro (índice 1 ou 2; **emenda
+Alpha, 2026-11-24:** na árvore, uma câmara de combate comum do reino 0, Vínculo V4) recebe
 a recompensa da porta como qualquer câmara de combate (Vínculo V4). O encontro
 **não** consome o fluxo `portas`, não muda os pesos e não muda o número de portas
 depois dela. Quem vê a câmara do encontro na porta não sabe que há encontro: a
@@ -222,6 +230,143 @@ porta mostra só a recompensa.
 
 **R11-P. Injeção.** A R11 ganha: a consulta `encontro_aguardando()` e o evento
 `pacto_resolvido` de Vínculo e pactos.
+
+#### Regras da emenda Alpha (emenda Alpha, 2026-11-22)
+
+> Pedidas por `tarefas-alpha-gdds.md` (tarefas 30–33) e `run-e-regioes.md` (R3-A,
+> R10-A, F2-A). O texto antigo fica; onde diverge, vale a regra "-A". A regra do
+> **minimapa no HUD** (tamanho, escala de acessibilidade, posição) é do `hud.md`
+> (tarefa 38); aqui ficam só a revelação e o contrato. Estado do código descrito, não
+> editado: `mapa_masmorra.gd` (`portas_da_sala_atual`, portal único "PRÓXIMO REINO",
+> `resumo_minimapa` com todas as salas), `game_session.gd` (altar: −18 de Vida, +22%
+> de dano, +15% de crítico) e `main.gd` (urna: +3 Fragmentos creditados como `porta`).
+>
+> **Pilar(es): Profundidade, Rejogabilidade — Evidência de conclusão:** testes gdUnit
+> de AC-PR-38 a AC-PR-49 verdes; captura de cada tipo de porta e dos portais (com reino
+> descoberto e desconhecido); playtest em que ≥ 4 de 5 testadores explicam por que
+> escolheram um ramo.
+
+**R1-A. Que sala dá recompensa de porta.**
+- **Salas de combate** (`combate`, `emboscada`, `combate_denso`, `elite_guarda`): uma
+  recompensa sorteada (bênção, Fragmentos ou cura), mostrada na porta que leva a elas.
+- **Sala 0 do reino_0** (1ª da run): `primeira_recompensa` (bênção), como a R1.
+- **Sala 0 dos outros reinos:** a recompensa sorteada que o **portal** mostrou (R6-A).
+- **Pacíficas:** sem recompensa sorteada. O santuário dá a cura de 40% (Câmaras R12);
+  o altar dá a barganha (R14-A).
+- **Chefe:** nenhuma recompensa de porta (R2-P 1b), em qualquer reino. O que o chefe
+  paga é `frag_chefe(r)` dos Chefes (Run F2-A). Só o do reino_8 leva a `fim_da_run`.
+
+**R6-A. Quantas portas: o grafo** (tarefa 30). Substitui R6 e R6-P na árvore. As portas
+são as **saídas da sala** no grafo (Run R3-A); não se sorteia `n`:
+
+| Sala limpa | Portas | Destinos (esquerda → direita) |
+|---|---|---|
+| 0 `atrio` | 2 | `emboscada`, `santuario_cura` |
+| 1 `emboscada` ou 2 `santuario_cura` | 2 | `combate_denso`, ~~`altar_pacto`~~ `altar_preco` |
+| 3 `combate_denso` ou 4 ~~`altar_pacto`~~ `altar_preco` | 1 | `elite_guarda` |
+| 5 `elite_guarda` | 1 | `camara_chefe` (porta `chefe`, R9-P) |
+| 6 `camara_chefe`, reino `r < 8` | 1 ou 2 **portais de reino** | os filhos de `r` em ordem crescente (2 no reino_0 e no reino_3) |
+| 6 `camara_chefe`, reino_8 | 0 | `fim_da_run` |
+
+O lado é **fixo**: combate à esquerda, pacífica à direita; ramo seguro à esquerda,
+arriscado à direita. Motivo: com o grafo fixo, o lado vira leitura aprendida, e a
+decisão fica no conteúdo, não em achar a porta. As posições são da Câmaras R13-A.
+A porta `ultima` não é usada na árvore.
+
+**R7-A. Sorteio das recompensas na árvore.** Substitui R7 na árvore. Toda abertura de
+portas em que ao menos uma porta leva a uma sala com recompensa sorteada (R1-A)
+consome **sempre 4 reais** do fluxo (`portas`, ordem do reino, índice da sala limpa):
+- `u0`: consumido e não usado (o `n` vem do grafo);
+- `u1`: tipo da 1ª porta sorteada (da esquerda para a direita), ponderado por `pesos`;
+- `u2`: tipo da 2ª porta sorteada, ponderado entre os tipos que **restam** (tipos
+  distintos, como antes); sem 2ª porta sorteada, consumido e não usado;
+- `u3`: consumido e não usado.
+Aberturas sem porta sorteada (só porta `chefe`, ou nenhuma) consomem **0 reais**. Os
+dois portais da sala do chefe sorteiam a recompensa da sala 0 de cada filho com a chave
+(`portas`, r, 6). Uma bênção sem nada por tomar vira Fragmentos (R3, sem mudança).
+
+**R8-A. O que a porta mostra** (tarefa 31). Substitui R8 na árvore. Toda porta mostra
+o **ícone do tipo de sala** de destino; o resto depende do tipo:
+
+| Destino | Mostra | Não mostra |
+|---|---|---|
+| `emboscada`, `combate_denso` | ícone do tipo + recompensa sorteada com quantidade ("+1 Fragmento", "+30% de Vida", "bênção") | as espécies |
+| `santuario_cura` | ícone da fonte + "+40% de Vida" | — |
+| ~~`altar_pacto`~~ `altar_preco` | ~~ícone do altar + a barganha ("−15% de Vida: bênção rara")~~ **(emenda Alpha, 2026-11-24)** só o **símbolo do Altar do Preço** | o preço e a barganha (mostrados ao interagir, R14-A) |
+| `elite_guarda` | silhueta do **guarda do reino** + marca de elite + recompensa sorteada | o padrão do guarda |
+| `camara_chefe` | símbolo do chefe; nome do chefe se o reino já foi descoberto (Save R16-A) | quantidade (R9-P) |
+| portal de reino | gravura e cor do reino, tier (I–III), marca de ramo (seguro ou arriscado) e a recompensa sorteada da sala 0; reino **nunca visitado**: silhueta e "Reino desconhecido", com tier, marca e recompensa | nome e mecânica do reino desconhecido |
+
+A marca de ramo é leitura de risco: o arriscado bate mais (Run F4-A) e paga mais no
+chefe (Run F2-A). O encontro de pacto continua sem aviso (R12-P).
+**(emenda Alpha, 2026-11-24) R8-A × R12-P alinhados.** Regra única: a porta mostra o
+**tipo de sala** e a recompensa sorteada, nunca um evento nem um preço. O encontro de
+pacto (câmara de combate comum, Vínculo V4) não aparece na porta; o Altar do Preço
+aparece só pelo símbolo, e o custo em Vida é lido no próprio altar, antes de Aceitar.
+`santuario_cura` mantém "+40% de Vida" porque é a recompensa da sala, não um preço.
+Pilar(es): Identidade, Profundidade — Evidência de conclusão: AC-PR-51 verde.
+
+**R13-A. Revelação do grafo e contrato com o HUD** (tarefa 32).
+1. **Grafo do reino.** Ao entrar num reino, os **7 tipos de sala** e as ligações
+   ficam revelados (o grafo é fixo: escondê-lo só atrasa uma leitura que o jogador faz
+   na 2ª run). As recompensas sorteadas só aparecem quando as portas abrem.
+2. **Estados de sala:** `revelada` (vista, ainda não alcançável), `alcancavel` (destino
+   de uma porta aberta), `atual`, `limpa`, `bloqueada` (irmã não escolhida na mesma
+   camada; fica bloqueada até o fim do reino).
+3. **Árvore dos reinos.** Os 9 nós aparecem desde o início da run, com tier e marca de
+   ramo. Estados: `futuro`, `alcancavel` (portal aberto), `atual`, `concluido`,
+   `bloqueado` (irmão não escolhido). Nome, gravura e chefe só aparecem para reinos em
+   `reinos_vistos` do perfil (Save R16-A) ou já entrados nesta run; os outros mostram
+   "Reino desconhecido".
+4. **Contrato.** As Portas expõem `estado_grafo() -> Dictionary` (cópia; o HUD nunca
+   altera o original) com:
+   - `reino`: `{id, ordem, d, t, a}` do reino atual;
+   - `salas`: lista de 7 itens `{indice, camada, modelo, tipo, estado, recompensa}`
+     (`recompensa` = `{tipo, quantidade}` só em `alcancavel`, senão vazio);
+   - `arvore`: lista de 9 itens `{id, ordem, d, t, a, estado, descoberto}`;
+   e emitem `grafo_mudou` ao entrar numa sala, ao limpar, ao abrir portas, ao escolher
+   ramo e ao entrar num reino. O HUD, a tela de pausa e a cartela da Transição de reino
+   só **leem** esse estado; o que desenhar, onde e em que escala é do `hud.md`.
+5. **Dono.** A revelação é daqui; a estrutura (grafo, árvore) é da Run (R3-A, R10-A);
+   a descoberta persistida é do Save (R16-A).
+
+**R14-A. Urnas e altar na `RewardTable`** (tarefa 33).
+- **Urnas: proibidas como fonte de Fragmentos no Alpha.** Ficam como cenário
+  quebrável, sem recompensa. Motivo: o alvo de renda é 22–30 Fragmentos por run (Run
+  F2-A) e 3 por urna (código) passaria o alvo sozinho. ~~Campo `fragmentos_por_urna` na
+  `RewardTable`, **0**, faixa 0–1; a Economia é dona da fonte se um dia a reativar
+  (tarefa 39).~~ **(emenda Alpha, 2026-11-24)** A `RewardTable` **não** tem campo de
+  urna: taxa e teto são só da Economia (`EconomyRates.fragmentos_urna` 0,
+  `urnas_pagantes_run_max`, Economia R2-A). O crédito de urnas como `porta` no código é divergência.
+- **Altar: entra na `RewardTable` como barganha** (token `altar`, nunca sorteado em
+  porta comum). Interagir com o altar abre uma escolha fora de Jogo: **Aceitar** paga
+  `altar_custo_vida_pct` (15%) da Vida máxima (a Vida nunca cai abaixo de 1) e abre uma
+  oferta de bênção com raridade mínima `altar_raridade_min` (`rara`; a raridade é da
+  Bênçãos); **Recusar** não custa nada. Uma vez por altar. Motivo: usa sistemas que já
+  existem (Vida e Bênçãos) em vez de um modificador solto de +22% de dano (código).
+  O nome "Altar do Pacto" colide com a Doutrina de Pactos: OQ 13 para o CD.
+  **(emenda Alpha, 2026-11-24, decisão 2)** Nome: **Altar do Preço** [PROPOSTA] (âncora
+  no Preço Equivalente do cânone); modelo `altar_preco` (era `altar_preco`); token
+  `altar` sem mudança. O altar é **só barganha**: o encontro de pacto não acontece nele
+  (Vínculo V4). Ao interagir, a tela mostra o custo ("−15% de Vida") e a bênção Rara
+  antes de Aceitar. Com a decisão 4, a oferta do altar pode trazer cartas de aprimorar
+  (Bênçãos R4-A).
+- `provacao` continua **reservado** (PV7); o altar não é a Provação do cânone.
+- **Orçamento de Fragmentos de porta (emenda Alpha, 2026-11-24, pedido da Economia
+  F3-A).** Campo `orcamento_portas_run` na `RewardTable`: **4**, faixa 0–8.
+  1. A run guarda `frag_portas_acumulado` (0 na `nova_run`).
+  2. Uma recompensa de Fragmentos paga `min(fragmentos(p), orcamento_portas_run −
+     frag_portas_acumulado)`; a porta mostra essa quantidade.
+  3. Com `frag_portas_acumulado = orcamento_portas_run`, o tipo `fragmentos` tem peso 0
+     nas aberturas seguintes (R7-A renormaliza entre bênção e cura e continua a
+     consumir 4 reais).
+  4. Bênção convertida em Fragmentos (R3, `sem_bencao`) conta no orçamento; com o
+     orçamento cheio, vira **cura** (F4).
+  5. Se só sobrar um tipo, as duas portas sorteadas mostram esse tipo (exceção à regra
+     de tipos distintos).
+  Motivo: teto de renda da Economia F3-A (vitória 24–30). Pilar(es): Profundidade,
+  Rejogabilidade — Evidência de conclusão: AC-PR-50 verde; telemetria com
+  `fragmentos_por_origem.porta` ≤ 4 em 100% das runs.
 
 ### States and Transitions
 
@@ -400,6 +545,64 @@ Somam-se às faixas do V2 e do V8 do Conteúdo (pesos ≥ 0, soma > 0). **Erros*
 
 **Saída do validador:** uma entrada por regra e por objeto; o erro suspende o aviso da mesma regra. PV5 depende de dados de outros sistemas e roda na 2ª passada do validador do Conteúdo, como o MV1 do Movimento (decidido 2026-11-13).
 
+### Fórmulas da emenda Alpha (emenda Alpha, 2026-11-22)
+
+> `economy-designer` não consultado: modo Lean. Os números de Fragmentos são proposta
+> para o alvo de 22–30 por run (Run F2-A); a Economia calibra (tarefa 39).
+
+### F1-A. Fragmentos por porta na árvore
+
+A forma da F1 não muda: `fragmentos(p) = fragmentos_base + floor(p / fragmentos_passo_prof)`,
+com `p = camada × t(r)` (Câmaras R3-A, 0–12). Valores do Alpha (proposta):
+`fragmentos_base` **1**, `fragmentos_passo_prof` **6**.
+
+| p da sala limpa | 0–5 | 6–11 | 12 |
+|---|---|---|---|
+| Fragmentos | 1 | 2 | 3 (nunca paga: é o chefe) |
+
+**Output Range:** 1–2 nas salas que pagam (p máximo de sala paga = 9, elite do tier 3).
+**Example:** reino_8, Fragmentos em todas as 4 salas sorteadas (p 0, 3, 6, 9): 1 + 1 + 2 + 2
+= 6. Teto de portas numa run vencedora: 3 + 4 + 5 + 5 + 6 + 6 + 6 = **35** (Run F2-A).
+Os valores do MVP (2 e 3) seguem só na fixture linear do Limiar (AC-PR-31, AC-PR-34).
+
+### F3-A. Bênçãos por run na árvore
+
+`S` = nº de portas sorteadas que o jogador atravessa ; `E[bênçãos] ≈ 1 + P₁ × S + altares aceitos`
+`P₁ = pesos.bencao / Σ pesos = 3 / 6 = 0,5` (porta sorteada sozinha)
+
+| Variável | Tipo | Faixa | Descrição |
+|---|---|---|---|
+| S | int | 13–27 | 13: sempre pacíficas (2 por reino, 1 no reino_0); 27: sempre combate |
+| altares | int | 0–7 | 1 por reino no caminho do altar (exclui `combate_denso`) |
+
+**Output Range:** ≈ 7,5 a ≈ 14,5 bênçãos por run vencedora, mais até 7 do altar.
+**Example:** caminho típico S = 20, 1 altar: 1 + 10 + 1 = **12**. **Conflito declarado:**
+o código tem pool de 15 bênçãos (`catalogo_campanha.gd`); com 12–15 por run, a R3 vai
+converter bênçãos em Fragmentos no fim da árvore e empurrar a renda acima do alvo (PV10,
+OQ 14). **(emenda Alpha, 2026-11-24) Resolvido pela decisão 4:** Tradição repetida sobe
+de raridade e só sai na Épica (Bênçãos R2-A); o pool de 18 comporta até ~21 bênçãos
+por run (Bênçãos F4-A), então o teto de 14,5 + 7 do altar ≈ 21 não converte bênção.
+PV10 passa a comparar `E[bênçãos]` (S = 27, 7 altares) com `T_esg` mínimo 18 só como
+aviso de dados. Mesmo se a conversão ocorrer, o orçamento de portas (R14-A) segura a renda.
+
+### Faixas novas (emenda Alpha)
+
+| Campo | Inicial | Faixa | O que quebra fora dela |
+|---|---|---|---|
+| `fragmentos_base` (Alpha) | 1 | 1–4 | > 2: renda acima de 30 no perfil típico |
+| `fragmentos_passo_prof` (Alpha) | 6 | 2–8 (era 2–5) | < 4: o tier 3 paga 3 por porta e passa do alvo |
+| ~~`fragmentos_por_urna`~~ | ~~0~~ | ~~0–1~~ | ~~> 0: fonte nova fora do alvo~~ (sai, emenda Alpha, 2026-11-24: dono é a Economia R2-A) |
+| `orcamento_portas_run` | 4 | 0–8 | > 4: vitória acima de 30 (Economia F3-A); 0: portas nunca pagam Fragmentos |
+| `altar_custo_vida_pct` | 0,15 | 0,10–0,25 | < 0,10: barganha sem preço; > 0,25: ninguém aceita |
+| `altar_raridade_min` | `rara` | token de raridade da Bênçãos | inválido: PV9 |
+
+| Regra | Tipo | Condição | Por quê |
+|---|---|---|---|
+| PV9 | erro | `altar` com peso > 0 em `pesos`, ou `altar_raridade_min` fora dos tokens da Bênçãos | o altar não é porta sorteada |
+| PV10 | aviso, cruzada com Bênçãos | `E[bênçãos]` da F3-A (S = 27) > bênçãos do pool | a última parte da árvore converte bênção em Fragmentos |
+| ~~PV11~~ | ~~aviso, cruzada com Economia~~ | ~~`fragmentos_por_urna` > 0~~ | sai (emenda Alpha, 2026-11-24); a Economia valida a urna (EC3) |
+| PV12 *(emenda Alpha, 2026-11-24)* | erro | `orcamento_portas_run` fora de 0–8 | teto de renda da Economia F3-A |
+
 ## Edge Cases
 
 > `game-designer` não consultado nesta seção: modo Lean.
@@ -445,6 +648,23 @@ Somam-se às faixas do V2 e do V8 do Conteúdo (pesos ≥ 0, soma > 0). **Erros*
 
 **Conflitos com outros GDDs:** um, resolvido: a cura do santuário aparece na `RewardTable` do Conteúdo e no `RoomTuning` das Câmaras; o dono é as Câmaras, e o Conteúdo é editado.
 
+**(emenda Alpha, 2026-11-22) Árvore**
+- **Duas portas e uma sorteada** (`emboscada` + santuário): só a da esquerda consome
+  `u1`; `u2` é consumido e não usado (consumo fixo de 4).
+- **Dois portais com o pool de bênçãos com 1 só:** o 1º portal pode mostrar bênção; o
+  2º não pode repetir o tipo (tipos distintos). Se a bênção já não existe ao limpar a
+  sala 0, vira Fragmentos (R3).
+- **Altar com Vida 1:** Aceitar mantém a Vida em 1 e abre a oferta (o custo não mata).
+- **Altar com o pool de bênçãos vazio:** a opção Aceitar aparece desabilitada, com o
+  motivo; Recusar segue.
+- **Sair do altar sem interagir:** a barganha some; nenhum custo.
+- **Portal escolhido e morte no mesmo passo:** vale a morte; `ramo_escolhido` não sai.
+- **Reino desconhecido nos dois portais:** os dois mostram "Reino desconhecido" com tier,
+  marca de ramo e recompensa; a escolha continua informada pelo risco.
+- **Save em Sem gravação:** a revelação de nomes vale só na sessão (reinos entrados
+  nesta run contam como descobertos).
+- **`estado_grafo()` pedido fora de run:** devolve `{}`.
+
 ## Dependencies
 
 **Depende de (upstream)**
@@ -488,6 +708,17 @@ Somam-se às faixas do V2 e do V8 do Conteúdo (pesos ≥ 0, soma > 0). **Erros*
 - **Índice:** a linha 17 lista Câmaras, RNG e Conteúdo; acrescentar Run e regiões e
   Bênçãos (por contrato) e Economia de Fragmentos (suave).
 
+**(emenda Alpha, 2026-11-22)**
+
+| Sistema | Força | Interface | Se faltar |
+|---|---|---|---|
+| Run e regiões | Forte | grafo de salas e árvore (Run R3-A, R10-A); `ramo_escolhido` | sem portas |
+| HUD | por contrato | lê `estado_grafo()` e `grafo_mudou` (R13-A); a regra do minimapa é do `hud.md` (tarefa 38) | sem minimapa |
+| Save e perfil | Suave | `reinos_vistos` para a revelação de nomes (Save R16-A) | todo reino não entrado nesta run fica "desconhecido" |
+| Bênçãos (Tradições) | Forte | oferta do altar com `altar_raridade_min`; pool comporta a F3-A (PV10) | altar sem efeito |
+| Economia de Fragmentos | Forte | calibra `fragmentos_base`/`passo` para o alvo; dona da fonte `urna` se reativada (tarefa 39) | renda fora do alvo |
+| Câmaras e ondas | Forte | posições das portas e portais (Câmaras R13-A); altar e fonte (Câmaras R5b-A) | — |
+
 ## Visual/Audio Requirements
 
 > `art-director` e `audio-director` não consultados: modo Lean.
@@ -496,7 +727,8 @@ Somam-se às faixas do V2 e do V8 do Conteúdo (pesos ≥ 0, soma > 0). **Erros*
   magenta, que mostram ganho e preço juntos; abertas, com a moldura acesa;
   fechadas, em tinta apagada.
 - **Ícone por tipo**, distinto por **forma e valor**, não só por cor: bênção (a
-  Tradição, uma chama de tinta), Fragmentos (cacos), cura (gota), santuário e chefe
+  Tradição, uma chama de tinta), Fragmentos (cacos), cura (~~gota~~ **broto de duas
+  folhas**, emenda Alpha, 2026-11-24, decisão 15), santuário, Altar do Preço e chefe
   (símbolos próprios). A quantidade escrita ao lado ("+2", "+30%").
 - **Conceder:** Fragmentos sobem como cacos do chão até a conta; cura, uma luz quente
   no corpo do jogador, sem flash de tela; a bênção abre a Tela de bênção.
@@ -617,6 +849,47 @@ Limiar).
 - **AC-PR-36 [L] R9-P — porta `chefe`.** `porta_escolhida` da porta `chefe` não guarda recompensa; a porta mostra o símbolo do chefe e nenhuma quantidade.
 - **AC-PR-37 [I] PV8 — aviso.** Com um pool de bênçãos de 4 e `k` = 4: aviso PV8; o catálogo de fábrica não gera PV8 se o pool tiver ≥ 5.
 
+**(emenda Alpha, 2026-11-22)** Fixture PR-A: árvore de fábrica (Run R10-A), 7
+`RoomModelDef`, `RewardTable` com os valores do Alpha, seed fixa, dublês de Run, Câmaras,
+Bênçãos e Save.
+
+- **AC-PR-38 [L] R6-A — portas pelo grafo.** Limpar as salas 0, 1, 3, 5: 2, 2, 1 e 1
+  portas, com os destinos da tabela R6-A, na ordem esquerda → direita.
+- **AC-PR-39 [L] R6-A — portais.** Chefe do reino_0 limpo: 2 portais (reino_1 à esquerda,
+  reino_2 à direita); do reino_4: 1 portal (reino_6); do reino_8: 0 e `fim_da_run`.
+- **AC-PR-40 [L] R7-A — consumo.** Abrir portas depois da sala 0 (`emboscada` +
+  santuário): 4 reais com a chave (`portas`, r, 0) e só a porta da esquerda com
+  recompensa; depois da sala 5 (porta `chefe`): 0 reais.
+- **AC-PR-41 [L] R7-A — portais distintos.** Os 2 portais do reino_3 nunca mostram o
+  mesmo tipo de recompensa (100 000 seeds).
+- **AC-PR-42 [L] R8-A — o que mostra.** Porta para `elite_guarda` traz a silhueta do
+  guarda do reino e a recompensa; para santuário, "+40% de Vida" sem recompensa
+  sorteada; para `camara_chefe` de reino não descoberto, sem nome.
+- **AC-PR-43 [L] R13-A — estados.** Depois de escolher a `emboscada` na sala 0:
+  `santuario_cura` = `bloqueada`; depois de limpar a 1: as salas 3 e 4 = `alcancavel`
+  com recompensa só na 3.
+- **AC-PR-44 [L] R13-A — árvore e descoberta.** Com `reinos_vistos` = [`limiar`,
+  `reino_1`], na 1ª sala da run `arvore` mostra `descoberto` verdadeiro só para os
+  reinos 0 e 1; ao entrar no reino_2, ele passa a `descoberto` e `atual`.
+- **AC-PR-45 [L] R13-A — contrato.** Alterar a cópia devolvida por `estado_grafo()` não
+  muda a próxima chamada; `grafo_mudou` sai 1 vez por evento da lista do R13-A.
+- **AC-PR-46 [L] R14-A — altar.** Vida 100/100, Aceitar: Vida 85 e 1 `pedir_oferta` com
+  raridade mínima `rara`; 2ª interação: nada; Recusar: Vida igual, nenhuma oferta.
+- **AC-PR-47 [L] R14-A — urna.** Quebrar 5 urnas: saldo igual; nenhum `creditar`.
+- **AC-PR-48 [L] F1-A — Fragmentos.** p 0, 5, 6, 9 → 1, 1, 2, 2.
+- **AC-PR-49 [L] PV9/PV10.** `pesos.altar` = 1: PV9 e a run não começa; pool de 10
+  bênçãos: PV10.
+- **AC-PR-50 [L] R14-A — orçamento (emenda Alpha, 2026-11-24).** Com
+  `orcamento_portas_run` 4 e `frag_portas_acumulado` 3, uma porta de Fragmentos de p 6
+  mostra e paga **+1** (não 2); depois disso, em 1 000 aberturas seguintes nenhuma porta
+  é `fragmentos` e cada abertura consome 4 reais; com o orçamento cheio e `sem_bencao`,
+  a recompensa vira cura; após `nova_run`, o acumulado volta a 0. `orcamento_portas_run`
+  9: PV12.
+- **AC-PR-51 [L] R8-A — o que não se mostra (emenda Alpha, 2026-11-24).** A porta para
+  `altar_preco` traz só o símbolo do altar, sem texto de custo; a porta para a câmara do
+  encontro de pacto é igual à de uma câmara de combate sem encontro (mesmo ícone, mesma
+  recompensa sorteada); o ícone de cura é o broto de duas folhas.
+
 ## Open Questions
 
 | # | Pergunta | Dono | Resolver até |
@@ -633,3 +906,7 @@ Limiar).
 | 10 *(emenda Pactos)* | ~~A porta `chefe` sem quantidade (R9-P) e a porta da câmara do encontro sem aviso (R12-P)~~ **Resolvida (2026-11-16):** sim, sem quantidade e sem aviso | — | — |
 | 11 *(emenda Pactos)* | Pool de bênçãos comporta 5 por run (F3-P, PV8)? | Bênçãos | próxima edição de Bênçãos |
 | 12 *(emenda Pactos)* | ~~Nome da consulta `encontro_aguardando()` (contrato pedido a Vínculo e pactos, V41)~~ **Resolvida:** o Vínculo e pactos passa a definir `encontro_aguardando()` (V41) | Vínculo e pactos | ~~próxima edição~~ — |
+| 13 *(emenda Alpha)* | ~~Nome "Altar do Pacto" colide com a Doutrina de Pactos e com o vocabulário do Lore Freeze: renomear o modelo e o token~~ **Fechada (2026-11-24, decisão 2):** **Altar do Preço** [PROPOSTA], modelo `altar_preco`, token `altar`; a linha de cânone fica para o Lore Freeze | diretor criativo | resolvida |
+| 14 *(emenda Alpha)* | ~~Pool de bênçãos × 12–15 bênçãos por run (F3-A, PV10)~~ **Fechada (2026-11-24, decisão 4):** Tradição repetida sobe de raridade; Épica sai (Bênçãos R2-A, F4-A) | Bênçãos | resolvida |
+| 15 *(emenda Alpha)* | ~~Altar como barganha Vida → bênção rara (R14-A) × efeito do código (+22% de dano, +15% de crítico)~~ **Fechada (2026-11-24, decisão 2):** o altar fica só como barganha Vida → bênção rara; o efeito do código é divergência (história de código) | usuário | resolvida |
+| 16 *(emenda Alpha)* | Revelar a árvore inteira com reinos desconhecidos em silhueta (R13-A) × esconder os nós não alcançáveis | usuário / ux-designer | playtest A1 |

@@ -1,8 +1,8 @@
 # RNG com seed
 
-> **Status**: Approved
-> **Author**: usuário + Claude (design-system; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (vetor de referência de `pactos` em F2, Vetores de referência, AC-08 e AC-36); 2026-11-15 (emenda Pactos: finalidade 9 `pactos`, estado inicial com a dupla e o perfil de vínculo, seed depois da dupla — R2-P, R3-P, R7-P, States, F2, AC-36 a AC-40)
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
+> **Author**: usuário + Claude (design-system; emenda Pactos aprovada pelo usuário em 2026-11-16; emenda Alpha: level-designer, 2026-11-22)
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: o terceiro termo da chave do fluxo se chama "índice da sala", não "profundidade" (decisão 10); valores e vetores sem mudança); 2026-11-22 (emenda Alpha, tarefa 40: chave região = ordem do reino na árvore, profundidade = índice da sala, finalidade 10 `sala`, árvore sem sorteio, escolha de ramo no contrato R7); 2026-11-18 (vetor de referência de `pactos` em F2, Vetores de referência, AC-08 e AC-36); 2026-11-15 (emenda Pactos: finalidade 9 `pactos`, estado inicial com a dupla e o perfil de vínculo, seed depois da dupla — R2-P, R3-P, R7-P, States, F2, AC-36 a AC-40)
 > **Last Verified**: 2026-11-05
 > **Implements Pillar**: P3 *Reflexo que se lê* (indireto: bugs e playtests reproduzíveis); P1/P2 (sorteios justos de bênção e porta)
 
@@ -197,7 +197,7 @@ V40 (com V6, V16, F1) e de `run-e-regioes.md` R1-P/R2-P. Acrescenta; o texto aci
 vale onde não é citado.
 
 **R2-P. Quando a seed nasce.** Com Lâmina ou Ressonância, nada muda: a seed nasce
-ao confirmar a arma. Com a **Besta do Vínculo** (Doutrina `pactos`), a seed nasce
+ao confirmar a arma. Com ~~a **Besta do Vínculo**~~ o **Laço dos Pactos** (emenda Alpha, 2026-11-24) (Doutrina `pactos`), a seed nasce
 **ao confirmar a dupla** (Run R2-P passo 1b, Vínculo V16), porque a dupla e o perfil
 de vínculo fazem parte do estado inicial (R7-P). Isso vale também quando a tela
 da dupla é pulada (1 espécie pactuada): a seed nasce quando a Run recebe
@@ -263,6 +263,63 @@ O texto da seed (R8) **não muda**: continua com seed, versão e impressão. O e
 inicial ampliado vai na telemetria de início de run (`run_iniciada.estado_inicial`,
 Telemetria R4-P) e em todo relatório de erro, como antes.
 
+**Emenda Alpha (emenda Alpha, 2026-11-22).** Pedido de `run-e-regioes.md` R10-A e R12-A
+e de `camaras-e-ondas.md` R5-A/R5b-A (tarefa 40). Acrescenta; o texto acima vale onde não
+é citado. Estado do código descrito, não editado: `mapa_masmorra.gd` usa a finalidade 8
+com profundidade = índice da sala + 1 para tudo (pilares, props, interativos, cor da
+porta) e profundidade 0 para a ordem dos ecos, e mistura um hash do id do reino;
+`arvore_dos_reinos.gd` não sorteia nada.
+
+> **Pilar(es): Rejogabilidade, Qualidade técnica — Evidência de conclusão:** testes
+> gdUnit AC-41 a AC-46 verdes; mesma seed e mesmas escolhas dão o mesmo log de
+> estrutura nos dois ramos (AC-44).
+
+**R3-A. Chaves na árvore e finalidade nova.**
+- **Região = ordem do reino na árvore** (0–8), não a posição do reino na run. O reino_3
+  tem as mesmas salas, ondas e portas com a mesma seed, venha a run do reino_1 ou do
+  reino_2. No reino_0 isso é igual ao MVP (região 0).
+- ~~**Profundidade = índice da sala no reino**~~ **Índice da sala** (0–6, Run R3-A),
+  pacíficas e chefe incluídos, como no MVP. O `p` das Câmaras (`camada × tier`, "nível
+  de onda") continua sendo outra coisa. **(emenda Alpha, 2026-11-24, decisão 10)** O
+  terceiro termo da chave do fluxo passa a se chamar **"índice da sala"** em todo o GDD:
+  onde o texto diz "profundidade" no trio (finalidade, região, profundidade), na F1
+  (`s0`) e nos ACs, leia "índice da sala". O valor e a mistura não mudam (os vetores de
+  referência continuam válidos). "Profundidade" fica reservada à UI (`d + 1`, Run R10-A);
+  `RegionDef.profundidade` virou `ordem` (Conteúdo R2-A).
+- **Sem hash do id:** o trio basta; misturar o id do reino (código) faria um
+  renomear de id mudar todas as runs. Divergência do código.
+- **A árvore não tem finalidade:** o grafo de reinos e o de salas são fixos (Run R3-A,
+  R10-A). Não há sorteio de ramo, de modelo nem de ligação.
+- **Finalidade nova:**
+
+| Id | Finalidade | Sorteia | Dono | Reproduzível |
+|---|---|---|---|---|
+| 10 | `sala` | cenário da sala: props (tipo, posição, escala, espelho), posição dos interativos, variação de cor da porta; e, com profundidade 0 **reservada ao reino**, a ordem dos 3 ecos | Câmaras e ondas | sim |
+
+  Chave: (`sala`, ordem do reino, índice da sala + 1) para cada sala; (`sala`, ordem do
+  reino, 0) para os sorteios do reino inteiro. Motivo da separação de `layout` (8):
+  mudar a arte (número ou tipo de props) nunca move um pilar nem desloca as ondas.
+  O id 10 é o próximo livre. As **finalidades de estrutura** passam a ser **1–6, 8, 9 e
+  10**.
+
+| Finalidade | Chave na árvore | Consumo |
+|---|---|---|
+| `ondas` (1) | (1, r, índice da sala) | Câmaras R6-A; pacíficas e chefe não pedem |
+| `elites` (2) | (2, r, índice da sala) | 1 real por inimigo (IA); também em `elite_guarda` |
+| `spawn` (3) | (3, r, índice da sala) | 2K reais por inimigo |
+| `portas` (4) | (4, r, índice da sala limpa) | 4 reais por abertura com porta sorteada; 0 sem (Portas R7-A); portais: (4, r, 6) |
+| `bencaos` / `raridade` (5, 6) | (5/6, r, índice da sala) | como antes; a oferta do altar usa o índice 4 |
+| `ia` (7) | (7, r, índice da sala) | não garantido |
+| `layout` (8) | (8, r, índice da sala) | só pilares (Câmaras R5-A); chefe não pede |
+| `pactos` (9) | (9, 0, 0) | um por run, como antes |
+| `sala` (10) | (10, r, índice + 1); (10, r, 0) | Câmaras R5b-A |
+
+**R7-A. Contrato com a árvore.** A sequência de escolhas do 5º elemento da R7 passa a
+incluir a **escolha de ramo** (portal escolhido) e a **escolha de sala** em cada camada
+(porta), além de bênção e troca. O caminho da telemetria de fim de run leva as duas
+(Telemetria R4-A). Uma escolha de ramo diferente muda **quais** trios são pedidos, nunca
+o resultado de um trio.
+
 ### States and Transitions
 
 | Estado | Significado | Entra quando | Sai para |
@@ -276,7 +333,7 @@ Em **Sem run**, ler a seed devolve "sem seed".
 **(emenda Pactos, 2026-11-15)** Com Pactos, "Sem run" inclui a **Escolha da dupla**
 (Run R1-P) e o cartão do primeiro pacto: não há seed e pedir fluxo é erro. A
 transição Sem run → Run ativa acontece em `dupla_confirmada` (R2-P), não na
-confirmação da arma. Por `nova_run` com a Besta, Encerrada → Escolha de arma →
+confirmação da arma. Por `nova_run` com ~~a Besta~~ o Laço dos Pactos (emenda Alpha, 2026-11-24), Encerrada → Escolha de arma →
 Escolha da dupla → Run ativa; a seed nasce no último passo.
 
 Cada fluxo nasce no primeiro pedido de (finalidade, região, profundidade) e
@@ -912,7 +969,7 @@ uma seed.
   `elites`, `spawn` (candidatos), `portas`, `bencaos` e `raridade` em cada
   profundidade são idênticas **AND** idênticas às de uma run de Lâmina com a mesma
   seed e as mesmas escolhas.
-- **AC-39 [L] R2-P — seed depois da dupla.** **GIVEN** a Besta confirmada na
+- **AC-39 [L] R2-P — seed depois da dupla.** **GIVEN** ~~a Besta~~ o Laço dos Pactos (emenda Alpha, 2026-11-24) confirmado na
   Escolha de arma **WHEN** a tela da dupla está aberta **THEN** ler a seed devolve
   "sem seed" e pedir qualquer fluxo é erro **AND** ao chegar `dupla_confirmada` a
   seed existe e o primeiro fluxo pedido é (`pactos`, 0, 0) **AND** Esc na tela da
@@ -925,6 +982,24 @@ uma seed.
   `encontro_pendente`, `primeiro_encontro_visto`, `runs_pactos_sem_encontro`)
   **AND** numa run de Ressonância a dupla vem vazia e o perfil não vem **AND** o
   texto da seed (F9) é igual nos dois casos para a mesma seed.
+
+**(emenda Alpha, 2026-11-22)**
+
+- **AC-41 [L] R3-A — finalidade 10.** **GIVEN** seed fixa **WHEN** se pede (`sala`, 3,
+  1) **THEN** o fluxo nasce pela F2 com finalidade 10 e o `s0` difere de (finalidade
+  1–9, 3, 1) **AND** só as Câmaras abrem a finalidade 10 (AC-25 ganha a linha).
+- **AC-42 [L] R3-A — chave do reino.** Uma run que entra no reino_3 depois do reino_1
+  e outra depois do reino_2, com a mesma seed, pedem os trios com região 3 e dão os
+  mesmos estados em `ondas`, `layout`, `sala`, `portas` e `spawn` (candidatos).
+- **AC-43 [L] R3-A — arte não move pilar.** Com a mesma seed, dobrar o número de props
+  de um reino não muda nenhuma saída do fluxo `layout` nem do `ondas`.
+- **AC-44 [I] R7-A — reprodução.** Mesma seed, mesmas escolhas de ramo, de sala, de
+  bênção e de troca: o log das finalidades de estrutura (1–6, 8, 9, 10) por (região,
+  profundidade) é idêntico em duas execuções.
+- **AC-45 [L] R3-A — árvore sem RNG.** Montar a árvore e o grafo de salas de um reino
+  não pede nenhum fluxo.
+- **AC-46 [L] R3-A — renomear id.** Trocar o id de texto de um reino (mesma ordem) não
+  muda nenhum `s0` (sem hash do id).
 
 Cobertura: R1–R9 (inclusive R4b) e F1–F9 têm pelo menos um critério cada. O período, o viés, as
 permutações com n ≥ 13 e a colisão de fluxos são "verificados por análise"
@@ -941,3 +1016,5 @@ permutações com n ≥ 13 e a colisão de fluxos são "verificados por análise
 | 5 | Texto e chaves das mensagens de recusa da seed | ux-designer / Localização | GDD de Localização (fatia vertical) |
 | 6 | Run com seed escolhida pelo jogador e "seed do dia" | game-designer | Depois da fatia vertical |
 | 7 | Save no meio da run com estado dos fluxos abertos | systems-designer | GDD de Save e perfil |
+| 8 *(emenda Alpha)* | F2: a faixa de `finalidade` passa a 1–10 e a de região (0–255) cobre a ordem 0–8; os vetores de referência ganham um caso de (`sala`, 0, 1) na implementação | systems-designer | primeira história do RNG no A0 |
+| 9 *(emenda Alpha)* | OQ 7 pesa mais com 35 salas (Run OQ 16) | usuário / Save | antes do A3 |

@@ -1,8 +1,10 @@
 # Armas das Doutrinas
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-23: Laço dos Pactos)
 > **Author**: usuário + Claude (design-system, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18
+> **Last Updated**: 2026-11-24 (revisão final do lote Alpha: parágrafo "Besta do Vínculo" do Overview riscado; R2d `UltimateTuning` proposto com a linha do Laço, dono Conteúdo, decisão 12; AC-AR-53); 2026-11-23 (emenda Alpha: `WeaponDef pactos` vira o Laço dos Pactos do cânone e a Besta do Vínculo sai — R2c, R3, F7-A, faixas, validação, Edge Cases, ACs AC-AR-41 a 52 refeitos, Open Questions 17–19; nomes canônicos "Adagas do Véu" e "Escudo-Bastião"); 2026-11-18
+
+> **Nota (emenda Alpha, 2026-11-23, decisão do usuário):** a arma dos Pactos passa a ser o **Laço dos Pactos** (chicote do cânone, `arenaContent.ts:67–74`). A Besta do Vínculo, o Virote, a forma `chamado`, o ponto mirado e o evento `acerto_virote` **saem**. O Chamado do Pacto deixa de ser o Especial: vira efeito do **Círculo de Pacto** (Maldições R13 emendada). Onde o texto abaixo diz "Besta", "Virote" ou "Chamado (Especial)", vale a **R2c** e a **F7-A**; o texto antigo fica como registro.
 
 > **Nota (emenda Pactos, 2026-11-15, aprovada pelo usuário em 2026-11-16):** a Besta do Vínculo (Doutrina de Pactos) entra no MVP como 3ª arma, com os números de `maldicoes.md` §Constantes (l. 462) sem mudança. Acrescentados: R2b (`WeaponDef pactos`, Virote, Chamado do Pacto, evento `acerto_virote`), F7 (DPS composto Besta + Maldição, leitura da F6 de Maldições), contas das F1–F6 para a Besta, AV9, Edge Cases, Dependencies (Maldições, Forte, bidirecional), ACs AC-AR-41 a 52 e Open Questions 11–16. O texto aprovado antes da emenda fica; onde ele diz "duas armas", vale a R2b.
 > **Last Verified**: 2026-11-10
@@ -20,14 +22,21 @@ Combate núcleo; aqui ficam os números e a identidade. No MVP entram a Lâmina 
 Juramento (perto, combo que quebra a preparação, Investida) e o Foco Ressonante
 (Pulso à distância, Onda em área, menos Vida), escolhidas numa tela antes da run.
 As duas ficam dentro de ±15% no tempo para matar o chefe (hoje 0,7%), e a arma
-não restringe as bênçãos. **(emenda Pactos, 2026-11-15)** Entra no MVP a terceira
+não restringe as bênçãos. ~~**(emenda Pactos, 2026-11-15)** Entra no MVP a terceira
 arma, a Besta do Vínculo (Pactos): Virote à distância e Chamado do Pacto, que
 manda a Maldição em campo saltar. Ela é uma arma **composta** (Besta + Maldição),
 com paridade medida pela F7 (TTK 10,47–10,53 s, diferença máxima 0,74%).
 **(emenda Pactos, 2026-11-15, valores da Maldições R18)** Com o ataque básico
 da Maldição em `18,00–18,36 DPS` e a técnica contada, a F7 dá TTK
 `10,09–10,82 s` (piso `64,70`, teto `69,35 DPS`) e paridade máxima `4,33%`,
-dentro da meta `±5%` (`meta_paridade_pactos`).
+dentro da meta `±5%` (`meta_paridade_pactos`).~~ (emenda Alpha, 2026-11-24: vale
+o parágrafo do Laço logo abaixo; a arma continua **composta**, Laço + Maldição.)
+**(emenda Alpha, 2026-11-23)** ~~A terceira arma é a Besta do Vínculo.~~ A
+terceira arma é o **Laço dos Pactos** (chicote do cânone): Chicote do Vínculo
+em arco corpo a corpo e Círculo de Pacto em volta do Iniciado, que também faz a
+Maldição em campo saltar para o centro (Chamado do Pacto). Com o dano do cânone
+(12 e 16) e o Chamado em `34`, a F7-A dá TTK `10,26–10,88 s` e paridade máxima
+`4,09%` (meta `±5%`), divisão ~55% arma / ~45% Maldição.
 
 > **Quick reference** — Layer: `Feature` · Priority: `MVP` · Key deps: `Combate núcleo, Modificadores e atributos, Conteúdo orientado a dados; Tela de bênção e componente de carta (por contrato); Input e controle (suave)`
 
@@ -53,17 +62,28 @@ no Alpha) já têm lugar no dado, mas os números delas são decididos quando a 
 chegar. No MVP o jogador escolhe a arma numa tela simples antes da run. A arma
 não restringe as bênçãos: qualquer Tradição pode sair com qualquer arma.
 
-**(emenda Pactos, 2026-11-15)** O MVP passa a ter **três** armas: Lâmina,
+~~**(emenda Pactos, 2026-11-15)** O MVP passa a ter **três** armas: Lâmina,
 Ressonância e **Besta do Vínculo** (Pactos), esta com números de `maldicoes.md`
-(§Constantes, l. 462):
+(§Constantes, l. 462):~~
 
-- **Besta do Vínculo** (Pactos): distância com parceira. O Virote dirige o foco
+- ~~**Besta do Vínculo** (Pactos): distância com parceira. O Virote dirige o foco
   da Maldição em campo (Maldições R4.1), e o Chamado do Pacto a manda saltar,
   segurar e atrair inimigos (Maldições R13). Cerca de 60% do dano vem da Besta e
-  40% da Maldição (Maldições F6, ML7).
+  40% da Maldição (Maldições F6, ML7).~~
 
-Ficam para depois só três armas: Guardião e Véu (fatia vertical) e Transmutação
+**(emenda Alpha, 2026-11-24)** Parágrafo da Besta riscado: o MVP continua com três
+armas, e a terceira é o **Laço dos Pactos** (R2c; parágrafo da emenda de 2026-11-23
+abaixo).
+
+Ficam para depois só três armas: ~~Guardião e Véu~~ **Escudo-Bastião e Adagas do
+Véu** (nomes do cânone, emenda Alpha, 2026-11-23; fatia vertical) e Transmutação
 (Alpha).
+
+**(emenda Alpha, 2026-11-23)** ~~Besta do Vínculo (distância com parceira).~~
+**Laço dos Pactos** (Pactos): perto, em dupla. O Chicote do Vínculo marca o alvo
+da Maldição (marca do Laço, Maldições R4), e o Círculo de Pacto empurra a roda e
+chama a Maldição para o lado do Iniciado, onde ela segura e atrai (Maldições
+R13). Cerca de 55% do dano vem da arma e 45% da Maldição (F7-A).
 
 **Para o jogador:** lutar do jeito da Doutrina que ele jurou. Com a Lâmina, ele
 entra, encadeia e quebra o ataque do inimigo antes que saia. Com a Ressonância,
@@ -117,55 +137,58 @@ Combate).
 - **Nenhuma arma do MVP cura por acerto nem tem guarda** (Modificadores R12;
   Combate R3).
 
-**R2b. Besta do Vínculo, 3ª arma do MVP** (emenda Pactos, 2026-11-15). Números de
+~~**R2b. Besta do Vínculo, 3ª arma do MVP**~~ (emenda Pactos, 2026-11-15;
+**substituída pela R2c, emenda Alpha, 2026-11-23** — registro, não vale). Números de
 `maldicoes.md` §Constantes (l. 462) e F6 (l. 382–415), sem mudança. Mesma
 estrutura da R2:
 
-| | Besta do Vínculo |
-|---|---|
-| `id` / `doutrina` | `pactos` / `pactos` |
-| `vida_max` | 90 |
-| `velocidade` | 382,5 px/s (4,25 u) |
-| **Ataque** | **Virote**: `projetil`, `velocidade_pxs` 1170, `raio_px` 12, `vida_s` 0,75 (45 passos), `leque` [0], `atravessa` falso, dano 10, `recarga_s` 0,25 (15 passos), `empurrao` 360 px/s, sem combo, sem status |
-| **Especial** | **Chamado do Pacto**: forma nova `chamado` (sem params próprios; a geometria é do `MaldicoesTuning`: `alcance_chamado_px` 420, `duracao_salto_s` 0,20, `raio_chamado_px` 135, `raio_atracao_px` 210), dano 17, `recarga_s` 2,0 (120 passos), `empurrao` **0**, sem combo, sem status |
-| Recuperação (Combate F2) | Virote 8 passos (round(7,5) longe do zero); Chamado 12 (min(12, 60), preso no teto) |
+> **(emenda Alpha, 2026-11-24)** Tabela e itens da R2b riscados abaixo: vale a **R2c** (Laço dos Pactos).
 
-- **Virote** (projétil do jogador; Combate R7, R8.2): é golpe de arma
+| | ~~Besta do Vínculo~~ [removido: Besta] |
+|---|---|
+| ~~`id` / `doutrina`~~ | ~~`pactos` / `pactos`~~ |
+| ~~`vida_max`~~ | ~~90~~ |
+| ~~`velocidade`~~ | ~~382,5 px/s (4,25 u)~~ |
+| ~~**Ataque**~~ | ~~**Virote**: `projetil`, `velocidade_pxs` 1170, `raio_px` 12, `vida_s` 0,75 (45 passos), `leque` [0], `atravessa` falso, dano 10, `recarga_s` 0,25 (15 passos), `empurrao` 360 px/s, sem combo, sem status~~ |
+| ~~**Especial**~~ | ~~**Chamado do Pacto**: forma nova `chamado` (sem params próprios; a geometria é do `MaldicoesTuning`: `alcance_chamado_px` 420, `duracao_salto_s` 0,20, `raio_chamado_px` 135, `raio_atracao_px` 210), dano 17, `recarga_s` 2,0 (120 passos), `empurrao` **0**, sem combo, sem status~~ |
+| ~~Recuperação (Combate F2)~~ | ~~Virote 8 passos (round(7,5) longe do zero); Chamado 12 (min(12, 60), preso no teto)~~ |
+
+- ~~**Virote** (projétil do jogador; Combate R7, R8.2): é golpe de arma
   (`de_arma` verdadeiro). Atinge o **primeiro inimigo atingível** com
   `distância ≤ 12 + r_inimigo` e some (`atravessa` falso). Conta acerto, emite
   `acerto_de_arma` (gera Fluxo no Selo) e **não pede hitstop**, como todo
   projétil do jogador (Combate R10: projétil do jogador 0). Não fere a Maldição
   (Maldições R1). Empurrão 360 < `parede_vel_min` 630 e < `empurrao_pesado` 900:
-  nunca é pesado nem bate na parede sozinho (F5b).
-- **Chamado do Pacto** (Especial; mecânica em Maldições R13 e F4): ao disparar,
+  nunca é pesado nem bate na parede sozinho (F5b).~~
+- ~~**Chamado do Pacto** (Especial; mecânica em Maldições R13 e F4): ao disparar,
   pede à Maldição em campo o salto até o ponto mirado, limitado a
-  `alcance_chamado_px`. O golpe de área no pouso é da Maldição: dano 17 ×
-  ~~`M_maldicao` (Maldições F4)~~ `M_chamado` = M do jogador no grupo
+  `alcance_chamado_px`. O golpe de área no pouso é da Maldição: dano 17 ×~~
+  ~~`M_maldicao` (Maldições F4)~~ ~~`M_chamado` = M do jogador no grupo
   Especial, congelado no disparo (Combate R3.1) (emenda Pactos, 2026-11-15),
   `de_arma` **falso** (sem acerto, sem Fluxo, sem
-  `golpe_*`, sem hitstop; Maldições R6).
-  - **Recusa** (Maldições R13 e Edge Cases l. 498): sem Maldição em campo, ou
+  `golpe_*`, sem hitstop; Maldições R6).~~
+  - ~~**Recusa** (Maldições R13 e Edge Cases l. 498): sem Maldição em campo, ou
     com ela `Saltando`, o Chamado é **recusado**: a recarga do Especial **não**
     é gasta, não há recuperação, e o toque sai do buffer. No mesmo passo, o
     teste do Ataque segue normal (Combate R3: "senão, o mesmo teste para o
     Ataque"). A recusa emite o evento lógico `chamado_indisponivel`, uma vez por
-    toque novo (mesma regra de `troca_indisponivel`).
-  - **Ponto mirado:** mouse, o ponto do cursor (vetor de mira do Input R5, com
+    toque novo (mesma regra de `troca_indisponivel`).~~
+  - ~~**Ponto mirado:** mouse, o ponto do cursor (vetor de mira do Input R5, com
     módulo); gamepad, `jogador + mira × alcance_chamado_px` (a mira do gamepad
     não tem módulo; contrato pedido ao Input). O caso de vetor
-    zero é o da Maldições F4.
-  - **Ordem no passo:** o Combate R3 vale como para qualquer Especial (Especial
+    zero é o da Maldições F4.~~
+  - ~~**Ordem no passo:** o Combate R3 vale como para qualquer Especial (Especial
     primeiro, um golpe por passo, recarga = passos(`recarga_s`), recuperação 12).
     Os itens 1–3 do R3 (combo, M, dano do golpe) **não** se aplicam à forma
     `chamado`: o dano é calculado no pouso pela Maldições F4. O item 8 (forma)
     é o pedido de salto. **Contrato pedido ao Combate núcleo** (forma `chamado`
     na lista das R4–R6 e teste de recusa antes do disparo) e ao **Conteúdo** (valor
-    novo no enum de forma; ver AV9).
-- **Empurrão 0 no Chamado:** o Chamado segura e atrai (R13.3–4);
+    novo no enum de forma; ver AV9).~~
+- ~~**Empurrão 0 no Chamado:** o Chamado segura e atrai (R13.3–4);
   empurrar espalharia o grupo que a atração junta e brigaria com a *Convergência*
   do Soberano (puxa 60 px para o centro). Com 0, não há cambaleio nem "Quebrou!"
-  pelo Chamado (Combate R8.4, R8.7).
-- **Evento `acerto_virote`** (saída deste GDD, para Maldições R4.1): todo
+  pelo Chamado (Combate R8.4, R8.7).~~
+- ~~**Evento `acerto_virote`** (saída deste GDD, para Maldições R4.1): todo
   `acerto_de_arma` do Combate (R8.2, R17) com `slot` = ataque, enquanto a arma
   equipada é `pactos`. Campos: `alvo` (id), `autor_player_id`, `passo`. Sai no
   mesmo passo do impacto, depois da Vida descontada, **inclusive** com dano 0
@@ -173,16 +196,112 @@ estrutura da R2:
   R4.1 descarta marca não atingível). Implementação: é um **filtro** sobre o
   `acerto_de_arma`, sem sinal novo e sem regra própria da arma (R1).
   O Chamado nunca gera
-  `acerto_virote` (é `de_arma` falso).
-- **Bênçãos de slot com a Besta** (R5): `dano_ataque_pct` vale para o Virote
+  `acerto_virote` (é `de_arma` falso).~~
+- ~~**Bênçãos de slot com a Besta** (R5): `dano_ataque_pct` vale para o Virote
   como para qualquer Ataque. O Chamado usa o M do portador da Maldição
   (Maldições F4). Para a R5 continuar valendo, este GDD **pede** que o
   `dano_especial_pct` do dono some no M do golpe do Chamado (slot especial do
   portador da Maldição; contrato aceito em Combate R3.1 / Maldições R13). Sem isso, a bênção de Especial não
-  faz nada com a Besta (falsa escolha, P1).
-- **Sem Maldição pactuada** (Maldições R2: "com nenhuma, o Iniciado luta só com a
+  faz nada com a Besta (falsa escolha, P1).~~
+- ~~**Sem Maldição pactuada** (Maldições R2: "com nenhuma, o Iniciado luta só com a
   Besta"): o Chamado é sempre recusado e o DPS cai para o do Virote (40, F7). A
-  paridade da R6 vale só com Maldição em campo (Edge Cases; Open Questions 12).
+  paridade da R6 vale só com Maldição em campo (Edge Cases; Open Questions 12).~~
+  → vale a R2c (evento `acerto_laco`, Chamado como efeito do Círculo) (emenda Alpha, 2026-11-24)
+
+**R2c. Laço dos Pactos, 3ª arma** (emenda Alpha, 2026-11-23; decisão do usuário).
+Números do cânone (`arenaContent.ts:67–74`), convertidos como na R2.
+
+Pilar(es): identidade, sensação de jogo — Evidência de conclusão: AC-AR-41 a 50
+(bloco I-A) passam e a AC-AR-52 (playtest da dupla) bate ≥ 70%.
+
+| | Laço dos Pactos |
+|---|---|
+| `id` / `doutrina` | `pactos` / `pactos` |
+| `chave_nome` | "Laço dos Pactos" (cânone) |
+| `vida_max` | 95 |
+| `velocidade` | 378 px/s (4,2 u) |
+| **Ataque** | **Chicote do Vínculo**: `arco`, `alcance_px` 180 (120 u), `meio_angulo_graus` 53,13 (`dot` 0,6), dano 12, `recarga_s` 0,3333 (20 passos), `empurrao` 360 px/s (4 u), sem combo, sem status |
+| **Especial** | **Círculo de Pacto**: `circulo`, `raio_px` 180 (120 u), `deslocamento_px` 0, dano 16, `recarga_s` **2,0 (120 passos)** [a confirmar; cânone 100 ticks], `empurrao` 900 px/s (10 u), sem combo, sem status. Dispara o Chamado do Pacto (Maldições R13) |
+| Recuperação (Combate F2) | Chicote 10 (20 / 2); Círculo 12 (preso no teto) |
+| Cura por acerto | **nenhuma** [a confirmar] (cânone: 0,4 no Chicote, 2 no Círculo) |
+
+- **Conversão** (a mesma da R2): distância × 1,5 px por u; velocidade × 90 px/s
+  por u (4,3 u → 387); empurrão × 90 px/s por u (Corte 5 → 450); 1 tick do
+  cânone = 1 passo de 60/s (Corte 16 ticks → 16 passos); meio ângulo =
+  acos(`dot`) (Corte 0,35 → 69,51°; Chicote 0,6 → 53,13°).
+- **Chicote do Vínculo:** golpe de arma (`de_arma` verdadeiro). Acerta todos os
+  inimigos do arco, conta acertos, emite `acerto_de_arma`, gera Fluxo no Selo e
+  pede hitstop leve (3; Combate R10). Empurrão 360 < `parede_vel_min` 630 e <
+  `empurrao_pesado` 900: nunca é pesado nem bate na parede sozinho (F5b).
+- **Círculo de Pacto:** golpe de arma (`de_arma` verdadeiro, gera Fluxo).
+  Empurrão 900 = `empurrao_pesado`: é pesado, pede hitstop 6 e quebra a
+  preparação. **Sempre sai** quando a recarga está em 0, com ou sem Maldição, e
+  gasta a recarga. No mesmo passo, o Combate (R3.1) pede à Maldições o
+  **Chamado do Pacto** com centro = posição do jogador no disparo. Sem Maldição
+  em campo, ou com ela `Saltando`, não há salto: sai `chamado_indisponivel`, uma
+  vez por toque novo, e o Círculo vale sozinho. O dano do pouso é da Maldição
+  (`MaldicoesTuning.dano_chamado` 34 × `M_chamado`, `de_arma` falso).
+- **Por que recarga 120 e não 100:** a Maldições R17/F4b e o ML1 exigem atração
+  (90) + respiro (30) ≤ recarga do Chamado. Com 100, o ML1 recusaria o catálogo
+  e um Chamado a cada recarga acharia inimigos em respiro (atração em 45% do
+  tempo, não 75%). Com 120 o Abalo do *Eco de Muralha* segue em 75% de
+  cobertura. Alternativa rejeitada: recarga 100 com atração 70/30 (o usuário
+  manteve 90/30). [a confirmar]
+- **Evento `acerto_laco`** (substitui `acerto_virote`; saída para Maldições R4):
+  todo `acerto_de_arma` do Combate com a arma `pactos`, **nos dois slots**
+  (Chicote e Círculo). Campos: `alvo`, `autor_player_id`, `passo`. Sai depois da
+  Vida descontada, inclusive com dano 0 e se o golpe mata. Vários alvos no mesmo
+  passo (arco ou círculo): `alvo` = o mais perto do jogador; empate, menor id. É
+  filtro sobre o `acerto_de_arma`, sem regra própria da arma (R1).
+- **Cura por acerto — decisão: não herdar** [a confirmar]. O GDD já tinha
+  decidido não herdá-la (cross-review C-I8); reavaliado com o corpo a corpo:
+  1. a cura do cânone escala com o número de alvos (0,4 × alvos no arco; 2 ×
+     alvos no Círculo): em hordas o risco do corpo a corpo some, o contrário do
+     P3;
+  2. a Vida é inteira e a cura é recurso da economia (Modificadores R12); 0,4
+     pediria acumulador e exceção na R12;
+  3. a defesa do Laço já existe: a Maldição atrai a roda para si (Maldições R13)
+     e a Vida sobe de 90 para 95.
+  Alternativa se o usuário quiser o cânone: **2 de Vida por Círculo que acerte
+  ao menos 1 inimigo** (não por alvo) = 0,83 Vida/s, com exceção na
+  Modificadores R12. A paridade não muda (cura não é dano).
+- **Dano do cânone mantido** (12 e 16). O que falta para a paridade vem da
+  Maldição (F7-A): `dano_chamado` 17 → 34.
+- **Sem Maldição em campo:** 36,67 DPS, TTK 19,09 s (Open Questions 12, agora
+  mais forte).
+- **Bênçãos de slot (R5):** `dano_ataque_pct` vale no Chicote; `dano_especial_pct`
+  vale no Círculo e no pouso do Chamado (pelo `M_chamado`, Combate R3.1). A
+  bênção de Especial deixa de ser fraca na Pactos (F7-A).
+- **Saem:** a forma `chamado`, o AV9, o ponto mirado (contrato com o Input R5) e a
+  recusa do Especial. A R1 continua: nenhum campo novo no `WeaponDef`.
+
+**R2d. `UltimateTuning` proposto — explosão da Ultimate por arma** (emenda Alpha,
+2026-11-24; decisão 12 da revisão final). **Dono dos dados: Conteúdo**
+(`UltimateTuning`, um registro por arma). Este GDD só **propõe** os números. As
+linhas da Lâmina e da Ressonância copiam o código atual (Selo e Fluxo R2b); a do
+Laço substitui a da Besta, que sai. Comum a todas: invulnerável `36` passos no
+disparo, quebra urnas no raio, Domínio de `4,5 s` (`SealTuning`), dano × M da arma,
+golpes `ultimate` (teto de `12%` da Vida do chefe por golpe, Chefes).
+
+| Arma | `raio_px` | `dano_area` | Extra | Faixa segura |
+|---|---|---|---|---|
+| Lâmina do Juramento | 320 | 46 | empurrão forte (900) | raio 260–380; dano 36–56 |
+| Foco Ressonante | 260 | 34 | 8 projéteis em leque circular, 12 cada, 990 px/s, 0,85 s | raio 220–320; dano 26–42; projéteis 6–10 |
+| **Laço dos Pactos** [PROPOSTA] | **300** | **32** | **Chamado grátis**: se há Maldição em campo e não `Saltando`, ela salta para o centro (Maldições R13), sem gastar a recarga do Círculo, com dano `dano_chamado × 0,5` (`17` × `M_chamado`), imobiliza e atrai como o Chamado normal. Sem Maldição em campo: só a explosão, sem reembolso e sem `chamado_indisponivel` | raio 260–340; dano 26–40; `mult_chamado_ult` 0,3–0,7 |
+
+- **Por que 32 + 17:** num alvo com Maldição em campo a Ultimate do Laço dá
+  `32 + 17 = 49`, perto da Lâmina (`46`) e abaixo da Ressonância com 2 projéteis no
+  alvo (`58`). Sem Maldição, `32` (pior caso, como a OQ 12). A atração do Chamado
+  grátis respeita o teto da F4b das Maldições (não renova atração ativa).
+- **Campos novos no `UltimateTuning` (Conteúdo):** `raio_px`, `dano_area`,
+  `empurrao`, `projeteis` (n, dano, velocidade, vida), `chamado_gratis` (bool),
+  `mult_chamado_ult` (float). O `WeaponDef` não muda (R1).
+- **Edge:** Ultimate com a Maldição `Saltando` (Chamado do Círculo em curso): sem
+  Chamado grátis; o salto em curso termina normalmente.
+
+Pilar(es): identidade, sensação de jogo — Evidência de conclusão: AC-AR-53 passa e
+a captura da Ultimate do Laço (salto da Maldição para o centro) fica em
+`production/qa/evidence/`.
 
 **R3. Identidade** (game-concept §6–§7; Art Bible §3.3, §5.4).
 
@@ -190,7 +309,8 @@ estrutura da R2:
 |---|---|---|---|
 | Lâmina do Juramento | foco, timing, ímpeto (Halvar) | perto; combo que quebra a preparação a cada terceiro golpe; a Investida entra ou sai com 0,2 s invulnerável | diagonal: espada reta longa, corpo inclinado para a frente |
 | Foco Ressonante | risco calculado perto do limite (Maren) | longe; Pulso contínuo sem hitstop; a Onda é o golpe pesado e controla a área; menos Vida | círculos concêntricos: orbe acima da cabeça, braço estendido |
-| Besta do Vínculo (emenda Pactos) | vínculo: o fardo nunca é carregado sozinho (Sorcha; game-concept §6) | longe, em dupla: o Virote marca o alvo da Maldição, o Chamado a manda segurar e atrair; Vida intermediária | "par ligado por fio" (Art Bible §3.3); a silhueta da Besta é do `art-director` (o §5.4 ainda não a tem; Open Questions 15) |
+| **Laço dos Pactos (emenda Alpha, 2026-11-23)** | vínculo: o fardo nunca é carregado sozinho (Sorcha) | perto, em dupla: o Chicote marca o alvo da Maldição; o Círculo abre a roda e chama a Maldição para o lado do Iniciado, onde ela segura e atrai; Vida 95 | "par ligado por fio" (Art Bible §3.3): o chicote é o fio visível; silhueta do `art-director` (Open Questions 15) |
+| ~~Besta do Vínculo (emenda Pactos)~~ | ~~vínculo: o fardo nunca é carregado sozinho (Sorcha; game-concept §6)~~ | ~~longe, em dupla: o Virote marca o alvo da Maldição, o Chamado a manda segurar e atrair; Vida intermediária~~ | ~~"par ligado por fio" (Art Bible §3.3); a silhueta da Besta é do `art-director` (o §5.4 ainda não a tem; Open Questions 15)~~ [removido: Besta; vale a linha do Laço acima] (emenda Alpha, 2026-11-24) |
 
 O alcance que o jogador lê é o do desenho do golpe (*smear*, anel, projétil;
 Combate Visual/Audio V2–V5), não o tamanho da arma no sprite: a espada mede ~54
@@ -207,7 +327,7 @@ px, o Corte acerta até 142,5 px do centro.
 - **Velocidade relativa:** `velocidade` < `ArmasTuning.vel_media_min` (360) é
   "lenta"; de 360 a `vel_media_max` (400), inclusive, "média"; acima de 400,
   "rápida". As duas armas do MVP (387 e 378) são "média". **(emenda Pactos)** A
-  tela mostra **três** cartas; a Besta (382,5) também é "média". Na primeira
+  tela mostra **três** cartas; ~~a Besta (382,5)~~ o Laço (378; emenda Alpha, 2026-11-24) também é "média". Na primeira
   vez, continua a Lâmina.
 - A última arma confirmada vem selecionada; na primeira vez, a Lâmina. A escolha
   é lembrada no arquivo local `user://preferencias.cfg` (`ConfigFile`, seção
@@ -248,11 +368,14 @@ px, o Corte acerta até 142,5 px do centro.
   - taxa de vitória por câmara sem diferença maior que 15 pontos.
   - **(emenda Pactos, 2026-11-15)** Com três armas, a faixa de escolha passa a
     **18%–48%** por arma (1/3 ± 15 pontos, a mesma folga da faixa de duas);
-    a vitória por câmara compara **cada par** de armas. A
+    a vitória por câmara compara **cada par** de armas. ~~A
     Besta é medida em runs com ao menos uma Maldição pactuada; runs sem
-    Maldição são anotadas à parte (R2b).
-  - **Pactos é arma composta:** o "TTK do chefe" dela soma Besta e Maldição em
-    campo (F7, leitura da Maldições F6). A validação dela é o ML7/ML8 de
+    Maldição são anotadas à parte (R2b).~~ O Laço é medido em runs com ao menos
+    uma Maldição pactuada; runs sem Maldição são anotadas à parte (R2c; emenda
+    Alpha, 2026-11-24).
+  - **Pactos é arma composta:** o "TTK do chefe" dela soma ~~Besta e Maldição em
+    campo (F7, leitura da Maldições F6)~~ Laço e Maldição em campo (F7-A, leitura
+    da Maldições F6-A; emenda Alpha, 2026-11-24). A validação dela é o ML7/ML8 de
     Maldições, não o AV2 (Validação).
 - Fora da meta, quem ajusta é o `/balance-check`, mexendo só nos números do
   `AttackDef` (este GDD).
@@ -264,7 +387,8 @@ px, o Corte acerta até 142,5 px do centro.
 | Escudo-Bastião (Guardião) | fatia vertical | números do cânone como ponto de partida; dois problemas a resolver no GDD da fase: a guarda (2 s) é maior que a recarga da Muralha (1,33 s) e fica ativa o tempo todo, e o Golpe de Escudo (900 = pesado em todo acerto; o CV8 do Combate avisa) trava a preparação de qualquer inimigo comum, o que o CV18 não pega (AV4 deste GDD; Open Questions) |
 | Adagas do Véu | fatia vertical | números do cânone; margem apertada no CV17 (cambaleio 8 × recarga 9) |
 | Cálice da Transmutação | Alpha | números do cânone |
-| Besta do Vínculo (Pactos) | ~~Alpha~~ **MVP (emenda Pactos, 2026-11-15)** | números na R2b, vindos de `maldicoes.md` §Constantes; o cânone só tem o "Laço dos Pactos" (chicote, `arenaContent.ts:67–74`), descartado pela adaptação aprovada no game-concept (§6, 2026-11-05; Conteúdo OQ4); a cura por acerto do Laço não é herdada (cross-review C-I8) |
+| **Laço dos Pactos (Pactos)** | MVP (emenda Alpha, 2026-11-23) | números do cânone na R2c; o cânone volta a valer para a arma (decisão do usuário, 2026-11-23); cura por acerto não herdada [a confirmar] |
+| ~~Besta do Vínculo (Pactos)~~ | ~~Alpha~~ **MVP (emenda Pactos, 2026-11-15)**; **sai (emenda Alpha, 2026-11-23)** | números na R2b, vindos de `maldicoes.md` §Constantes; o cânone só tem o "Laço dos Pactos" (chicote, `arenaContent.ts:67–74`), descartado pela adaptação aprovada no game-concept (§6, 2026-11-05; Conteúdo OQ4); a cura por acerto do Laço não é herdada (cross-review C-I8) |
 
 - As armas são **horizontais**: todas no mesmo nível de poder; não há níveis de
   arma. O desbloqueio (custo, ordem) é do GDD de Desbloqueio de armas.
@@ -279,8 +403,9 @@ px, o Corte acerta até 142,5 px do centro.
 Ressonante", "Escudo-Bastião", "Adagas do Véu", "Cálice da Transmutação",
 "Domador de Pactos". Ataque / Especial: "Corte" / "Investida"; "Pulso" / "Onda de
 Ressonância"; "Golpe de Escudo" / "Muralha"; "Estocada" / "Leque de Lâminas";
-"Gota Corrosiva" / "Transmutar"; "Virote" / "Chamado do Pacto" (aprovados no
-game-concept §6, 2026-11-05).
+"Gota Corrosiva" / "Transmutar"; ~~"Virote" / "Chamado do Pacto" (aprovados no
+game-concept §6, 2026-11-05)~~ "Chicote do Vínculo" / "Círculo de Pacto" (cânone;
+emenda Alpha, 2026-11-24).
 
 - **"Corte" e o Corte da esquiva:** o Ataque da Lâmina se chama "Corte"; o
   efeito da bênção de esquiva aparece para o jogador pelo nome da bênção ("O
@@ -609,6 +734,9 @@ de Ataque é ~3× o de uma de Especial em um alvo, nas duas armas.
 
 ### F7. DPS composto da Besta do Vínculo e paridade (emenda Pactos, 2026-11-15)
 
+> ~~Vale esta F7.~~ **Substituída pela F7-A (emenda Alpha, 2026-11-23).** A F7 e
+> as contas abaixo ficam como registro da Besta.
+
 The pact_weapon_composite_dps formula is defined as:
 
 Leitura da **F6 de Maldições** (`pact_doctrine_combined_ttk`, l. 382–415), sem
@@ -770,6 +898,119 @@ paridade pela F2.
   recusa atração por `0,5 s` depois (Maldições R17, F4b): mira a Maldição no
   máximo `75%` do tempo. A Vida da Besta volta a contar acertos na janela livre.
 
+### F7-A. DPS composto do Laço dos Pactos e paridade (emenda Alpha, 2026-11-23)
+
+The pact_lash_composite_dps formula is defined as:
+
+Leitura da **F6-A de Maldições**, sem redefinir. A F1 deste GDD com a arma, mais
+a Maldição. Novo em relação à F7: o Laço **tem hitstop**, e o hitstop congela a
+Maldição (Maldições R15). Por isso a parte da Maldição entra × `φ`.
+
+`k = R_esp / R_atk` ; `D_ciclo = k × dano_chicote + dano_circulo` ;
+`H_ciclo = k × h_chicote + h_circulo` ;
+`φ = R_esp / (R_esp + H_ciclo)` ;
+`DPS_arma = D_ciclo × M × 60 / (R_esp + H_ciclo)` ;
+`DPS_maldicao = φ × (f_campo_atk × DPS_autonomo + dano_chamado × M_chamado × 60 / R_esp)` ;
+`DPS_tecnica = φ × D_tecnica_max × 60 / passos(recarga_troca_s)` (só no teto) ;
+`DPS_pactos = DPS_arma + DPS_maldicao (+ DPS_tecnica)` ;
+`f_arma = DPS_arma / DPS_pactos` ; `TTK = Vida_chefe / DPS_pactos` ; paridade pela F2.
+
+| Variável | Tipo | Faixa | Fonte | Descrição |
+|---|---|---|---|---|
+| dano_chicote, R_atk | float, int | 12; 20 | data file | Ataque da `WeaponDef pactos` (R2c) |
+| dano_circulo, R_esp | float, int | 16; 120 | data file | Especial (R2c); R_esp é também `recarga_chamado_s` de Maldições |
+| h_chicote, h_circulo | int | 3; 6 | Combate R10 | hitstop leve e pesado com alvo |
+| k | float | 6 | calculado | Chicotes por ciclo do Círculo |
+| φ | float | 0–1 (0,8333) | calculado | parte do tempo real em que o mundo anda |
+| N_salto, f_campo_atk | int, float | 12; 0,9 | Maldições F4 | a Maldição não ataca no salto |
+| DPS_autonomo | float | 18,00–18,36 (nível 1); até 19,28 (nível 5) | Maldições F3 | ataque básico, M = 1 |
+| dano_chamado | float | 12–35 (34) | `MaldicoesTuning` | dano do pouso do Chamado (Maldições F4) |
+| D_tecnica_max, recarga_troca_s | float | 14; 4,0 s | Maldições F5 | técnica no teto |
+| DPS_pactos | float | ≥ 36,67 | calculado | Vida/s contra um alvo |
+| f_arma | float | 0–1 (meta 0,50–0,70) | calculado | parte do dano que vem da arma (ML7) |
+
+**Output Range:** `DPS_pactos` ≥ `DPS_arma` = 36,67 (sem Maldição) e ≤ 4 × o
+valor de M = 1 (teto de M). Sem divisão por zero: R ≥ 1 por validação. A perda
+(a) da F1 acontece todo ciclo (120 = 6 × 20): ≤ 1/144 = 0,7%. O pouso do
+Chamado não pede hitstop (`de_arma` falso).
+
+**Example (M = 1, um alvo, chefe 700):** k = 6; D_ciclo = 72 + 16 = 88;
+H_ciclo = 18 + 6 = 24; φ = 120 / 144 = 0,8333; DPS_arma = 88 × 60 / 144 =
+**36,667**; Chamado = 0,8333 × 34 × 60 / 120 = **14,167**; técnica = 0,8333 ×
+14 × 60 / 240 = **2,917**.
+
+| Laço + | DPS_arma | Maldição autônoma (φ × 0,9 × F3) | Chamado | Técnica | **DPS_pactos** | **TTK** | × Lâmina (10,5310) | × Ressonância (10,4533) | `f_arma` |
+|---|---|---|---|---|---|---|---|---|---|
+| Vulto / Baluarte / Soberano (18,00), piso | 36,667 | 13,500 | 14,167 | 0 | **64,333** | **10,8808 s** | 0,0332 | **0,0409** | 0,5699 |
+| Espreitador (18,36), piso | 36,667 | 13,770 | 14,167 | 0 | **64,603** | **10,8354 s** | 0,0289 | 0,0366 | 0,5676 |
+| Espreitador nível 1 + técnica | 36,667 | 13,770 | 14,167 | 2,917 | 67,520 | 10,3673 s | 0,0158 | 0,0083 | 0,5431 |
+| **Espreitador nível 5 (19,28) + técnica, teto** | 36,667 | 14,460 | 14,167 | 2,917 | **68,210** | **10,2624 s** | **0,0262** | 0,0186 | 0,5376 |
+| sem Maldição | 36,667 | 0 | 0 | 0 | 36,667 | 19,0909 s | 0,8128 | 0,8263 | 1 |
+
+- **Paridade:** piso **4,09%** (× Ressonância), teto **2,62%** (× Lâmina), as
+  duas ≤ `meta_paridade_pactos` 0,05. Margem 0,91 ponto. Paridade máxima do MVP
+  com as três armas: **0,0409**.
+- **Divisão proposta: ~55% arma / ~45% Maldição** [a confirmar] (`f_arma`
+  0,538–0,570; o ML7 continua `[0,50; 0,70]`). O Iniciado agora luta perto e a
+  Maldição pousa ao lado dele: a dupla divide a mesma roda, e a parte dela sobe
+  de ~40% para ~45%. **50/50 exato não cabe** com o dano do cânone: pediria o
+  Chicote em ~10 e o Chamado em ~45 (fora da faixa 12–35), ou subir o ataque
+  básico das 4 espécies (Vínculo F4, ML5).
+- **Folga do Chamado** (Laço fixo): meta 0,05 com `dano_chamado` entre
+  **32,66 e 35** (37,80 pela meta, preso no teto 35 da faixa). Hoje 34.
+- **Folga do Chicote** (Chamado 34): **11,78–12,63** (hoje 12). Estreita, como
+  na Besta: mexer no Chicote mexe na meta.
+- **Bênçãos de slot:** `dano_ataque_pct` +25% dá **+11,7%** no piso (Chicote
+  30,0 de 64,33); `dano_especial_pct` +25% dá **+8,1%** (Círculo 6,67 + Chamado
+  14,17). Lâmina 6,3% e Ressonância 7,0%: a bênção de Especial deixa de ser
+  morta na Pactos (fecha a Open Questions 14).
+- **Fluxo (informativo, um alvo):** 7 acertos de arma / 2,4 s = **2,92/s**
+  (Lâmina 3,45; Ressonância 4,64). Em grupo, arco e Círculo acertam vários.
+- **Área (informativo):** Círculo 16 + pouso 34 = 50 a cada 2,4 s reais na roda
+  do Iniciado = 20,8/s se os dois acertam (Onda: 18,75/s). O empurrão 900 do
+  Círculo afasta o comum ~68 px [a conferir por script] antes do pouso (12
+  passos depois, raio 135): comuns longe do centro levam só o Círculo e ficam na
+  atração (210). Chefe (× 0,12) e elite (× 0,4) ficam no pouso.
+
+**Contas das F1–F6 para o Laço** (mesma regra, números da R2c):
+
+- **F1 por golpe:** Chicote vivo 12 × 60 / 20 = **36,0**, real 12 × 60 / 23 =
+  **31,30**; Círculo vivo 16 × 60 / 120 = **8,0**, real 16 × 60 / 126 = **7,62**.
+- **F3, golpes até matar** (sem bênção; `Vida_p = round(Vida × (1 + 0,05 p))`;
+  Chicote 12k; Círculo 16k; `*` = margem ou falta ≤ 2; `=` exato):
+
+| Inimigo | p | Vida_p | Chicote | Círculo |
+|---|---|---|---|---|
+| Eco | 0 | 30 | 3 (margem 6) | 2 (margem 2) `*` |
+| Eco | 1 | 32 | 3 (margem 4) | **2 `=`** |
+| Eco | 2 | 33 | 3 (margem 3) | 3 (falta 1) `*` |
+| Eco | 3 | 35 | 3 (margem 1) `*` | 3 |
+| Eco | 4 | 36 | **3 `=`** | 3 |
+| Anomalia | 0 | 24 | **2 `=`** | 2 |
+| Anomalia | 1 | 25 | 3 (falta 1) `*` | 2 |
+| Anomalia | 2 | 26 | 3 (falta 2) `*` | 2 |
+| Anomalia | 5 | 30 | 3 | 2 (margem 2) `*` |
+| Anomalia | 6 | 31 | 3 | 2 (margem 1) `*` |
+| Anomalia | 7 | 32 | 3 | **2 `=`** |
+| Fenda | 0 | 46 | 4 (margem 2) `*` | 3 (margem 2) `*` |
+| Fenda | 1 | 48 | **4 `=`** | **3 `=`** |
+| Fenda | 2 | 51 | 5 | 4 |
+| Eco elite | 3 | 83 | 7 (margem 1) `*` | 6 |
+| Eco elite | 4 | 86 | 8 (falta 2) `*` | 6 |
+| Anomalia elite | 4 | 69 | 6 | 5 |
+| Fenda elite | 4 | 132 | **11 `=`** | 9 |
+
+- **F4, golpes recebidos (Vida 95):** Eco 9 → 11; Eco elite 11 → 9; Anomalia 8 →
+  12; Anomalia elite 10 → 10; Fenda 13 → 8; Fenda elite 16 → 6; chefe 16 → 6.
+  Contra o chefe: Lâmina 7, Laço 6, Ressonância 5. O Laço luta perto: a F4 é
+  mais real que na Besta; a atração do Chamado tira até 75% do tempo de mira dos
+  atraídos (Maldições F4b).
+- **F5b, empurrão do Chicote** (360, igual ao Virote): comum 26,96 px / 18
+  passos, elite 10,57 / 14, chefe 3,00 / 10; `v_sust` = 360 / (1 − 0,78²⁰) =
+  360 / 0,99305 = **362,52 px/s** < 630; teto do AV5 com R = 20: **625,62**.
+- **F6, fração do Especial:** `f_esp` = 16 / 88 = **0,1818** (dentro de
+  0,15–0,40, sem AV8).
+
 ### Faixas dos campos (V2 do Conteúdo)
 
 A coluna **V2** é erro de carga (a run não começa). A coluna **Faixa de design**
@@ -811,20 +1052,31 @@ da F1–F5 do Conteúdo.
 | `avanco` | `raio_px` | > 0 | 40–100 | 69 | CV16 |
 | `chamado` (emenda Pactos) | — (sem params; geometria no `MaldicoesTuning`, faixas e ML1/ML6 de Maldições) | — | — | — | — |
 
-**Besta do Vínculo nas faixas (emenda Pactos, 2026-11-15)** — todos dentro, sem AV7:
+~~**Besta do Vínculo nas faixas (emenda Pactos, 2026-11-15)** — todos dentro, sem AV7:
 `vida_max` 90 (70–140); `velocidade` 382,5 (342–423); Virote `dano` 10 (6–30),
 R 15 (10–30), `velocidade_pxs` 1170 (600–1500), `raio_px` 12 (9–30), alcance
 testado 894 px (400–1100), `leque` [0], `empurrao` 360 (< 900; < teto do AV5
-614,84); Chamado `dano` 17, R 120 (40–150), `empurrao` 0.
+614,84); Chamado `dano` 17, R 120 (40–150), `empurrao` 0.~~ → "Laço dos Pactos nas
+faixas", abaixo (emenda Alpha, 2026-11-24).
 
 - **Faixa de `dano` do Especial de forma `chamado`:** a faixa do Especial aqui é
   12–60 e a de `dano_chamado` na Maldições F4 é 10–35. Para a forma `chamado`, o
   AV7 usa a **interseção 12–35** (acima de 35 o Chamado passa
   do golpe da Maldição que Maldições calibrou; abaixo de 12, a regra deste GDD).
-- **CVs do Combate com o Virote** (AV6): CV12 s 19,5 < 12 + 22,5 = 34,5; CV13 L
+- ~~**CVs do Combate com o Virote** (AV6): CV12 s 19,5 < 12 + 22,5 = 34,5; CV13 L
   45 ≥ 2; CV17 R 15 > cambaleio 8; CV20 36 + 19,5 − 34,5 = 21 ≤ 27 + 22,5 =
   49,5; CV6 menor empurrão efetivo do catálogo passa a 360 × 0,12 = 43,2 > z
-  4,5; CV7 maior empurrão leve continua 540 (Pulso). Nenhum dispara.
+  4,5; CV7 maior empurrão leve continua 540 (Pulso). Nenhum dispara.~~ → CVs do
+  Laço no bloco abaixo (emenda Alpha, 2026-11-24).
+
+**Laço dos Pactos nas faixas (emenda Alpha, 2026-11-23)** — todos dentro, sem
+AV7: `vida_max` 95 (70–140); `velocidade` 378 (342–423); Chicote `dano` 12
+(6–30), R 20 (10–30), `alcance_px` 180 (90–240), `meio_angulo_graus` 53,13
+(45–90), `empurrao` 360 (< 900; < teto do AV5 625,62); Círculo `dano` 16
+(12–60), R 120 (40–150), `raio_px` 180 (120–240), `deslocamento_px` 0,
+`empurrao` 900 (≥ `empurrao_pesado`: quebra preparação). A linha `chamado` da
+tabela de formas ~~fica~~ **sai** (a forma não existe mais). CVs: CV17 R 20 > 8;
+CV19 180 > 33; CV8 não se aplica (Chicote < 900). Nenhum dispara.
 
 ### Validação das armas
 
@@ -842,7 +1094,7 @@ CV10, CV12, CV13, CV15–CV20); este GDD não os repete.
 | AV6 | — | ver acima | — |
 | AV7 | aviso | campo fora da faixa de design (tabelas acima) | o número sai do espaço em que as contas deste GDD valem |
 | AV8 | aviso | `f_esp` (F6) fora de `f_esp_min`–`f_esp_max` (0,15–0,40) | uma das bênçãos de slot perde ou domina o valor |
-| AV9 (emenda Pactos) | erro | forma `chamado` fora do slot `especial`, ou num `WeaponDef` cuja `doutrina` não é `pactos`; ou `chamado` com `multiplicadores_combo`, `status` ou `guarda_s` | o Chamado só existe como pedido à Maldição (Maldições R13); combo, status e guarda não têm efeito nele e esconderiam erro de dado. **Contrato pedido ao Conteúdo** (vira regra de carga) |
+| ~~AV9 (emenda Pactos)~~ **sai (emenda Alpha, 2026-11-23): a forma `chamado` não existe mais** | erro | forma `chamado` fora do slot `especial`, ou num `WeaponDef` cuja `doutrina` não é `pactos`; ou `chamado` com `multiplicadores_combo`, `status` ou `guarda_s` | o Chamado só existe como pedido à Maldição (Maldições R13); combo, status e guarda não têm efeito nele e esconderiam erro de dado. **Contrato pedido ao Conteúdo** (vira regra de carga) |
 
 **Pactos na validação (emenda Pactos, 2026-11-15):**
 
@@ -860,6 +1112,20 @@ CV10, CV12, CV13, CV15–CV20); este GDD não os repete.
   não se aplica à Besta.
 - **AV5:** Virote 368,88 < 630, sem aviso. **AV8:** 0,1753, sem aviso (o 12,8%
   do composto é linha informativa da F7, não AV8). **AV1:** sem guarda.
+
+**Laço na validação (emenda Alpha, 2026-11-23; substitui os itens da Besta acima):**
+
+- **AV2 / ML8 / ML7:** como antes, os pares com `pactos` são do ML8; a divisão é
+  o ML7. Contas na F7-A.
+- **AV3 com o Laço:** Chicote e Círculo são golpes de arma (o pouso do Chamado é
+  da Maldição e não entra). Chicote — Eco (3, 3), (4, 3), Anomalia (0, 2), (1,
+  3), (2, 3); Círculo — Eco (0, 2), (1, 2), (2, 3), Fenda (0, 3), (1, 3) e, só
+  com `p_max` 7, Anomalia (5, 2), (6, 2), (7, 2). Fábrica (`p_max` 4): 20 + 10 =
+  **30** linhas. Região de teste (`p_max` 7): 29 + 13 = **42**. Com
+  `margem_fragil` 0: 9 + 5 = **14**.
+- **AV4:** o Chicote nunca é pesado; o Círculo é Especial. Não se aplica.
+- **AV5:** 362,52 < 630, sem aviso. **AV8:** 0,1818, sem aviso. **AV1:** sem
+  guarda.
 
 **Esclarecimentos da validação** (2026-11-10, a partir da revisão dos critérios):
 
@@ -992,6 +1258,24 @@ Ressonância: o Pulso nunca é pesado; o AV4 não se aplica.
 - **Se uma bênção de `dano_todo` for pega com a Besta:** sobe o Virote; sobe a
   Maldição só se a propagação da Maldições OQ3 for aceita (F7).
 
+**Laço dos Pactos (emenda Alpha, 2026-11-23; substitui os casos da Besta acima)**
+
+- **Se o Círculo sair sem Maldição em campo, ou com ela `Saltando`:** o Círculo
+  acerta normal e gasta a recarga; não há salto; sai `chamado_indisponivel` uma
+  vez por toque novo.
+- **Se o Chicote acertar vários inimigos no mesmo passo:** um `acerto_de_arma`
+  por alvo (Fluxo por alvo, Combate R8.2); um só `acerto_laco`, com o alvo mais
+  perto do jogador (empate: menor id).
+- **Se o Círculo e o Chicote ficarem prontos no mesmo passo:** sai o Círculo
+  (Combate R3); o Chicote atrasa 1 passo (≤ 0,7% do ciclo, F7-A).
+- **Se o golpe matar o alvo:** `acerto_laco` sai com esse alvo; a Maldições R4
+  descarta a marca não atingível e cai no mais perto do jogador.
+- **Se o empurrão 900 do Círculo jogar um comum para fora do raio do pouso:** ele
+  leva só o Círculo; se ainda estiver a ≤ 210 + raio do centro, fica atraído
+  (Maldições R13.4). Não é erro: o Círculo abre a roda, a Maldição prende.
+- **Se o jogador andar durante o salto (12 passos):** a Maldição pousa no centro
+  do disparo, não na posição nova do jogador.
+
 ## Dependencies
 
 **Depende de (upstream)**
@@ -1003,7 +1287,7 @@ Ressonância: o Pulso nunca é pesado; o AV4 não se aplica.
 | Conteúdo orientado a dados | Forte | formato do `WeaponDef` e do `AttackDef`, conversões F2–F7, validação V1–V11, nomes canônicos (V5) | números no código, o que a regra do projeto proíbe |
 | Tela de bênção e componente de carta | Suave, **por contrato** | o componente de carta para a tela de escolha (R4) | a tela de escolha usa uma lista simples |
 | Input e controle | Suave | navegação da tela de escolha (teclado, mouse, gamepad); Ataque e Especial segurados chegam via Combate (Input R7) | a tela de escolha não navega |
-| Maldições (emenda Pactos) | **Forte** | a Maldição em campo que o Chamado manda saltar (R13), a consulta "pode chamar", o DPS autônomo (F3) para a F7, ML7/ML8 | o Chamado é sempre recusado e a Besta fica em 40 DPS (F7) |
+| Maldições (emenda Pactos) | **Forte** | a Maldição em campo que o Chamado manda saltar (R13), a consulta "pode chamar", o DPS autônomo (F3) para a ~~F7~~ F7-A, ML7/ML8 | ~~o Chamado é sempre recusado e a Besta fica em 40 DPS (F7)~~ o Círculo acerta sem Chamado e o Laço fica só no DPS da arma, 36,67 (F7-A) (emenda Alpha, 2026-11-24) |
 
 **É dependência de (downstream)**
 
@@ -1036,7 +1320,7 @@ Ressonância: o Pulso nunca é pesado; o AV4 não se aplica.
   o `WeaponDef` pelo Conteúdo, sem nomear Armas: na próxima edição dele,
   acrescentar "Armas das Doutrinas (suave, via Modificadores)".
 - **(emenda Pactos)** Maldições ↔ Armas é **Forte nos dois sentidos**: Armas
-  fornece a Besta, o Chamado e `acerto_virote`; Maldições fornece o salto, a
+  fornece ~~a Besta, o Chamado e `acerto_virote`~~ o Laço, o disparo do Chamado pelo Círculo e `acerto_laco` (emenda Alpha, 2026-11-24); Maldições fornece o salto, a
   consulta "pode chamar" e o DPS da F7. `maldicoes.md` já cita Armas
   (Interactions l. 224, Dependencies l. 510). A forma `chamado` pede emenda no
   Combate núcleo (R3, R4–R6) e no Conteúdo (enum, AV9); o ponto mirado no
@@ -1066,8 +1350,9 @@ de `*Tuning` do Conteúdo). Nada disso fica literal no GDScript.
 
 As metas do playtest (escolha de 35–65%, vitória por câmara a ≤ 15 pontos; R6)
 são critérios de playtest, não dado de jogo. **(emenda Pactos)** Com três armas,
-18–48% (R6). A Besta não acrescenta campo ao `ArmasTuning`: os
-números dela vivem no `WeaponDef pactos` (R2b) e a geometria do Chamado no
+18–48% (R6). ~~A Besta não acrescenta campo ao `ArmasTuning`: os
+números dela vivem no `WeaponDef pactos` (R2b)~~ O Laço não acrescenta campo ao
+`ArmasTuning`: os números dele vivem no `WeaponDef pactos` (R2c; emenda Alpha, 2026-11-24) e a geometria do Chamado no
 `MaldicoesTuning` (dono: Maldições). A faixa de `dano` 12–35 da forma `chamado`
 entra nas faixas de design do AV7.
 
@@ -1093,11 +1378,15 @@ entra nas faixas de design do AV7.
 - **Áudio** (requisito provisório): cada arma tem a sua família de sons de golpe,
   dentro do clima do Combate A1 (Lâmina: risco de pincel seco; Foco: estalo de
   tinta leve no Pulso, grave na Onda).
-- **(emenda Pactos)** Besta do Vínculo: o Virote usa o desenho de projétil do
+- ~~**(emenda Pactos)** Besta do Vínculo: o Virote usa o desenho de projétil do
   jogador (Combate V4), em escala menor que o Pulso (raio 12 contra 15). O
   Chamado não tem desenho próprio da arma: o que se vê é o salto e o pouso da
   Maldição (Maldições ML-V3, ML-V4, Game Feel). Silhueta, sprite e som da Besta
-  ficam com `art-director` e `audio-director` (Open Questions 15).
+  ficam com `art-director` e `audio-director` (Open Questions 15).~~
+  **(emenda Alpha, 2026-11-24)** Laço dos Pactos: o Chicote usa o *smear* de arco
+  (o chicote é o fio visível, Art Bible §3.3) e o Círculo usa o anel; o Chamado
+  continua sem desenho próprio da arma (salto e pouso da Maldição). Silhueta,
+  sprite e som do Laço ficam com `art-director` e `audio-director` (Open Questions 15).
 
 > 📌 **Asset Spec** — rodar `/asset-spec system:armas-das-doutrinas` depois do
 > Art Bible: sprites e rig das duas armas do MVP, quadros por golpe e ícones das
@@ -1116,10 +1405,14 @@ entra nas faixas de design do AV7.
   jogador sente que está perto do limite; é a filosofia de Maren.
 - **Alvo de playtest:** os testadores conseguem descrever a diferença entre as
   duas armas em uma frase cada, sem dica (registro [M]).
-- **(emenda Pactos) Nunca sozinho:** com a Besta, o jogador atira e esquiva sem
+- **(emenda Pactos) Nunca sozinho:** ~~com a Besta, o jogador atira e esquiva sem
   microgerenciar; mirar o Virote já escolhe o alvo da Maldição, e o Chamado é o
   momento pedido (salto, segura, atrai). O Virote não congela; o peso vem do
-  pouso do Chamado (chute de câmera da Maldições Game Feel). Alvo de playtest:
+  pouso do Chamado (chute de câmera da Maldições Game Feel).~~ com o Laço, o
+  jogador golpeia e esquiva sem microgerenciar; acertar o Chicote já escolhe o
+  alvo da Maldição, e o Círculo é o momento pedido (abre a roda e chama a
+  Maldição: salto, segura, atrai). O peso vem do hitstop do Laço e do pouso do
+  Chamado (emenda Alpha, 2026-11-24). Alvo de playtest:
   o testador diz, sem dica, que "a criatura vai atrás do que eu acerto" (AC-AR-52).
 
 ## UI Requirements
@@ -1132,8 +1425,10 @@ entra nas faixas de design do AV7.
   build de playtest, em que nada vem selecionado (R4).
 - **HUD:** nenhuma informação nova; os chevrons e a Vida já existem. O nome da
   arma aparece na pausa (GDD de HUD/Menus).
-- **(emenda Pactos)** A tela de escolha mostra três cartas. A carta da Besta usa
-  os mesmos campos (Vida 90, "média", "Virote" / "Chamado do Pacto"). Se o
+- **(emenda Pactos)** A tela de escolha mostra três cartas. ~~A carta da Besta usa
+  os mesmos campos (Vida 90, "média", "Virote" / "Chamado do Pacto").~~ A carta do
+  Laço usa os mesmos campos (Vida 95, "média", "Chicote do Vínculo" / "Círculo de
+  Pacto") (emenda Alpha, 2026-11-24). Se o
   jogador não tem Maldição pactuada, a carta mostra uma linha de aviso
   ("sem Maldição: o Chamado não responde"; texto final do
   ux-designer). A recusa do Chamado (`chamado_indisponivel`) pede feedback no
@@ -1156,9 +1451,9 @@ entra nas faixas de design do AV7.
 | `design/art/art-bible.md` | §3.1, §3.3, §5.4, §5.8 | silhueta, forma dominante, animação |
 | Khaeros `packages/combat-rules/src/arenaContent.ts` | `ARENA_WEAPONS`, `ARENA_ENEMIES` | números das 6 armas e dos inimigos do Limiar |
 | Khaeros `packages/action-core/src/engine.ts` | `:1174` | o empurrão fixo de 6 u do projétil (origem do Pulso 540) |
-| `design/gdd/maldicoes.md` (emenda Pactos) | R1, R2, R4.1, R6, R7, R9, R13, F3, F4, F6, §Constantes (l. 462), ML1, ML7, ML8, Edge Cases (l. 498), OQ3, AC-ML-05, 18, 22 | números da Besta, Chamado, marca do Virote, DPS da Maldição, paridade composta |
+| `design/gdd/maldicoes.md` (emenda Pactos) | R1, R2, R4.1, R6, R7, R9, R13, F3, F4, F6, §Constantes (l. 462), ML1, ML7, ML8, Edge Cases (l. 498), OQ3, AC-ML-05, 18, 22 | ~~números da Besta, Chamado, marca do Virote~~ Chamado pelo Círculo, marca do Laço (emenda Alpha, 2026-11-24), DPS da Maldição, paridade composta |
 | `design/gdd/input-e-controle.md` (emenda Pactos) | R5 | vetor de mira e ponto mirado do Chamado |
-| `design/gdd/combate-nucleo.md` (emenda Pactos) | R7 (projétil do jogador: primeiro atingível), R8.2, R10 (hitstop 0 do projétil), R17, F5, Edge Cases l. 1019 | Virote e `acerto_virote` |
+| `design/gdd/combate-nucleo.md` (emenda Pactos) | ~~R7 (projétil do jogador: primeiro atingível), R8.2, R10 (hitstop 0 do projétil), R17, F5, Edge Cases l. 1019~~ R3.1, R8.2, R10, R17 | ~~Virote e `acerto_virote`~~ Chicote, Círculo e `acerto_laco` (emenda Alpha, 2026-11-24) |
 
 ## Acceptance Criteria
 
@@ -1729,7 +2024,9 @@ entra nas faixas de design do AV7.
   arma e por câmara junto de cada taxa, para o `/balance-check` ler a diferença
   com esse ruído.
 
-**I. Besta do Vínculo (emenda Pactos, 2026-11-15)**
+~~**I. Besta do Vínculo (emenda Pactos, 2026-11-15)**~~ — **substituído pelo bloco
+I-A (emenda Alpha, 2026-11-23).** Os critérios abaixo ficam como registro e não
+valem; os números AC-AR-41 a 52 passam ao bloco I-A.
 
 > Fixture extra **FA-P**: catálogo de fábrica com `pactos` (R2b) e os 4 `CurseDef`
 > e o `MaldicoesTuning` de fábrica de `maldicoes.md`; Maldições real em memória
@@ -1820,6 +2117,80 @@ entra nas faixas de design do AV7.
   (R6) e a AC-AR-38 compara cada par; a AC-AR-12 ganha a carta
   da Besta (Vida 90, "média").
 
+**I-A. Laço dos Pactos (emenda Alpha, 2026-11-23)**
+
+> Fixture **FA-L**: catálogo de fábrica com `pactos` = Laço (R2c), os 4 `CurseDef`
+> e o `MaldicoesTuning` de fábrica (com `dano_chamado` 34); Maldições real em
+> memória ou dublê que honra Maldições R4, R13 e F3.
+
+- **AC-AR-41 [L] R2c — Laço carregado do catálogo.** **GIVEN** FA-L, **WHEN** o
+  carregador lê `pactos`, **THEN** `vida_max` 95, `velocidade` 378; Ataque
+  `arco`, `alcance_px` 180, `cos_meio` 0,600 (±0,001), `dano` 12, R = 20,
+  `empurrao` 360, sem combo, sem status; Especial `circulo`, `raio_px` 180,
+  `deslocamento_px` 0, `dano` 16, R = 120, `empurrao` 900, sem `guarda_s`; zero
+  erros e zero avisos AV/CV para `pactos`.
+- **AC-AR-42 [L] Combate F2 — recuperação.** **GIVEN** FA-L, **WHEN** Chicote e
+  Círculo disparam, **THEN** `rec` = 10 e 12. Um Círculo sem Maldição também põe
+  rec 12 e recarga 120.
+- **AC-AR-43 [I] R2c — Chicote é golpe de arma com hitstop leve.** **GIVEN**
+  Combate e Selo dublê reais, jogador em (960; 540) mirando (1; 0), Sacos em
+  (1100; 540) e (1080; 640), **WHEN** o Chicote sai, **THEN** os dois Sacos perdem
+  12 (o 2º está a 156 px e a 39,8° da mira, dentro de 180 px e 53,13°), saem 2
+  `acerto_de_arma` (slot ataque), o Selo recebe 2 acertos, 1 pedido de hitstop
+  3, `pesado` falso. Um Saco a (960; 740) (90°) não é atingido.
+- **AC-AR-44 [L] R2c — evento `acerto_laco`.** **GIVEN** `pactos` e o espião,
+  **WHEN** (a) o Chicote acerta o id 5, (b) com M = 0 acerta o id 2, (c) mata o
+  id 7, (d) o Círculo acerta os ids 9 (a 100 px) e 4 (a 60 px), (e) o pouso do
+  Chamado acerta o id 3, **THEN** saem `acerto_laco` com alvo 5, 2, 7 e 4 (um só
+  em (d)) e **nenhum** em (e). Com `lamina`, o Corte não gera `acerto_laco`.
+  Com Maldições real, após (a) o alvo da Maldição é o id 5 no passo vivo
+  seguinte (Maldições AC-ML-43).
+- **AC-AR-45 [I] R2c — Círculo chama a Maldição.** **GIVEN** FA-L, `vulto_mudo`
+  em campo em (1360; 540), jogador em (960; 540), recarga 0, **WHEN** o jogador
+  aperta Especial, **THEN** no mesmo passo o Círculo acerta (pesado, hitstop 6),
+  a Maldição recebe `pedir_chamado` com centro (960; 540), recarga 120, rec 12;
+  com a Maldição em (1400; 540) (440 > 420), o pouso é em (980; 540).
+- **AC-AR-46 [L] R2c — Círculo sem Chamado.** **GIVEN** recarga 0, **WHEN** o
+  jogador aperta Especial com (a) nenhuma Maldição em campo, (b) a Maldição
+  `Saltando`, **THEN** o Círculo sai e gasta a recarga (120), nada salta e sai 1
+  `chamado_indisponivel` por toque novo (segurar 30 passos não repete).
+- **AC-AR-47 [L] F7-A — DPS composto e paridade, M = 1.** **GIVEN** FA-L e chefe
+  700, **WHEN** o validador calcula a F7-A, **THEN** (±0,001) DPS_arma 36,667;
+  piso 64,333 (Vulto, Baluarte, Soberano) e 64,603 (Espreitador); TTK 10,8808 e
+  10,8354 s; teto (Espreitador nível 5 + técnica) 68,210 e 10,2624 s; `f_arma`
+  0,5699, 0,5676 e 0,5376; paridade máxima 0,0409 (piso × Ressonância); zero
+  ML7/ML8. Com `dano_chamado` 33 (piso 63,917, 4,77%) não sai aviso; com 32
+  (piso 63,500, 5,46%) sai o aviso da meta de Pactos (Maldições ML8). Linha sem
+  Maldição: 36,667 e 19,0909 s.
+- **AC-AR-48 [L] F3/F4/F5b — contas do Laço.** **GIVEN** a região de teste,
+  **THEN** os `g`, margens e faltas da tabela da F7-A batem exatos; F4 com Vida
+  95: 11, 9, 12, 10, 8, 6, 6; F5b 26,96 / 18, 10,57 / 14, 3,00 / 10 (±0,01);
+  `v_sust` 362,52 e teto 625,62.
+- **AC-AR-49 [L] AV3 com o Laço — conjunto exato.** **GIVEN** catálogo de
+  fábrica, **WHEN** a validação roda com `p_max` 7, **THEN** as linhas AV3 são as
+  29 da AC-AR-25 mais as 13 da seção "Laço na validação": **42**. Com `p_max` 4:
+  **30**. Com `margem_fragil` 0: **14** (Chicote Eco 4, Anomalia 0; Círculo Eco
+  1, Anomalia 7, Fenda 1).
+- **AC-AR-50 [L] Sem forma `chamado`.** **GIVEN** FA-T, **WHEN** um `AttackDef`
+  traz a forma `chamado`, **THEN** a carga recusa com o erro de enum do Conteúdo
+  (V2), não AV9. Catálogo de fábrica: zero erros, zero avisos AV, as 42 AV3 da
+  AC-AR-49 no lugar das 29 e nenhuma linha de alcance de projétil para `pactos`.
+- **AC-AR-51 [I] R5 — bênçãos com o Laço.** **GIVEN** Combate, Modificadores e
+  Maldições reais, **WHEN** `dano_ataque_pct` +0,25, **THEN** o Chicote causa 15
+  e o ataque básico da Maldição não muda. **WHEN** `dano_especial_pct` +0,25,
+  **THEN** o Círculo causa 20 e o pouso do Chamado 42,5.
+- **AC-AR-52 [M] R3/Game Feel — leitura da dupla.** Em ≥ 10 runs com o Laço e ao
+  menos uma Maldição, ≥ 70% dos testadores dizem, sem dica, que a Maldição ataca
+  o que o chicote acerta e que o Círculo a chama para o lado. Registro com
+  testador, build e frase. A AC-AR-12 ganha a carta do Laço (Vida 95, "média").
+- **AC-AR-53 [I] R2d — Ultimate do Laço (emenda Alpha, 2026-11-24).** **GIVEN**
+  `UltimateTuning` de fábrica (Conteúdo), `pactos`, M = 1, carga 100, `vulto_mudo`
+  em campo `Pronta` e o Saco a 200 px, **WHEN** `selo_supremo` sai, **THEN** o Saco
+  perde 32 (explosão) e, no pouso, 17 (Chamado grátis); a recarga do Círculo não
+  muda; sai 1 salto e nenhum `chamado_indisponivel`. **AND** com as duas Maldições
+  `Exaustas`, o Saco perde só 32 e não sai `chamado_indisponivel`. **AND** um
+  `UltimateTuning` com `raio_px` fora de 260–340 gera aviso de faixa do Conteúdo.
+
 **Nota de cobertura**
 
 - Contagem: 31 [L] (com a AC-AR-40, teto do M), 5 [I] (AC-AR-06, 14, 21, 35, 36), 1 [UI] (12), 1 [V] (13),
@@ -1845,6 +2216,10 @@ entra nas faixas de design do AV7.
   AC-AR-21 (passo 166, 10º acerto; 41 acertos e Vida 508 em 600 passos) e a
   AC-AR-35 (6 Especiais por arma com "passo vivo anterior"; o Especial guloso
   daria 7 e a Lâmina a −4,4%), e listou os 20 AV3 de fábrica (`p_max` 4).
+- **(emenda Alpha, 2026-11-23)** AC-AR-41 a 52 refeitos para o Laço (bloco
+  I-A): 8 [L] (41, 42, 44, 46–50), 3 [I] (43, 45, 51; a 51 deixa de estar
+  bloqueada), 1 [M] (52). Total continua 52. Contas da F7-A feitas à mão; o
+  script da re-review precisa refazê-las (inclui o ~68 px do empurrão 900).
 - **(emenda Pactos)** +12 critérios (AC-AR-41 a 52): 8 [L] (41, 42, 44, 46–50),
   3 [I] (43, 45, 51; a 51 BLOQUEADA), 1 [M] (52). Total 52. Cobertura: R2b
   41–46, 51; F7 47; F3/F4/F5b 48; AV3 49; AV9 50; R6 52. Contas da F7 feitas à
@@ -1869,9 +2244,12 @@ entra nas faixas de design do AV7.
 | 9 | Conteúdo: regra de erro para propriedade desconhecida e para tipo errado no texto do `.tres` (o Godot ignora ou converte em silêncio); AC-AR-01 e AC-AR-30 são provisórias até lá | dono do Conteúdo | antes das epics de Armas |
 | 10 | Modificadores: fixar a ordem de cálculo da fonte `profundidade` (um percentual 0,05 × p) para os meios exatos da F3 | dono do Modificadores | antes da AC-AR-18 |
 | 11 | (emenda Pactos) Forma `chamado`: emenda no Combate (R3: teste de recusa antes do disparo; itens 1–3 não se aplicam; item 8 = pedido de salto) e no Conteúdo (enum de forma, AV9 como erro de carga) | donos do Combate e do Conteúdo | antes das epics de Pactos |
-| 12 | (emenda Pactos) Besta sem Maldição pactuada: 40 DPS, TTK 17,5 s (67% fora da paridade). Garantir um pacto antes da 1ª run de Pactos (Vínculo e pactos), ou aceitar a desvantagem | usuário + Vínculo e pactos | GDD de Vínculo e pactos |
-| 13 | (emenda Pactos) `dano_todo` e `dano_especial_pct` do dono no M da Maldição (Maldições OQ3): sem propagação, a paridade muda com bênção e a bênção de Especial é morta na Besta (AC-AR-51 bloqueada) | Maldições + Modificadores | antes da AC-AR-51 |
-| 14 | (emenda Pactos) Bênção de Especial com a Besta vale +3,2% (+3,3% com os valores da emenda de 2026-11-15) do DPS composto com +25% (Lâmina 6,3%, Ressonância 7,0%); agrava a OQ 8 | GDD de Bênçãos / `/balance-check` | GDD de Bênçãos |
-| 15 | (emenda Pactos) Silhueta, sprite, animação e som da Besta do Vínculo (Art Bible §5.4 não tem) | art-director + audio-director | antes dos assets de Pactos |
+| 12 | (emenda Pactos) ~~Besta sem Maldição pactuada: 40 DPS, TTK 17,5 s (67% fora da paridade).~~ Laço sem Maldição pactuada: 36,67 DPS só da arma, TTK 19,1 s (F7-A; emenda Alpha, 2026-11-24). Garantir um pacto antes da 1ª run de Pactos (Vínculo e pactos), ou aceitar a desvantagem | usuário + Vínculo e pactos | GDD de Vínculo e pactos |
+| 13 | (emenda Pactos) `dano_todo` e `dano_especial_pct` do dono no M da Maldição (Maldições OQ3): sem propagação, a paridade muda com bênção ~~e a bênção de Especial é morta na Besta (AC-AR-51 bloqueada)~~ [removido: Besta — com o Laço o Círculo é golpe de arma, e a bênção de Especial sobe ao menos o Círculo] (emenda Alpha, 2026-11-24) | Maldições + Modificadores | antes da AC-AR-51 |
+| 14 | (emenda Pactos) ~~Bênção de Especial com a Besta vale +3,2% (+3,3% com os valores da emenda de 2026-11-15)~~ Bênção de Especial com o Laço vale +8,1% (F7-A; emenda Alpha, 2026-11-24) do DPS composto com +25% (Lâmina 6,3%, Ressonância 7,0%); agrava a OQ 8 | GDD de Bênçãos / `/balance-check` | GDD de Bênçãos |
+| 15 | (emenda Pactos) Silhueta, sprite, animação e som ~~da Besta do Vínculo~~ do Laço dos Pactos (emenda Alpha, 2026-11-24) (Art Bible §5.4 não tem) | art-director + audio-director | antes dos assets de Pactos |
 | 16 | ~~(emenda Pactos) Atração do Chamado (180 passos) maior que a recarga (120)~~: **fechada (emenda Pactos, 2026-11-15)**: Maldições R17/F4b põe a atração em `1,5 s` (90 passos) e o respiro em `0,5 s` (30); `90 + 30 = 120` = recarga do Chamado; teto `75%` do tempo e `1,5 s` seguidos (Edge Cases; F7 com os valores da emenda) | — | — |
+| 17 | (emenda Alpha, 2026-11-23) Cura por acerto do Laço: não herdada (R2c) [a confirmar]; alternativa "2 de Vida por Círculo que acerte" pede exceção na Modificadores R12 | usuário + Modificadores | antes do 1º playtest do Laço |
+| 18 | (emenda Alpha, 2026-11-23) Recarga do Círculo 120 passos (cânone 100) para caber no ML1/F4b (atração 90 + respiro 30) [a confirmar] | usuário | antes da carga do catálogo |
+| 19 | (emenda Alpha, 2026-11-23) Divisão ~55/45 (F7-A) [a confirmar]; o empurrão 900 do Círculo tira comuns do pouso (~68 px, conferir por script) — leitura "o Círculo abre, a Maldição prende" a validar no playtest (AC-AR-52). A OQ 12 piora (sem Maldição: 36,67 DPS, 19,09 s); a OQ 14 fecha (Especial +8,1%); a OQ 15 passa a ser a silhueta do Laço | usuário + `/balance-check` + art-director | playtest do Laço |
 | 11 | Registry: registrar as F1–F6 e as constantes (100/80, 387/378, Pulso 540, `ArmasTuning`) | producer | próxima passada do `/design-system` |

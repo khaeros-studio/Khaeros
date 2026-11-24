@@ -1,8 +1,8 @@
 # Feedback de combate (VFX)
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Author**: usuário + Claude (design-system, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-16 (alinhamento: ganchos `sfx_maldicao_*`, `chamado_indisponivel` emitido pelo Combate R3.1); 2026-11-15 (emenda Pactos: Maldições); 2026-11-11
+> **Last Updated**: 2026-11-24 (emenda Alpha, Laço dos Pactos: linhas de VFX e hitstop do Chicote do Vínculo e do Círculo de Pacto na R3; `chamado_indisponivel` passa a só aviso (o Círculo sai assim mesmo); `marca_virote_mudou` → `marca_laco_mudou`, `acerto_virote` → `acerto_laco`; AC-FB-39 e AC-FB-40 revistas; AC-FB-45); 2026-11-22 (emenda Alpha: eventos `selo_supremo`, `carga_cheia` e `dominio_fim` na R3; AC-FB-42 a AC-FB-44; OQ 12); 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-16 (alinhamento: ganchos `sfx_maldicao_*`, `chamado_indisponivel` emitido pelo Combate R3.1); 2026-11-15 (emenda Pactos: Maldições); 2026-11-11
 > **Last Verified**: 2026-11-11
 > **Implements Pillar**: P3 *Reflexo que se lê*; P4; P2 *A Beira cobra*
 
@@ -79,7 +79,9 @@ separadas.
 |---|---|---|---|---|---|---|
 | `golpe` (arco) | smear de meia-lua; sem alvo: sem hitstop, câmera nem fagulha | vivo | Combate V2 | — | 3 | `sfx_golpe_arco` |
 | `area` (círculo) | anel tracejado (z −5); sem alvo: sem hitstop, câmera nem fagulha | vivo (anel e manchas congelam no hitstop; Combate V1/V3, decidido 2026-11-13) | Combate V3 | — | 3 | `sfx_golpe_area` |
-| `disparo` (do jogador) | recuo, respingo, projétil em osso, rastro | vivo | Combate V4 | — | 3 | `sfx_disparo` |
+| `golpe` do **Chicote do Vínculo** (Laço dos Pactos; emenda Alpha, 2026-11-24) | chicotada fina de Tinta com ponta de Osso que corre o arco (180 px, 53,13°) em 4 passos e estala no fim; com alvo: acerto **leve**, hitstop **3** (Combate R10), fagulhas e o elo da marca no alvo (`marca_laco_mudou`); sem alvo: só o traço | vivo | Armas R2c; Combate V2 | leve | 3 | `sfx_laco_chicote` [a confirmar; até o áudio: `sfx_golpe_arco`] |
+| `area` do **Círculo de Pacto** (emenda Alpha, 2026-11-24) | anel de Tinta com borda de Osso e runas de pacto que abre até 180 px em 6 passos, **centrado no jogador** (z −5); distinto do anel sólido de Osso do `chamado_pouso`; com alvo: acerto **pesado**, hitstop **6**, estrela grande e mancha; se houver Chamado, o `chamado_salto` começa no mesmo passo | vivo (congela no hitstop, como `area`) | Armas R2c; Combate V3, R10 | pesado | 2 | `sfx_laco_circulo` [a confirmar; até o áudio: `sfx_golpe_area`] |
+| `disparo` (do jogador) | recuo, respingo, projétil em osso, rastro (~~Virote da Besta~~: o Laço não dispara projétil; emenda Alpha, 2026-11-24) | vivo | Combate V4 | — | 3 | `sfx_disparo` |
 | fim do projétil do jogador | 2 quadros ou respingo de 24 px | apres. | Combate V4 | — | 4 | `sfx_projetil_fim` |
 | `investida` | poses, rastro de pincelada; 1º alvo pesado, os seguintes leves | vivo | Combate V5, R10 | pesado, depois leve | 3 | `sfx_investida` |
 | `acerto`: flash | flash vivo no alvo (elite/chefe: tranco de 3°) | vivo | Combate V6, V15 | leve/pesado | **0** | `sfx_acerto_leve` / `sfx_acerto_pesado` |
@@ -101,15 +103,23 @@ separadas.
 | `esquiva_sem_carga` | só HUD (tremor dos chevrons) | — | HUD R7 | — | 4 | `sfx_esquiva_vazia` |
 | `selo` / `selo_fim` | anel tracejado desenhado em 3 passos; dissolve em fiapos | apres. | Selo | — | 3 | `sfx_selo`, `sfx_selo_fim` |
 | `selo_sem_fluxo` | só HUD (pisca do entalhe) | — | HUD R6 | — | 4 | `sfx_selo_vazio` |
+| `selo_supremo` (emenda Alpha, 2026-11-22) | escrita do Selo em volta do jogador até o raio da arma (anel tracejado duplo, z −5, 4 passos), onda de tinta e mancha no chão; **sem impact frame** (P1 continua só de recusa e chefe); os golpes da Ultimate seguem as linhas de `acerto` pesado | apres. | Selo R2b (raio, arma); Combate V3/V14 | pesado | 2 | `sfx_selo_supremo` |
+| Domínio ativo (de `selo_supremo` até `dominio_fim`; emenda Alpha) | contorno de osso duplo no jogador e fiapos de tinta nos pés; sem flash, sem pulso de tela | vivo (congela no hitstop, como o Domínio) | Selo R2b | — | 3 | `sfx_dominio` (laço baixo) |
+| `dominio_fim` (emenda Alpha) | o contorno duplo se desfaz em fiapos | apres. | Selo R2b | — | 4 | `sfx_dominio_fim` |
+| `carga_cheia` (emenda Alpha) | brilho curto de osso no jogador (1 vez, 6 passos) e o flash da barra no HUD (R6b) | apres. | Selo R2c; HUD R6b | — | 3 | `sfx_carga_cheia` |
 | status aplicado / dano agregado | sinal fixo no inimigo e número agregado a cada 0,5 s | apres. | Status R8 | — | 3 | `sfx_status_<tipo>` |
 | telégrafo `disparo` do inimigo / `cancelado` | flash de osso 2 passos (sob o limitador) / fade em 2 passos | vivo | Telégrafos; Pipeline F6 | — | **0** | `sfx_telegrafo_disparo` |
 | lacunas (R10) | respostas mínimas | — | este GDD | — | 4 | R10 |
+
+**(emenda Alpha, 2026-11-22)** Linhas da Ultimate: Pilar(es): Sensação de jogo —
+Evidência de conclusão: AC-FB-42 a AC-FB-44 passando e captura da Ultimate com o
+Domínio ativo em `production/qa/evidence/`.
 
 **R4. Prioridade e corte.** **P0** — o **orçamento nunca corta** (Combate V15; Pipeline R9):
 o flash de acerto, o telégrafo e o telégrafo partido, a inversão do jogador e os passes
 obrigatórios (transição, morte); o impact frame é **P1** (recusa e chefe) e só o limitador F6, a preempção R7, o corte na Transição e na Morte e a espera da Bênção (Pipeline AC-PV-81) o negam. **P1**: recusa de morte e
 chefe. **P2**: resto do acerto pesado, acerto marcado, marca e letreiro do `quebrou`, morte
-de elite. **P3**: golpe, disparo, resto do acerto leve, status, explosão, selo, esquiva. **P4**:
+de elite, **`selo_supremo`** (emenda Alpha, 2026-11-22). **P3**: golpe, disparo, resto do acerto leve, status, explosão, selo, esquiva, **Domínio e `carga_cheia`** (emenda Alpha). **P4** (inclui `dominio_fim`, emenda Alpha):
 poeira, manchas, rachaduras, rastros, fim de projétil, respostas mínimas das lacunas. Quando o
 **orçamento passa do teto** (uso ≥ 1,0, F3), o Feedback escolhe a vítima **de P4 para P2**, o
 mais antigo primeiro, **antes** da regra do Pipeline R9 e do Combate V15 ("sai o mais antigo do
@@ -243,8 +253,8 @@ do corpo delas são do relógio **vivo**.
 | `chamado_pouso` | anel sólido de Osso que abre até `raio_chamado_px` em 6 passos (z −5) e smear largo de Tinta; o dano usa as linhas de impacto acima | vivo (anel) | Maldições R13, Game Feel | **leve, `escala` 0,6** (R17) | 2 | `sfx_maldicao_chamado_pouso` |
 | `tecnica_combinada` (troca manual, Maldições R12) | a que sai se desfaz em tinta pelo fio (6 passos) e executa o smear/anel do seu Efeito de Saída; no mesmo passo a que entra se condensa e executa o do Efeito de Entrada; smears largos | vivo | Maldições R12, Game Feel | **leve, `escala` 0,6** (R17) | 2 | `sfx_maldicao_troca_tecnica` |
 | `troca_indisponivel` | só HUD (sacudida do Slot de Reserva, HUD R18) | — | HUD R18 | — | 4 | `sfx_maldicao_recusa` |
-| `chamado_indisponivel` (**emissor: Combate**, Combate R3.1: Chamado sem Maldição em campo ou com ela saltando; campos `player_id`, motivo) | só o gancho (sem VFX; o HUD não sacode) | — | este GDD | — | 4 | `sfx_maldicao_recusa` |
-| marca do Virote (`marca_virote_mudou`) | ilhós/elo de Osso junto aos pés do inimigo marcado; **um só na tela**; muda de alvo no passo; some com a morte do alvo ou na troca de câmara | vivo | Maldições ML-V3, R4, R14 | — | 3 | — |
+| `chamado_indisponivel` (**emissor: Combate**, Combate R3.1: ~~Chamado sem Maldição em campo ou com ela saltando~~ **emenda Alpha, 2026-11-24: só aviso** — o Círculo saiu e acertou, mas não há Maldição em campo, ou ela está saltando; não é recusa do Especial; campos `player_id`, motivo) | só o gancho, baixo, **depois** do `sfx_laco_circulo` (sem VFX; o HUD não sacode; o Círculo tem a resposta completa da linha dele) | — | este GDD | — | 4 | `sfx_maldicao_recusa` |
+| marca do Laço (`marca_laco_mudou`; ~~marca do Virote, `marca_virote_mudou`~~ — emenda Alpha, 2026-11-24; vem do `acerto_laco` do Chicote ou do Círculo) | ilhós/elo de Osso junto aos pés do inimigo marcado; **um só na tela**; muda de alvo no passo; some com a morte do alvo ou na troca de câmara | vivo | Maldições ML-V3, R4, R14 | — | 3 | — |
 | inimigo atraído (`atraido` / fim) | traço vertical de Osso acima da cabeça enquanto durar a atração; com sinal de status, o traço fica 8 px acima dele | vivo | Maldições UI Requirements, R7 | — | 3 | — |
 | inimigo imobilizado (Chamado R13.3 ou Efeito de Saída) | duas amarras de Osso cruzadas nos pés enquanto durar | vivo | este GDD (pedido a Maldições) | — | 3 | — |
 | fio de vínculo estoura (`fio_estourou`) | pulso de Osso claro no fio enquanto puxa a Maldição (ML-V2) | vivo | Maldições ML-V2 | — | 3 | — |
@@ -295,9 +305,9 @@ Abates feitos pela Maldição usam as linhas de `inimigo_morreu` da R3 sem mudan
 - **Orçamento:** as respostas das Maldições contam na F3 como as demais e entram na
   degradação (R8) e no corte P4 → P2 (R4) pela prioridade da R15. Nenhuma resposta de
   Maldição é P0 ou P1, exceto o flash do inimigo atingido, que já era P0 (Combate V6).
-- **Evento pedido:** `maldicao_entrou`, `marca_virote_mudou`, `atraido`/fim,
+- **Evento pedido:** `maldicao_entrou`, ~~`marca_virote_mudou`~~ `marca_laco_mudou` (emenda Alpha, 2026-11-24), `atraido`/fim,
   `imobilizado`/fim e `fio_estourou` são contratos pedidos ao GDD de Maldições (R20);
-  `chamado_indisponivel` é emitido pelo **Combate** (Combate R3.1), não pelas
+  `chamado_indisponivel` (só aviso desde 2026-11-24) é emitido pelo **Combate** (Combate R3.1), não pelas
   Maldições; o impacto com origem Maldição (`de_arma` falso e autor Maldição) é
   contrato pedido ao Combate.
 
@@ -315,14 +325,14 @@ histerese 90%/75%). Tudo é limpo na Transição (R13).
 | Cena 3/4 e câmera | interface de impulsos (F5) | um pedido de impulso por passo (preset, direção, `escala`) | Cena |
 | Pipeline visual | limitador (F6), relógios (F8), orçamento (F10), materiais, `modo_impacto` | pedidos de impact frame, passes e VFX | Pipeline |
 | Telégrafos | estados do telégrafo | — | Telégrafos |
-| Selo e Fluxo / Efeitos de status / Movimento | `selo`, `selo_fim`, status, `esquiva` | — | cada um |
+| Selo e Fluxo / Efeitos de status / Movimento | `selo`, `selo_fim`, status, `esquiva`; **(emenda Alpha, 2026-11-22)** `selo_supremo`, `carga_cheia`, `dominio_fim` | — | cada um |
 | IA de inimigos | `surgindo`, elite, fase | — | IA |
 | Câmaras / Portas | `camara_limpa`, onda nova, portas abertas, `recompensa` | — | Câmaras, Portas |
 | HUD | — | nada (o HUD tem o fio, o prompt e os números de Fluxo/Vida) | HUD |
 | Áudio (audio-director) | — | ganhos de gancho e prioridade | Feedback |
 | Acessibilidade e opções (reservado) | opções 3, 4, 5, 7 e o encurtar do hitstop | — | Opções |
-| Maldições (emenda Pactos, 2026-11-15) | `maldicao_golpe`, `maldicao_atingida`, `maldicao_exausta`, `maldicao_entrou`, `maldicao_pronta`, `chamado_salto`, `chamado_pouso`, `tecnica_combinada`, `troca_indisponivel`, `marca_virote_mudou`, `atraido`, `imobilizado`, `fio_estourou` (R15) | — | Maldições |
-| Combate núcleo (emenda Pactos, 2026-11-15) | `chamado_indisponivel` (Combate R3.1) e o impacto com origem Maldição | — | Combate |
+| Maldições (emenda Pactos, 2026-11-15) | `maldicao_golpe`, `maldicao_atingida`, `maldicao_exausta`, `maldicao_entrou`, `maldicao_pronta`, `chamado_salto`, `chamado_pouso`, `tecnica_combinada`, `troca_indisponivel`, ~~`marca_virote_mudou`~~ `marca_laco_mudou`, `atraido`, `imobilizado`, `fio_estourou` (R15) | — | Maldições |
+| Combate núcleo (emenda Pactos, 2026-11-15) | `chamado_indisponivel` (Combate R3.1; só aviso, emenda Alpha 2026-11-24), `acerto_laco` (substitui `acerto_virote`, emenda Alpha 2026-11-24) e o impacto com origem Maldição | — | Combate |
 
 ## Formulas
 
@@ -452,7 +462,7 @@ emissores) **não** são knobs daqui: são do Combate, da Cena e do Pipeline (R1
 | Cena 3/4 e câmera | entra e sai | por contrato | interface de impulsos (F5); recebe pedidos de preset e direção |
 | Pipeline visual | entra e sai | rígida | limitador (F6), relógios (F8), orçamento (F10), `modo_impacto`; recebe pedidos de impact frame, passes e VFX |
 | Telégrafos | entra | leitura | estados `disparo`, `quebrado`, `cancelado` |
-| Selo e Fluxo, Efeitos de status, Movimento e esquiva | entra | leitura | `selo`, `selo_fim`, status e dano agregado, `esquiva` |
+| Selo e Fluxo, Efeitos de status, Movimento e esquiva | entra | leitura | `selo`, `selo_fim`, status e dano agregado, `esquiva`; **(emenda Alpha, 2026-11-22)** `selo_supremo` (posição, arma, raio, duração do Domínio), `carga_cheia`, `dominio_fim` |
 | IA de inimigos e elites | entra | leitura | `surgindo`, elite, fase |
 | Câmaras e ondas, Portas e recompensas | entra | leitura | `camara_limpa`, onda nova, portas abertas, `recompensa` |
 | Conteúdo orientado a dados | entra | rígida | `FeedbackTuning` |
@@ -546,9 +556,16 @@ vídeo curto em `production/qa/evidence/`).
 - **AC-FB-36 [L] R16 — técnica.** Técnica Combinada de Emboscada (Saída 8 + Entrada 18 no mesmo Eco e passo): um número "26".
 - **AC-FB-37 [L] R17 — câmera.** `chamado_pouso` sozinho: um impulso leve com `escala` 0,6 e `dir` do jogador ao pouso; no mesmo passo de um acerto leve do jogador: vale o do jogador (escala 1,0); 30 passos de ataques básicos da Maldição: nenhum impulso.
 - **AC-FB-38 [L] R18 — flash limitado.** Maldição atingida nos passos 0, 5 e 20: o flash acende no 0 (até o 3), não reacende no 5 e acende de novo no 20; nunca mais de 3 por segundo.
-- **AC-FB-39 [L] R15 — marca única.** Virote acerta o inimigo A e depois B: no passo do segundo acerto o ilhós sai de A e aparece em B; nunca há dois; A morre marcado: o ilhós some no passo.
-- **AC-FB-40 [L] R15/R9 — ganchos.** Exaustão com troca automática no mesmo passo: `maldicao_exausta` uma vez; dois ataques básicos de Maldição no mesmo passo: um `sfx_maldicao_ataque`; `troca_indisponivel`: `sfx_maldicao_recusa` P4 e nenhum VFX de mundo; um `chamado_indisponivel` emitido pelo dublê de **Combate**: `sfx_maldicao_recusa` P4, nenhum VFX.
+- **AC-FB-45 [L] R3/R10 — Laço dos Pactos (emenda Alpha, 2026-11-24).** Chicote acerta 1 inimigo: smear de chicote, 1 pedido de hitstop 3 (leve), câmera leve; sem alvo: só o traço, 0 hitstop, 0 câmera. Círculo acerta 1 inimigo: anel de Tinta centrado no jogador, 1 pedido de hitstop 6 (pesado); com Maldição em campo, `chamado_salto` no mesmo passo e 0 `chamado_indisponivel`; sem Maldição: o anel e o hitstop 6 saem iguais, mais 1 `sfx_maldicao_recusa` P4 e nenhum VFX extra.
+- **AC-FB-39 [L] R15 — marca única.** ~~Virote~~ Chicote ou Círculo (emenda Alpha, 2026-11-24) acerta o inimigo A e depois B: no passo do segundo acerto o ilhós sai de A e aparece em B; nunca há dois; A morre marcado: o ilhós some no passo.
+- **AC-FB-40 [L] R15/R9 — ganchos.** Exaustão com troca automática no mesmo passo: `maldicao_exausta` uma vez; dois ataques básicos de Maldição no mesmo passo: um `sfx_maldicao_ataque`; `troca_indisponivel`: `sfx_maldicao_recusa` P4 e nenhum VFX de mundo; um `chamado_indisponivel` emitido pelo dublê de **Combate** (aviso junto de um Círculo que saiu, emenda Alpha 2026-11-24): `sfx_maldicao_recusa` P4, nenhum VFX além do anel do Círculo.
 - **AC-FB-41 [V] R15 — leitura com Maldição.** Screenshot de uma câmara com 5 inimigos, a Maldição atacando, 2 inimigos atraídos e 1 marcado: o contorno de todo telégrafo segue visível; traço de atraído, ilhós e sinais de status não se sobrepõem; nada da Maldição é magenta ou dourado.
+
+**Ultimate do Selo (emenda Alpha, 2026-11-22)**
+
+- **AC-FB-42 [L] R3/R4 — `selo_supremo`.** Evento `selo_supremo` com raio 320: o árbitro pede o anel duplo até 320 px (z −5), o impulso de câmera pesado, `sfx_selo_supremo` e prioridade P2; nenhum pedido de impact frame; no mesmo passo de um `inimigo_morreu` chefe, o impulso e o impact frame são os do chefe (R12).
+- **AC-FB-43 [L] R3/R2 — Domínio.** Entre `selo_supremo` e `dominio_fim` o contorno duplo do jogador fica pedido (P3) e congela num hitstop de 6 passos; `dominio_fim` pede o desfazer (P4) e `sfx_dominio_fim`; com `uso ≥ 1,0` o desfazer sai antes do contorno.
+- **AC-FB-44 [L] R3 — `carga_cheia`.** Um `carga_cheia`: um brilho de 6 passos no jogador, `sfx_carga_cheia` P3 e nenhum flash de tela; dois eventos no mesmo passo (dado incoerente) viram um (R12).
 
 - **AC-FB-31 [V] R8 — multidão.** Vídeo curto com 9 inimigos, status e explosões em cadeia: a degradação liga sem cortar telégrafo nem inversão; o fio de Vida e o HUD seguem legíveis.
 
@@ -564,6 +581,7 @@ vídeo curto em `production/qa/evidence/`).
 | 6 | Chefes (fatia vertical): intro, transição de fase e zoom de intro do chefe; barra de chefe | Chefes | fatia vertical |
 | 8 | **Decidido (2026-11-13):** `area` e contorno de invulnerabilidade no relógio vivo; no passo da recusa a inversão vale o hitstop do golpe (Combate V1/V10) | Combate | — |
 | 9 | **(emenda Pactos, 2026-11-15)** Ganchos ML-A1 já com prefixo `sfx_` (R18, alinhado em 2026-11-16); sons e mixagem das Maldições; gancho próprio para `maldicao_atingida` (hoje "—") | audio-director | Áudio |
-| 10 | **(emenda Pactos, 2026-11-15)** Contratos: Combate emite `chamado_indisponivel` (R3.1); Maldições emite `maldicao_entrou`, `marca_virote_mudou`, `atraido`/fim, `imobilizado`/fim, `fio_estourou`; Combate marca o impacto com origem Maldição (R18) | Maldições, Combate | aprovação da emenda |
+| 10 | **(emenda Pactos, 2026-11-15)** Contratos: Combate emite `chamado_indisponivel` (R3.1); Maldições emite `maldicao_entrou`, ~~`marca_virote_mudou`~~ `marca_laco_mudou` (emenda Alpha, 2026-11-24), `atraido`/fim, `imobilizado`/fim, `fio_estourou`; Combate marca o impacto com origem Maldição (R18) | Maldições, Combate | aprovação da emenda |
 | 11 | **(emenda Pactos, 2026-11-15)** Desenho do ilhós da marca, do traço de atraído, das amarras de imobilizado e da condensação de entrada (6 passos) | art-director | polimento |
+| 12 | **(emenda Alpha, 2026-11-22)** Desenho da escrita da Ultimate por arma (o código já tem `selo_lamina`, `selo_ressonancia`, `selo_pactos`, `selo_guardiao`, `selo_veu`), do contorno do Domínio e sons `sfx_selo_supremo`, `sfx_dominio`, `sfx_dominio_fim`, `sfx_carga_cheia` | art-director + audio-director | polimento |
 | 7 | **Edições pendentes:** Combate (V7 cita a fonte única e a exceção do dourado; V14 diz que o Feedback envia o impulso; A1 provisória; crítico = flag `enesimo_acerto`), HUD (OQ 6 encerrada: fio e prompt ficam no HUD), Cena (F5 aceita `escala` como entrada; um impulso por passo é do Feedback), Pipeline (`modo_impacto` negado: só o flash sai), Conteúdo (`FeedbackTuning`, 9 campos) | Combate, HUD, Cena, Pipeline, Conteúdo | `/review-all-gdds` |

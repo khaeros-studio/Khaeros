@@ -1,8 +1,8 @@
 # Chefes (MVP: Maldição-chefe do Limiar)
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
 > **Author**: usuário + Claude (aba de Design, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18
+> **Last Updated**: 2026-11-22 (emenda Alpha, tarefas 34–36: 9 chefes com `BossPatternDef` próprio de 4 padrões, Fase 2 por chefe com `limiares_fase`, regra de interação com a mecânica de arena e pontos fracos, chefes pactuáveis [a confirmar], espólios em dados, CH1 emendado e CH9–CH12, AC-CH-28 a AC-CH-36); 2026-11-24 (emenda Alpha, revisão final: Overview l.25 riscada e OQ3 fechada — Anomalia Maior = título do Soberano, `anomalia_maior` = encontro do Veio; F8-A e F7-A com `hp_mult`/`dmg_mult` da Run F4-A e AC-CH-30/36 recalculados; R9-A fechada em B; OQ5 do padrão 3 do Guardião; maré 40 s na R13-A; slugs dos reinos); 2026-11-18
 > **Last Verified**: 2026-11-15 (`/design-review` único por `qa-lead`: **APPROVED**, 0 bloqueantes, 1 recomendada em R7 aplicada; **Approved** pelo usuário)
 > 2026-11-15: 2ª revisão única por `qa-lead` (cruzada com Maldições R7, Combate R14, Telégrafos R6/R7 e Câmaras): **NEEDS REVISION → emenda aplicada**, 3 bloqueantes e 4 recomendadas. B1: cada golpe testa só o alvo travado; puxão e pulso movem jogador e Maldição (R3, R5, F2, F3). B2: lacaios sem abate nem `ao_abater`, chefe de Pactos fica na lista em `Subjugado` (R8, R9, F6; contrato pedido ao Combate R14). B3: `em_furia` só liga no fim da `TransicaoFase` (F4). R1: CH7 com `302,4 px/s`. R2: envoltória do Padrão 1 com `raio_alvo`. R3: AC-CH-15 com Vida exata. R4: contratos pedidos a Câmaras (`Subjugado` fora de combate) e Telégrafos R7. Aprovado pelo usuário em 2026-11-16.
 > **Implements Pillar**: P3 *Reflexo que se lê* (padrões de chefe legíveis em 2 fases), P2 *A Beira cobra* (pacto × Fragmentos), P1 *Toda bênção é uma filosofia*
@@ -22,7 +22,8 @@
 - **No MVP (7ª câmara do Limiar, índice `6`):** o chefe é o **Soberano do Limiar** (`soberano_do_limiar`), uma **Maldição-chefe** de raridade Primordial. Os seus 4 padrões de ataque são a forma hostil e desgovernada do mesmo kit que ele oferece como aliado em [maldicoes.md](maldicoes.md): enfrentar o chefe ensina a ler a criatura aliada, e jogar com ela ensina a ler o chefe.
 - **Duas fases legíveis (P3):** na Fase 1 (`700 → 351 HP`), o jogador aprende o ritmo dos 4 telégrafos (`setor`, `retangulo`, `anel` com 12 projéteis, `circulo` com puxão e lacaios). Ao cruzar `350 HP` (`50%`), uma transição curta de `0,50 s` afasta quem está colado, racha o entalhe da barra no HUD e abre a **Fase 2 (Fúria)**: os preparos (`P_i`) continuam idênticos para não trair a memória muscular do jogador, mas as recargas entre golpes caem para `60%` e o chefe caminha `15%` mais rápido.
 - **Desfecho com identidade de Doutrina (P1 + P2):** zerar os `700 HP` aciona o congelamento dramático de chefe (`0,60 s` + *impact frame*) e apaga na hora lacaios e projéteis. Para Lâmina e Ressonância, o chefe se desfaz em `+6` Fragmentos de Eco (`boss_fragments`) e abre a vitória da run (`+15`). Para quem jurou **Pactos**, o chefe cai ajoelhado no estado **`Subjugado`**, entregando ao sistema de `Vínculo e pactos` a escolha entre **Pactuar** (abrir mão dos `6` Fragmentos para conquistar ou evoluir o vínculo com o *Soberano do Limiar*) ou **Exorcizar** (receber os `6` Fragmentos).
-- **Escopo por marco (`systems-index.md`):** a *Anomalia Maior* (`anomalia_maior`) e o *Guardião do Rito* (`guardiao_rito`) permanecem no manifesto de dados como reservados para a Fatia Vertical e o Alpha, reutilizando a mesma máquina de estados deste GDD.
+- ~~**Escopo por marco (`systems-index.md`):** a *Anomalia Maior* (`anomalia_maior`) e o *Guardião do Rito* (`guardiao_rito`) permanecem no manifesto de dados como reservados para a Fatia Vertical e o Alpha, reutilizando a mesma máquina de estados deste GDD.~~
+- **Escopo Alpha (emenda Alpha, 2026-11-24):** *Anomalia Maior* é o **título** do *Soberano do Limiar* (`chefe_reino_0`), não um segundo chefe. O *Guardião do Rito* é o `chefe_reino_2` (Veio Instável). O id `anomalia_maior` fica como **encontro do Veio** (`veio_instavel`), não como chefe. Todos usam a máquina de estados deste GDD.
 
 > **→ vira ADR:** como o `BossPatternDef` compõe os 4 padrões dentro do `EnemyDef` (ou sub-recurso `BossDef`) e como o estado `Subjugado` pausa o `camara_limpa` até a resposta de `Vínculo e pactos`.
 
@@ -105,7 +106,7 @@
   1. **No próprio passo `s`:** qualquer telégrafo do chefe ou de lacaios é cancelado; todos os projéteis inimigos são removidos; todos os lacaios vivos com `invocado_pelo_chefe = true` são removidos; o Combate aplica `hitstop_abate_chefe_s` (`0,60 s` = `36` passos congelados) e o *impact frame* de chefe (`impact_chefe_s`, Combate R15 / Pipeline F6).
   2. **No 1º passo vivo após o hitstop (`s + 37`):**
      - **Se a Doutrina ativa do jogador for `lamina` ou `ressonancia` (ou qualquer Doutrina diferente de `pactos`):** o chefe entra em **`Morto`** (removido na varredura), a Economia credita `RegionDef.fragmentos_chefe` (`creditar(chefe, 6)`) e as Câmaras emitem `camara_limpa(4, chefe)`, que a Run recebe para encerrar a expedição em **vitória** (`+15` `fragmentos_vitoria`, Run R4).
-     - **Se a Doutrina ativa do jogador for `pactos` (`Besta do Vínculo`):** o chefe **não** é removido; **fica na lista de inimigos** em `(pos_chefe)` no estado **`Subjugado`** (`Vida = 0`, inerte, não atingível, sem colisão ofensiva), a fase da câmara passa a `Subjugado` (fora de combate: jogador não sofre dano) e sai o evento **`chefe_subjugado("soberano_do_limiar")`** para o sistema de `Vínculo e pactos` (`22d`).
+     - **Se a Doutrina ativa do jogador for `pactos` (~~`Besta do Vínculo`~~ `Laço dos Pactos`, emenda Alpha, 2026-11-24):** o chefe **não** é removido; **fica na lista de inimigos** em `(pos_chefe)` no estado **`Subjugado`** (`Vida = 0`, inerte, não atingível, sem colisão ofensiva), a fase da câmara passa a `Subjugado` (fora de combate: jogador não sofre dano) e sai o evento **`chefe_subjugado("soberano_do_limiar")`** para o sistema de `Vínculo e pactos` (`22d`).
      - **Ordem (emenda Pactos, 2026-11-15; Combate R14/R24):** quem marca `Subjugado` é o **Combate, no passo `s`** (varredura com a marca, pedido `subjugar(id)` à IA). Os Chefes ~~marcam `Subjugado` em `s + 37`~~ só **emitem `chefe_subjugado(id)` em `s + 37`**, após o hitstop. Entre `s` e `s + 36` o chefe já está na lista, com Vida 0, inerte e não atingível.
      - **Contrato pedido a `combate-nucleo.md` R14** (emenda Pactos, 2026-11-15): numa run de `pactos`, o chefe com `Vida ≤ 0` não sai da lista na varredura. Ele recebe o hitstop de abate de chefe (`36`) e o *impact frame*, mas o abate `+1` e o `cura_ao_abater` dele ficam para o `exorcizar`.
      - **Contrato pedido a `camaras-e-ondas.md`** (emenda Pactos, 2026-11-15): a fase `Subjugado` da câmara do chefe responde `em_combate = falso` (Combate R13.1) até o `camara_limpa`. Hoje as Câmaras não têm essa fase.
@@ -136,6 +137,358 @@
 **R12. Injeção.**
 - O módulo de Chefes recebe por injeção: `ChefesTuning`, o `EnemyDef` do chefe e do lacaio (`eco_perdido`), a consulta de Doutrina ativa da run, as chamadas do Combate (`ferir_jogador`, `ferir_maldicao`, `disparar_projetil`, `pedir_hitstop`), dos Telégrafos (`iniciar_telegrafo`, `cancelar_telegrafo`), das Câmaras (`camara_limpa`) e de `Vínculo e pactos` (`chefe_subjugado`).
 - **(emenda Pactos, 2026-11-15)** Troca: das Câmaras os Chefes recebem só a chamada `limpar_camara_chefe()` (não emitem `camara_limpa`, R9b); do Combate recebem também `resolver_subjugado(id, escolha)` e o evento `chefe_vencido(id, subjugado)`; da Economia, `creditar`.
+
+### Emenda Alpha — 9 chefes, 9 arenas (emenda Alpha, 2026-11-22)
+
+O Alpha tem 9 reinos, cada um com chefe próprio (proposta Alpha §9.3). Este bloco usa
+**ordem e id neutro** (`reino_N`, `chefe_reino_N`). Os nomes foram **aprovados pelo
+usuário em 2026-11-22** (`design/narrative/proposta-nomes-9-reinos.md` §1–§2; linhas de
+cânone [PROPOSTA] a registrar no repo Khaeros, tarefa 47):
+
+| Ordem | Reino | id do reino (emenda Alpha, 2026-11-24) | Chefe |
+|---|---|---|---|
+| 0 | Limiar da Beira | `limiar_da_beira` | **Soberano do Limiar** — título da **Anomalia Maior** do Limiar |
+| 1 | Floresta dos Sussurros | `floresta_dos_sussurros` | Devorador de Sussurros |
+| 2 | Veio Instável | `veio_instavel` | Guardião do Rito |
+| 3 | Fornalha Morta | `fornalha_morta` | Colosso de Cinza |
+| 4 | Margem Alagada (não é mar) | `margem_alagada` | Serpente da Maré Errante |
+| 5 | Escarpas Suspensas | `escarpas_suspensas` | Vigia das Escarpas |
+| 6 | Observatório Despedaçado | `observatorio_despedacado` | Credor da Fenda |
+| 7 | Fendas Cinzentas | `fendas_cinzentas` | Quebra-Grilhões |
+| 8 | Garganta da Beira | `garganta_da_beira` | Pesadelo da Garganta |
+
+**Ids dos reinos (emenda Alpha, 2026-11-24).** O id estável de cada reino é o slug da
+coluna acima (decisão 6 da revisão final). Neste bloco, `reino_N` é só abreviação da
+ordem N; o dado usa o slug. Os ids antigos do código migram na story-015. Os ids de
+chefe (`chefe_reino_N`) não mudam.
+
+Ranks em letra saem: criaturas usam **Patamar 1–4** (chefe = Patamar 4, "Chefe de
+Zona") e o reino mostra **Profundidade 1–9** (= `ordem + 1`). Os ids de padrão abaixo
+são os do código: o nome que o jogador vê sai de chave de tradução (Conteúdo R7-A), e
+os golpes com termos retirados (Coroa, Tirano, Vazio, Soberania etc.) ganham nome novo
+na tradução, sem mudar o id.
+
+**Fato do código (lido em 2026-11-22, só para descrever):**
+- `padroes_de_chefe.gd` tem 9 chefes × 3 fases × 3–4 golpes, escolhidos por **sorteio
+  ponderado sem repetir o último** (`:54-80`), não pelo ciclo da R4.
+- As formas são `cone`, `linha`, `anel`, `area` (`:21`); os tipos de execução são
+  `leque_proj`, `anel_proj`, `investida_linha`, `salto_area`, `pulso_sismico`,
+  `rajada_espiral`, `invocar_adds`, `onda_terreno` (`:22-31`).
+- Três fontes de fase discordam entre si: `catalogo_mapas_bosses.gd` usa
+  `limiar_fase2_frac = 0,50` (e `0,66`/`0,33` no `chefe_reino_8`, `:1442-1443`);
+  `teto_de_dano.gd` usa `0,70`/`0,40` e invulnerabilidade de 48 ticks (`:19-21`).
+- A Vida do chefe vem de `teto_de_dano.gd:28-37`: 5 800 a 14 800 (≈ 8,3× os 700 do
+  MVP), com postura de 18% e "Exposto" de 3,2 s × 1,5 (`:13`, `:22-24`).
+- `fragmentos` por chefe: 24 a 75 (`catalogo_campanha.gd:70,127,188,251`;
+  `arvore_dos_reinos.gd:81-198`).
+
+**R4-A. Um `BossPatternDef` próprio por chefe (tarefa 34).** Cada `chefe_reino_N` tem
+**exatamente 4** `BossPatternDef` próprios (CH1). O pool comum do código sai. O ciclo
+fixo `0 → 1 → 2 → 3 → 0` da R4 **continua** (não volta o sorteio do código): é
+determinístico, testável e ensina o chefe (P3). A variedade vem de 9 kits distintos e da
+variante de Fase 2 (R7-A).
+- Formas: o código mapeia para as dos Telégrafos — `cone → setor`, `linha →
+  retangulo`, `area → circulo`, `anel → anel`.
+- Dano de cada padrão: F7-A. Vida do chefe: F8-A.
+- Campos novos do `BossPatternDef` (formato no Conteúdo R1-A): `exec` (um dos 8 tipos
+  registrados acima), `dano_mult`, `proj_qtd`, `proj_vel_pxs`, `proj_raio_px`,
+  `variante_f2` (R7-A) e `interage_arena` (R13-A).
+- `chefe_reino_1` é **estático** (velocidade 0 no código): `EnemyDef.estatico = true`;
+  a R4 de distância não se aplica e todo padrão inicia com `timer ≤ 0`.
+- Pilar(es): Identidade, Profundidade — Evidência de conclusão: CH1 com 0 erros nos 9
+  chefes; teste gdUnit do ciclo 0→3 por chefe; captura dos 4 telégrafos de cada chefe.
+
+**R5-A. Os 36 padrões (dados de partida).** Padrões 0–2 = golpes da fase 1 do código;
+padrão 3 = a assinatura que o código só tem na fase 2. `P` = preparo, `R` = recarga
+(Fase 1), `proj` = quantidade de projéteis Fase 1 → Fase 2. Todos têm `P ≥ 0,56 s`
+(telégrafo ≥ 0,4 s e folga CH4 ≥ 8 passos). `chefe_reino_0` mantém os 4 padrões da R5
+sem mudança.
+
+| Chefe | # | id provisório | Forma | `exec` | `P` (s) | `R` (s) | `dano_mult` | `proj` F1→F2 |
+|---|---|---|---|---|---|---|---|---|
+| `chefe_reino_0` | 0–3 | `garra_veu_rasgado`, `irrupcao_limiar`, `pulso_soberania`, `convergencia_fenda` | R5 | R5 | R5 | R5 | 1,00 / 1,125 / 0,9375 / 0,875 (= 16/18/15/14 ÷ 16) | 0 / 0 / 12→12 / adds |
+| `chefe_reino_1` | 0 | `miragem_esporos` | circulo | onda_terreno | 0,78 | 1,25 | 0,95 | 4→6 |
+| | 1 | `chicote_agulhas` | retangulo | leque_proj | 0,60 | 1,10 | 1,10 | 3→5 |
+| | 2 | `aperto_devorador` | anel | pulso_sismico | 0,75 | 1,30 | 1,15 | 6→10 |
+| | 3 | `fissura_coroa` | setor | rajada_espiral | 0,90 | 1,60 | 1,30 | 8→12 |
+| `chefe_reino_2` (Guardião do Rito) | 0 | `sentenca_leque_triplo` | setor | leque_proj | 0,58 | 1,15 | 1,00 | 3→5 |
+| | 1 | `hexagrama_incompleto` | circulo | onda_terreno | 0,74 | 1,30 | 1,10 | 6→10 |
+| | 2 | `lanca_contrato` | retangulo | investida_linha | 0,60 | 1,10 | 1,15 | 2→6 |
+| | 3 | `espiral_veio_cru` | anel | rajada_espiral | 0,64 | 1,20 | 1,15 | 10→14 |
+| `chefe_reino_3` | 0 | `martelo_escoria` | setor | pulso_sismico | 0,78 | 1,25 | 1,15 | 3→5 |
+| | 1 | `onda_ignea` | anel | onda_terreno | 0,74 | 1,20 | 1,05 | 6→10 |
+| | 2 | `avanco_bigorna` | retangulo | investida_linha | 0,72 | 1,25 | 1,20 | 2→3 |
+| | 3 | `queda_meteoro` | circulo | salto_area | 0,88 | 1,45 | 1,30 | 8→12 |
+| `chefe_reino_4` | 0 | `investida_quebra_mare` | retangulo | investida_linha | 0,82 | 1,30 | 1,20 | 3→5 |
+| | 1 | `ruptura_pressao` | setor | leque_proj | 0,62 | 1,15 | 1,05 | 5→7 |
+| | 2 | `rugido_abissal` | anel | pulso_sismico | 0,72 | 1,25 | 1,10 | 8→12 |
+| | 3 | `vaga_mare_negra` | circulo | onda_terreno | 0,70 | 1,25 | 1,15 | 8→10 |
+| `chefe_reino_5` | 0 | `varredura_bracos_primarios` | setor | pulso_sismico | 0,70 | 1,20 | 1,10 | 4→6 |
+| | 1 | `sobrecarga_agarrao` | retangulo | investida_linha | 0,65 | 1,25 | 1,20 | 3→5 |
+| | 2 | `descida_titanica` | circulo | salto_area | 0,92 | 1,55 | 1,30 | 8→10 |
+| | 3 | `renascimento_coroa` | anel | anel_proj | 0,98 | 1,75 | 1,25 | 12→16 |
+| `chefe_reino_6` | 0 | `leque_cinco_juizos` | setor | leque_proj | 0,56 | 1,10 | 1,05 | 5→7 |
+| | 1 | `sexteto_orbital` | anel | anel_proj | 0,62 | 1,15 | 1,10 | 6→12 |
+| | 2 | `dobra_altar` | retangulo | investida_linha | 0,60 | 1,15 | 1,15 | 3→6 |
+| | 3 | `convocacao_ecos` | circulo | invocar_adds | 0,72 | 1,30 | 1,10 | adds (R8) |
+| `chefe_reino_7` | 0 | `rasgo_tirano` | setor | pulso_sismico | 0,65 | 1,15 | 1,15 | 4→6 |
+| | 1 | `investida_compressao` | retangulo | investida_linha | 0,80 | 1,40 | 1,30 | 3→5 |
+| | 2 | `pressao_soberana` | circulo | pulso_sismico | 0,78 | 1,35 | 1,20 | 6→10 |
+| | 3 | `frenesi_quebra_grilhoes` | anel | anel_proj | 0,82 | 1,40 | 1,30 | 12→14 |
+| `chefe_reino_8` | 0 | `tentaculos_vazio` | circulo | onda_terreno | 0,74 | 1,25 | 1,10 | 6→9 |
+| | 1 | `escavacao_abissal` | retangulo | investida_linha | 0,82 | 1,40 | 1,20 | 5→7 |
+| | 2 | `olhar_abismo` | anel | anel_proj | 1,10 | 1,50 | 1,25 | 10→14 |
+| | 3 | `chamado_fendas` | circulo | invocar_adds | 0,76 | 1,35 | 1,15 | adds (R8) |
+
+- Dimensões de telégrafo, velocidade e raio de projétil: os do código como partida
+  (`padroes_de_chefe.gd:150-387`), presos às faixas da CH7. `invocar_adds` usa as regras
+  da R5.4/R8 com o lacaio = 1º comum do reino (Conteúdo R1-A) e o teto
+  `max_lacaios_vivos`.
+- Os golpes da fase 3 do código não entram, salvo como variante de Fase 3 do
+  `chefe_reino_8` (R7-A).
+
+**R7-A. Fase 2 por chefe (tarefa 35).** O `limiar_furia_frac` global vira padrão; cada
+chefe pode trocar por **`limiares_fase`** no seu `EnemyDef` (lista de 1 ou 2 frações,
+estritamente decrescentes, cada uma em `0,35–0,70`).
+- Cada limiar cruzado dispara uma `TransicaoFase` igual à da R7 (30 passos,
+  invulnerável, pulso sem dano). A guarda "uma vez por luta" vale por limiar.
+- **Valores de partida:** `[0,50]` para `chefe_reino_0` a `chefe_reino_7`;
+  **`[0,66; 0,33]` para `chefe_reino_8`** (3 fases, o chefe final) — **[a confirmar]**.
+  O código tem `0,70`/`0,40` em `teto_de_dano.gd`: contrato para a programação usar um só
+  dado.
+- **Fase 2:** recargas `× fator_recarga_furia` (0,60) e andar `× mult_velocidade_furia`
+  (1,15), como na R7, **mais** a `variante_f2` de cada padrão. A `variante_f2` só pode
+  mexer em `proj_qtd` (coluna F1→F2), dimensões do telégrafo (até `+20%`) e `dano_mult`
+  (até `+0,10`). **Nunca encurta `preparo_s`** (P3; o código encurta de 0,04 a 0,08 s —
+  divergência, contrato para a programação). CH11 checa.
+- **Fase 3 (só com 2 limiares):** recargas `× fator_recarga_fase3` (0,50; faixa
+  0,40–0,85, CH2/CH7), mecânica de arena `× fator_intervalo_f2` de novo (R13-A).
+- A barra de chefe (HUD R11) ganha um entalhe por limiar; o pedido vai ao `hud.md`
+  (tarefa 38, outro agente).
+- Pilar(es): Sensação de jogo, Profundidade — Evidência de conclusão: AC-CH-30 e
+  AC-CH-31 passam; captura da transição de cada chefe; playtest sem queixa de "preparo
+  mais curto na Fase 2".
+
+**R13-A. Interação com a mecânica de arena (regra nova, tarefa 35).** A arena de cada
+reino vem do `ArenaDef` (Conteúdo R1-A) e pode ter mecânicas ambientais.
+1. **Relógio.** Uma mecânica periódica conta só com o chefe em `Aproximacao`,
+   `Preparo`, `Execucao` ou `Recuperacao`. Para em `Surgindo`, `TransicaoFase`,
+   `HitstopFinal` e `Subjugado`.
+2. **Sem dois telégrafos de fontes diferentes no mesmo disparo.** Se a vez de um
+   evento periódico chega com o chefe em `Preparo` ou `Execucao`, ele espera o chefe
+   entrar em `Recuperacao` (espera máxima: um padrão). Mecânicas contínuas (sensor,
+   beirada, correntes, zona de luz) não são eventos e valem sempre.
+3. **Telégrafo da mecânica:** `preparo ≥ preparo_min_mecanica_s` (0,60 s; nunca < 0,4 s).
+4. **Fase 2:** intervalo `× fator_intervalo_f2` do `ArenaDef` (0,75; faixa 0,60–1,00).
+5. **Um padrão de arena por chefe.** O `BossPatternDef` com `interage_arena` muda com a
+   mecânica (tabela abaixo). No máximo 1 por chefe, para o jogador aprender um vínculo
+   claro.
+6. **Ponto fraco em dados.** `EnemyDef.pontos_fracos`: lista de `{gatilho, efeito}`.
+   O único efeito no Alpha é **`exposto`**: o chefe para (sem preparo novo) por
+   `exposto_s` (1,5 s; faixa 1,0–3,2) e recebe dano `× mult_exposto` (1,25; faixa
+   1,00–1,50). Recarga `recarga_ponto_fraco_s` (12 s; faixa 8–20). Não ocorre em
+   `TransicaoFase`. Não é cambaleio: nasce da arena, não de golpe, e a armadura da R1
+   continua. A **postura** do código (18% da Vida) **não entra** — contradiz a R1
+   **[a confirmar]**.
+7. **Reino sem mecânica.** `limiar_da_beira` usa os 4 pilares da R2 como mecânica.
+   `veio_instavel`, `fornalha_morta` e `observatorio_despedacado` não têm mecânica no
+   código (ids, emenda Alpha, 2026-11-24): ela sai dos GDDs de reino (tarefa
+   49, A2). Até lá, aviso CH10.
+
+| Chefe | Mecânica (id do código; intervalo) | Padrão de arena | Ponto fraco (gatilho → `exposto`) |
+|---|---|---|---|
+| `chefe_reino_0` | pilares da R2 (sem mecânica no código) | 1 (avanço) | avanço bate num pilar **[a confirmar: acrescenta efeito ao AC-CH-06]** |
+| `chefe_reino_1` | `rastreamento_por_vibracao` (contínua); `pulso_esporos_periodico` (6,0 s) | 2: com o jogador fora das lajes, a mira trava na posição marcada pelo sensor; numa laje, trava na última posição vista | runa de vento dissipa um bolsão com o chefe em `Recuperacao` |
+| `chefe_reino_2` | a definir (GDD do reino) | a definir | a definir |
+| `chefe_reino_3` | a definir (GDD do reino) | a definir | a definir |
+| `chefe_reino_4` | `ciclo_mare_alta_tempestade` (~~10,0 s~~ **40,0 s**, emenda Alpha, 2026-11-24, casa com o GDD da Margem Alagada); `correnteza_agua_profunda` (7,0 s) | 0: na maré alta, o percurso do avanço cresce `+20%` | avanço bate num quebra-mar de farol |
+| `chefe_reino_5` | `ondas_sismicas_periodicas` (8,0 s); `knockback_letal_beirada` (contínua) | 0: o empurrão da varredura aponta para a beirada mais próxima | pouso da descida sobre plataforma rachada |
+| `chefe_reino_6` | a definir (GDD do reino) | a definir | a definir |
+| `chefe_reino_7` | `terreno_dificil_correntes` (contínua); `ressonancia_monolito_atordoamento` (5,0 s) | 1: o avanço não para nas correntes | avanço bate num monólito de contenção |
+| `chefe_reino_8` | `escavacao_solo_arenoso` (3,0 s); `tremor_tectonico_periodico` (9,0 s); `ressonancia_luz_sagrada_contencao` (contínua) | 1: o chefe não emerge dentro da zona de luz; emerge na borda dela | fim da escavação dentro da zona de luz |
+
+- **Beirada letal (`reino_5`) [a confirmar]:** cair não mata na hora. Causa
+  `dano_queda_frac` (0,25 da Vida máxima; faixa 0,10–0,35) e devolve o jogador ao último
+  chão seguro com 1,0 s de invulnerabilidade. Morte instantânea por empurrão trai a P3.
+- Intervalos: `intervalo_passos` do código ÷ 60 (`catalogo_mapas_bosses.gd:429-1755`).
+- "Luz Sagrada" vira **Luz Estável** (nomes aprovados §4.3); a regra não muda. A maré do
+  `reino_4` segue o pulso do Fluxo, não a lua: a mecânica fica igual.
+- Pilar(es): Identidade, Profundidade, Sensação de jogo — Evidência de conclusão:
+  AC-CH-32 a AC-CH-34 passam; captura de cada `exposto`; playtest em que ≥ 1 de 3
+  jogadores usa o ponto fraco sem tutorial.
+
+**R9-A. Chefes pactuáveis (tarefa 36) — ~~[a confirmar]~~ decidido: opção B (emenda Alpha,
+2026-11-24, decisão 3 do usuário).** São pactuáveis **só** `chefe_reino_0` (Soberano do
+Limiar, `limiar_da_beira`), `chefe_reino_2` (Guardião do Rito, `veio_instavel`) e
+`chefe_reino_5` (Vigia das Escarpas, `escarpas_suspensas`); os outros 6 têm
+`pactuavel = false`. As fichas Primordiais do Guardião e do Vigia ficam em Maldições
+(mesmo formato do catálogo, paridade ±5%). Campo novo
+`EnemyDef.pactuavel` (bool). A marca da R9b.1 passa a `subjugavel = (doutrina ==
+pactos) e pactuavel`. Chefe não pactuável numa run de Pactos segue o caminho `Morto`
+(crédito direto, sem escolha). Todo pactuável precisa de uma `CurseDef` Primordial com
+`chefe_origem_id` igual ao id dele (CH12, Maldições ML4).
+
+Opções avaliadas (registro; vale a B):
+- **A — só `chefe_reino_0`.** Nenhum kit aliado novo. Pactos sem escolha de ramo.
+- **B — `chefe_reino_0`, `chefe_reino_2` e `chefe_reino_5` (recomendada).** Um fixo e um
+  em cada par de ramos (`1|2` e `4|5`). A escolha de ramo passa a pesar para quem joga
+  Pactos (Profundidade, Rejogabilidade). Custo: 2 kits Primordiais novos (Guardião do
+  Rito e Vigia das Escarpas). O Guardião do Rito tem nome canônico; o kit dele diverge do
+  cânone e precisa de revisão antes de virar aliado.
+- **C — `chefe_reino_0`, `chefe_reino_3`, `chefe_reino_6`.** Nós obrigatórios: sempre
+  disponíveis, mas sem peso na escolha de ramo.
+- **D — os 9.** 8 kits novos; tamanho L, fora do Alpha.
+
+O chefe final (`chefe_reino_8`) fica não pactuável em todas: pactuar o último chefe não
+tem run seguinte no mesmo arco e o preço P2 seria pago tarde demais.
+Pilar(es): Profundidade, Rejogabilidade — Evidência de conclusão: CH12 com 0 erros;
+telemetria de escolha de ramo mostra diferença entre Pactos e as outras Doutrinas.
+
+**R11-A. Espólios em dados (tarefa 36).** `EnemyDef.espolios` é uma lista de
+`{tipo, valor}` com `tipo ∈ {fragmentos, registro}`.
+- `fragmentos`: o valor é `RegionDef.fragmentos_chefe` (dono: Economia F3-A). Não
+  repete o número aqui.
+- `registro`: uma entrada de descoberta (Bestiário/Grimório), gravada pelo Save
+  (tarefa 45). Chave de texto, sem efeito mecânico.
+- Os itens do código (núcleos e materiais, `catalogo_mapas_bosses.gd:239-256` e
+  equivalentes) **não têm sistema consumidor**. Viram `registro` até um GDD pedir um
+  material. Recompensa sem impacto é sintoma da lista de anti-superficialidade.
+- As `fraquezas` do código viram `pontos_fracos` (R13-A); as `imunidades`
+  (`empurrao`, `deslocamento_forcado`) só valem se o Modificadores R10 tiver a fonte —
+  hoje o chefe usa `fator_empurrao_chefe = 0,12`.
+- Pilar(es): Qualidade técnica, Identidade — Evidência de conclusão: nenhum espólio sem
+  consumidor no catálogo (CH12b); teste da gravação do registro.
+
+**F7-A. Dano dos padrões por reino (`boss_pattern_damage_by_realm`).**
+
+`dano_i = round(dano_ref_chefe × dano_mult_i × dmg_mult(r))` ;
+`dano_proj_i = round(dano_ref_chefe × fator_proj × dmg_mult(r))`
+
+| Símbolo | Tipo | Faixa | Descrição |
+|---|---|---|---|
+| `dano_ref_chefe` | int | 12–20 (padrão 16) | `ChefesTuning`; o dano do Padrão 0 do MVP |
+| `dano_mult_i` | float | 0,85–1,40 | `BossPatternDef` (R5-A) |
+| `fator_proj` | float | 0,60–0,90 (padrão 0,75) | `ChefesTuning`; 16 × 0,75 = 12, o projétil do MVP |
+| `dmg_mult(r)` | float | ~~1,00–2,15 (código)~~ 1,00–2,14 (Run F4-A, emenda Alpha, 2026-11-24) | `RegionDef.dmg_mult`, dono `run-e-regioes.md` F4-A (tarefa 22) |
+| `dano_i` | int | 14 (reino 0) a 43 (reino 8) | dano do golpe antes do Modificadores F3 |
+
+**Saída:** limitada pelas faixas. Mínimo `round(16 × 0,875 × 1,00) = 14` (MVP P3);
+~~máximo `round(16 × 1,30 × 2,15) = 45` se um padrão de 1,30 cair no reino 8; com a
+tabela R5-A, o máximo é `round(16 × 1,25 × 2,15) = 43` (`olhar_abismo`).~~
+máximo `round(16 × 1,30 × 2,14) = 42` se um padrão de 1,30 cair no `garganta_da_beira`;
+com a tabela R5-A, o máximo é `round(16 × 1,25 × 2,14) = round(42,80) = 43`
+(`olhar_abismo`) (emenda Alpha, 2026-11-24).
+**Exemplo:** ~~`investida_compressao` no `reino_7`: `round(16 × 1,30 × 1,92) = round(39,94)
+= 40`; projétil `round(16 × 0,75 × 1,92) = 23`.~~ `investida_compressao` no
+`fendas_cinzentas` (reino 7, `dmg_mult` 1,95 da Run F4-A): `round(16 × 1,30 × 1,95) =
+round(40,56) = 41`; projétil `round(16 × 0,75 × 1,95) = round(23,40) = 23` (emenda Alpha,
+2026-11-24).
+**Risco (CH9):** com 43 de dano, `g_morte ≥ 4` exige Vida ≥ `3 × 43 + 1 = 130`. A
+Ressonância tem 80 sem bênção. A curva de Vida do jogador por reino (bênçãos + Oficina)
+é **NOT ASSESSED**: não está em nenhum GDD. Por isso a CH9 usa `vida_jogador_ref_tier`
+(padrão `[80, 100, 130]` por tier, **[a confirmar]** no `/balance-check`).
+
+**F8-A. Vida do chefe por reino (`boss_hp_by_realm`).**
+
+`vida_chefe(r) = round(vida_base_chefe × vida_rel × hp_mult(r))` ;
+`Vida_furia_k = round(vida_chefe × limiares_fase[k])`
+
+| Símbolo | Tipo | Faixa | Descrição |
+|---|---|---|---|
+| `vida_base_chefe` | int | 500–900 (padrão 700) | `ChefesTuning`; a Vida do MVP |
+| `vida_rel` | float | 0,80–1,25 (padrão 1,00) | `EnemyDef`; identidade (ex.: chefe estático mais frágil) |
+| `hp_mult(r)` | float | ~~1,00–4,80 (código)~~ 1,00–4,84 (emenda Alpha, 2026-11-24) | `RegionDef.hp_mult`; **única fonte: Run F4-A** (`run-e-regioes.md`), não o código |
+| `vida_chefe` | int | ~~700–3 360~~ 700–3 388 com `vida_rel = 1` | Vida máxima; sem `depth_hp_bonus` (R1) |
+
+~~Com `vida_rel = 1` e os `hp_mult` do código: 700, 945, 1 155, 1 400, 1 680, 1 960,
+2 310, 2 730, 3 360. **Exemplo:** `reino_8`, `vida_rel = 1`: `round(700 × 4,80) = 3 360`;
+Fases em `round(3 360 × 0,66) = 2 218` e `round(3 360 × 0,33) = 1 109`.~~
+
+**(emenda Alpha, 2026-11-24, decisão 1 do usuário).** A Vida do chefe **escala com o
+reino** pela `hp_mult` da Run F4-A (1,00 / 1,35 / 1,58 / 2,00 / 2,40 / 2,81 / 3,28 /
+4,03 / 4,84). Com `vida_rel = 1`:
+
+| Ordem | id do reino | `hp_mult` (F4-A) | `vida_chefe` |
+|---|---|---|---|
+| 0 | `limiar_da_beira` | 1,00 | 700 |
+| 1 | `floresta_dos_sussurros` | 1,35 | 945 |
+| 2 | `veio_instavel` | 1,58 | 1 106 |
+| 3 | `fornalha_morta` | 2,00 | 1 400 |
+| 4 | `margem_alagada` | 2,40 | 1 680 |
+| 5 | `escarpas_suspensas` | 2,81 | 1 967 |
+| 6 | `observatorio_despedacado` | 3,28 | 2 296 |
+| 7 | `fendas_cinzentas` | 4,03 | 2 821 |
+| 8 | `garganta_da_beira` | 4,84 | 3 388 |
+
+Um `vida_rel ≠ 1` no `EnemyDef` muda o valor do reino (ex.: Fornalha com 1,15 →
+`round(700 × 1,15 × 2,00) = 1 610`). **Exemplo:** `garganta_da_beira`, `vida_rel = 1`:
+`round(700 × 4,84) = 3 388`; fases em `round(3 388 × 0,66) = round(2 236,08) = 2 236` e
+`round(3 388 × 0,33) = round(1 118,04) = 1 118`.
+**Saída:** mínimo `round(500 × 0,80 × 1,00) = 400`; máximo ~~`round(900 × 1,25 × 4,80) =
+5 400`~~ `round(900 × 1,25 × 4,84) = round(5 445) = 5 445`. A meta de duração da luta (o código mira 60–90 s no reino 0 e 150–210 s no
+final, `teto_de_dano.gd:73-74`) é **NOT ASSESSED**: falta a curva de DPS do jogador por
+reino. A Vida do código (5 800–14 800) diverge ≈ 8×: decisão no `/balance-check`, depois
+contrato para a programação.
+
+**Validação nova (emenda Alpha, 2026-11-22).** ~~CH1: chefe ativo de região sem
+exatamente 4 padrões ou com forma fora de `{setor, retangulo, anel, circulo}`~~ → **CH1
+(erro):** cada `RegionDef.chefe` dos 9 reinos com exatamente 4 `BossPatternDef`, forma
+em `{setor, retangulo, anel, circulo}` e `exec` registrado.
+
+| Código | Nível | Condição | O que protege |
+|---|---|---|---|
+| **CH9** | aviso | algum `dano_i` (F7-A) com `ceil(vida_jogador_ref_tier / dano_i) < 4` | sobrevivência mínima por tier (F5) |
+| **CH10** | aviso / erro | aviso: `ArenaDef` de reino ≠ 0 sem mecânica; erro: `pontos_fracos` ou `interage_arena` apontando para mecânica que o `ArenaDef` não tem, ou mais de 1 padrão com `interage_arena` | R13-A |
+| **CH11** | erro | `limiares_fase` com 0 ou > 2 itens, fora de `0,35–0,70` ou não decrescente; `variante_f2` que muda `preparo_s` ou passa dos tetos da R7-A | R7-A |
+| **CH12** | erro | `pactuavel = true` sem `CurseDef` Primordial com `chefe_origem_id` igual; `pactuavel = true` no chefe final | R9-A |
+| **CH12b** | aviso | espólio de tipo fora de `{fragmentos, registro}` | R11-A |
+
+**Edge cases (emenda Alpha).**
+- **Ponto fraco durante `Execucao`:** o `exposto` começa no fim da execução, nunca a
+  corta. Se cair em `TransicaoFase`, é descartado (não fica na fila).
+- **Evento de arena adiado e chefe zerado:** em `HitstopFinal` a fila de eventos é
+  limpa; nenhum evento dispara depois da queda.
+- **Dois limiares num só golpe (`chefe_reino_8`, de > 66% para ≤ 33%):** roda uma
+  `TransicaoFase` e entra direto na Fase 3; a Fase 2 é pulada, como o "direto para ≤ 0"
+  da F4.
+- **Chefe não pactuável com Pactos:** sem `Subjugado`; o crédito sai em `s + 37` como
+  em Lâmina.
+
+**Critérios novos (emenda Alpha, 2026-11-22).**
+- **AC-CH-28 (R4-A, CH1):** **GIVEN** o catálogo de fábrica, **WHEN** a validação roda,
+  **THEN** os 9 chefes têm 4 padrões cada, 0 erros CH1, e nenhum id de padrão se repete
+  entre chefes.
+- **AC-CH-29 (R4-A):** **GIVEN** qualquer `chefe_reino_N` em luta, **WHEN** completa 8
+  padrões na Fase 1, **THEN** a sequência é `0,1,2,3,0,1,2,3`, sem consumir o fluxo `ia`.
+- **AC-CH-30 (R7-A):** **GIVEN** `chefe_reino_8` com ~~3 360~~ **3 388** de Vida (F8-A,
+  emenda Alpha, 2026-11-24), **WHEN** cai a ~~2 218~~ **2 236** e depois a ~~1 109~~
+  **1 118**, **THEN** roda 2 `TransicaoFase` de 30 passos; na Fase 3 as
+  recargas são `× 0,50` e os `preparo_s` não mudam.
+- **AC-CH-31 (R7-A, CH11):** **GIVEN** uma `variante_f2` com `preparo_s` menor,
+  **WHEN** carrega, **THEN** sai erro CH11.
+- **AC-CH-32 (R13-A.2):** **GIVEN** `chefe_reino_4` em `Preparo` quando vence a
+  correnteza, **WHEN** o chefe entra em `Recuperacao`, **THEN** a correnteza dispara
+  nesse passo, não antes.
+- **AC-CH-33 (R13-A.6):** **GIVEN** `chefe_reino_7` em avanço, **WHEN** bate num
+  monólito, **THEN** fica `exposto` por 90 passos, recebe dano `× 1,25` e não tem novo
+  `exposto` por 720 passos.
+- **AC-CH-34 (R13-A, beirada):** **GIVEN** o jogador com 100 de Vida máxima empurrado
+  para a beirada do `reino_5` (`escarpas_suspensas`), **WHEN** cai, **THEN** perde 25 de Vida, volta ao último
+  chão seguro e fica 60 passos invulnerável.
+- **AC-CH-35 (R9-A):** **GIVEN** uma run de Pactos, **WHEN** zera um chefe com
+  `pactuavel = false`, **THEN** não há `Subjugado` e o crédito sai em `s + 37`.
+- **AC-CH-36 (F7-A, F8-A):** **GIVEN** `dano_ref_chefe = 16` e os `RegionDef` de
+  fábrica, **WHEN** a impressão do catálogo roda, **THEN** `investida_compressao` no
+  ~~`reino_7` dá 40 de dano e `chefe_reino_8` tem 3 360 de Vida~~ `fendas_cinzentas` dá
+  **41** de dano (projétil 23) e `chefe_reino_8` (`garganta_da_beira`) tem **3 388** de
+  Vida; os 9 `vida_chefe` batem com a tabela da F8-A (700 a 3 388) (emenda Alpha,
+  2026-11-24).
+
+**Dependências novas (emenda Alpha).** Conteúdo (`ArenaDef`, campos novos, CH9–CH12b);
+Run e regiões (`hp_mult`, `dmg_mult`, grafo); Economia (`fragmentos_chefe` por reino,
+F3-A); Maldições (Primordiais dos pactuáveis, R25-A de lá); HUD (entalhe por limiar,
+tarefa 38); Câmera (zoom da arena, `cena-3-4-e-camera.md` R13-A); Pipeline visual
+(paleta do reino).
 
 ### States and Transitions
 
@@ -325,7 +678,8 @@ The boss_damage_intake_and_survival formula is defined as:
 | Arma (`vida_max`) | Contra Padrão 1 (`dano = 18`, máx.) | Contra Padrão 0 (`dano = 16`, ref. Armas F4) | Contra Projétil radial (`dano = 12`) | `t_min_morrer_s` (no pior caso, `dano = 18`) |
 |---|---|---|---|---|
 | **Lâmina do Juramento** (`100`) | `ceil(100/18) =` **6 golpes** | **7 golpes** | **9 golpes** | `5 × 40 = 200` passos (**3,33 s**) |
-| **Besta do Vínculo — Pactos** (`90`) | `ceil(90/18) =` **5 golpes** | **6 golpes** | **8 golpes** | `4 × 40 = 160` passos (**2,67 s**) |
+| ~~**Besta do Vínculo — Pactos** (`90`)~~ | ~~`ceil(90/18) =` **5 golpes**~~ | ~~**6 golpes**~~ | ~~**8 golpes**~~ | ~~`4 × 40 = 160` passos (**2,67 s**)~~ |
+| **Laço dos Pactos — Pactos** (`95`, Armas R2c; emenda Alpha, 2026-11-24) | `ceil(95/18) =` **6 golpes** | `ceil(95/16) =` **6 golpes** | `ceil(95/12) =` **8 golpes** | `5 × 40 = 200` passos (**3,33 s**) |
 | **Foco Ressonante** (`80`) | `ceil(80/18) =` **5 golpes** | **5 golpes** | **7 golpes** | `4 × 40 = 160` passos (**2,67 s**) |
 
 ---
@@ -358,7 +712,7 @@ Quando `Vida_chefe ≤ 0` no passo vivo `s`:
 
 **Example (60 Hz):**
 - **Com Lâmina ou Ressonância:** o último golpe zera a Vida do chefe no passo `s = 640`. Os `2` *Ecos Perdidos* invocados somem no passo `640`, o mundo congela dos passos `641` a `676` (`36` passos de hitstop), e no passo vivo `677` o jogador recebe `+6` Fragmentos (`creditar(chefe, 6)`) e sai `camara_limpa(4, chefe)`.
-- **Com Besta do Vínculo (`pactos`):** no passo `677` (após os `36` passos de hitstop), o chefe entra em `Subjugado` com `Vida = 0` e abre a escolha. Se o jogador escolher **Pactuar**, recebe `0` Fragmentos do chefe, registra o pacto/vínculo com `soberano_do_limiar` e a câmara emite `camara_limpa(4, chefe)`.
+- **Com ~~Besta do Vínculo~~ Laço dos Pactos (`pactos`; emenda Alpha, 2026-11-24):** no passo `677` (após os `36` passos de hitstop), o chefe entra em `Subjugado` com `Vida = 0` e abre a escolha. Se o jogador escolher **Pactuar**, recebe `0` Fragmentos do chefe, registra o pacto/vínculo com `soberano_do_limiar` e a câmara emite `camara_limpa(4, chefe)`.
 
 #### F6 com Fragmentos de portas e emissora única (emenda Pactos, 2026-11-15)
 
@@ -383,6 +737,8 @@ Fragmentos de portas** por run.
 | **Exorcizar** ou Lâmina / Ressonância | `15` | `10` | `6` | **`31`** (antes `28`) |
 
 O preço P2 do pacto continua `6` Fragmentos (`19,4%` do máximo de `31`).
+
+> **(emenda Alpha, 2026-11-22)** ~~`RegionDef.fragmentos_chefe = 6`~~ no Alpha de 9 reinos: os valores por reino saem da F3-A da Economia (`economia-de-fragmentos.md`): `2` no chefe pactuável e no chefe final, `1` nos demais. O preço do pacto passa a `2` por chefe pactuado, até `6` numa run com os 3 pactuáveis (≈ 20% de uma run de 30, o mesmo peso de antes). As contas `25`/`31` acima valem só para uma run só no Limiar (MVP), mantidas como registro.
 
 ---
 
@@ -446,7 +802,7 @@ Somam-se às checagens V1–V11 do Conteúdo orientado a dados (R9). O prefixo n
 - **Se a posição lateral `(x_chefe ± 135, y_chefe)` de um lacaio invocado no Padrão 3 cair dentro de um dos 4 pilares ou fora da margem da parede (R5.4, F3):** `ajustar_obstaculos_e_parede` empurra o ponto de nascimento radialmente para fora do pilar (`r_pilar + r_eco + 12 = 51 + 24 + 12 = 87 px`) e o prende ao retângulo `[135, 1785] × [135, 945]`, garantindo que o *Eco Perdido* nunca nasça preso.
 - **Se o jogador ou a Maldição estiver em esquiva, investida ou `Saltando` (Chamado do Pacto) no passo do disparo do Padrão 3 (*Convergência*, R5.4) ou no 1º passo de `TransicaoFase` (R7):** a invulnerabilidade/salto ignora tanto o puxão de `75 px` (e os `14` de dano) quanto o pulso repulsor de `120 px`.
 - **Se o jogador morrer no mesmo passo vivo em que o chefe chega a `Vida ≤ 0` (Combate R16, Run R5):** a morte do jogador tem precedência; a run encerra em `morte` e nem `chefe_subjugado` nem `camara_limpa` são emitidos.
-- **Se o jogador já tiver pactuado o *Soberano do Limiar* numa run anterior e o enfrentar novamente com a Besta do Vínculo (`R9`, `maldicoes.md` R16):** na câmara do chefe ele enfrenta a forma de chefe normalmente (mesmo que traga a forma aliada na sua dupla); ao deixá-lo `Subjugado`, escolher `pactuar` avança o vínculo da espécie em `Vínculo e pactos` (`22d`), ou o jogador pode escolher `exorcizar` para receber os `+6` Fragmentos.
+- **Se o jogador já tiver pactuado o *Soberano do Limiar* numa run anterior e o enfrentar novamente com ~~a Besta do Vínculo~~ o Laço dos Pactos (emenda Alpha, 2026-11-24) (`R9`, `maldicoes.md` R16):** na câmara do chefe ele enfrenta a forma de chefe normalmente (mesmo que traga a forma aliada na sua dupla); ao deixá-lo `Subjugado`, escolher `pactuar` avança o vínculo da espécie em `Vínculo e pactos` (`22d`), ou o jogador pode escolher `exorcizar` para receber os `+6` Fragmentos.
 
 ## Dependencies
 
@@ -524,7 +880,7 @@ Somam-se às checagens V1–V11 do Conteúdo orientado a dados (R9). O prefixo n
 - **AC-CH-14 (Edge Case — Dano letal direto de `> 350` para `≤ 0`):** **GIVEN** o chefe na Fase 1 com `Vida = 355` (em build/teste de alto dano), **WHEN** sofre um único golpe de `400` de dano (`Vida ≤ 0`), **THEN** ele **não** entra em `TransicaoFase` e vai direto para `HitstopFinal`.
 - **AC-CH-15 (R8, R9, F6 — Limpeza imediata de lacaios e projéteis ao zerar a Vida):** **GIVEN** uma run de `lamina`, o chefe com `Vida = 10`, `2` *Ecos Perdidos* invocados vivos (`invocado_pelo_chefe = true`), `6` projéteis inimigos em voo, contagem de abates `= 20` e o jogador com `Vida = 60/100` e bênção `cura_ao_abater = 4`, **WHEN** o jogador aplica `14` de dano no chefe no passo `s`, **THEN** no próprio passo `s` os `2` lacaios e os `6` projéteis são removidos, o jogador termina o passo com `Vida = 64/100` (só o `+4` do chefe), a contagem de abates fica `21` e os `36` passos seguintes ficam congelados (`hitstop_abate_chefe_s`). Na mesma cena com `pactos`, o jogador termina o passo `s` com `Vida = 60/100` e abates `= 20`, e só recebe `+4` e abate `21` no passo em que escolher `exorcizar` (R9).
 - **AC-CH-16 (R9, F6 — Desfecho direto com Lâmina ou Ressonância):** **GIVEN** o jogador equipado com `lamina` (ou `ressonancia`) zerando a Vida do chefe, **WHEN** terminam os `36` passos de hitstop, **THEN** o chefe entra em `Morto`, a Economia credita `+6` Fragmentos (`creditar(chefe, 6)`) e sai `camara_limpa(4, chefe)` no mesmo passo vivo.
-- **AC-CH-17 (R9, F6 — Desfecho `Subjugado` em Pactos: escolha `pactuar`):** **GIVEN** o jogador equipado com `pactos` (`Besta do Vínculo`) zerando a Vida do chefe, **WHEN** terminam os `36` passos de hitstop e o jogador escolhe `pactuar` em `Vínculo e pactos`, **THEN** o chefe entra primeiro em `Subjugado` emitindo `chefe_subjugado("soberano_do_limiar")` e, após `pactuar`, `0` Fragmentos de chefe são creditados, o pacto/vínculo com `soberano_do_limiar` é registrado e sai `camara_limpa(4, chefe)`.
+- **AC-CH-17 (R9, F6 — Desfecho `Subjugado` em Pactos: escolha `pactuar`):** **GIVEN** o jogador equipado com `pactos` (~~`Besta do Vínculo`~~ `Laço dos Pactos`, emenda Alpha, 2026-11-24) zerando a Vida do chefe, **WHEN** terminam os `36` passos de hitstop e o jogador escolhe `pactuar` em `Vínculo e pactos`, **THEN** o chefe entra primeiro em `Subjugado` emitindo `chefe_subjugado("soberano_do_limiar")` e, após `pactuar`, `0` Fragmentos de chefe são creditados, o pacto/vínculo com `soberano_do_limiar` é registrado e sai `camara_limpa(4, chefe)`.
 - **AC-CH-18 (R9, F6 — Desfecho `Subjugado` em Pactos: escolha `exorcizar`):** **GIVEN** o chefe em `Subjugado` numa run de `pactos`, **WHEN** o jogador escolhe `exorcizar`, **THEN** a Economia credita `+6` Fragmentos (`creditar(chefe, 6)`) e sai `camara_limpa(4, chefe)`.
 - **AC-CH-19 (Edge Case — Morte simultânea do jogador e do chefe):** **GIVEN** o jogador com `Vida = 5` e o chefe com `Vida = 8`, **WHEN** no mesmo passo vivo um golpe do jogador zera o chefe e um projétil/golpe inimigo zera o jogador (sem recusa de morte), **THEN** vence `jogador_morreu` (Run R5 / Combate R16) e a run encerra em `morte`.
 - **AC-CH-20 (R10 — Barra de Chefe no HUD):** **GIVEN** o chefe ativo na câmara com `Vida = 700/700`, **WHEN** sofre dano até `340/700`, **THEN** o HUD exibe a barra de chefe no topo central (`960 × 14 px`, sem fio sob os pés do chefe), atualiza a Vida no mesmo passo e aciona o estado visual de Fúria no entalhe de `50%`.
@@ -544,5 +900,6 @@ Somam-se às checagens V1–V11 do Conteúdo orientado a dados (R9). O prefixo n
 
 1. **OQ1 — Interação para abrir a escolha em `Subjugado` (para o GDD `22d` de Vínculo e pactos):** ao terminar os `36` passos de hitstop em Pactos, a tela/escolha `Pactuar vs. Exorcizar` abre automaticamente ou exige que o jogador caminhe até o chefe ajoelhado e aperte `Interagir`?
 2. **OQ2 — Emendas formais nos GDDs aprovados (`IA`, `Telégrafos`, `Câmaras`, `Conteúdo`, `HUD`):** tirar a marca `"reservado / fatia vertical"` do comportamento `chefe`, do tipo de sala `chefe` e da Barra de Chefe quando fecharmos a batelada `22a–22f`. Somam-se os contratos da emenda Pactos (2026-11-15): **Combate R14** (lacaios invocados sem abate nem `ao_abater`; chefe de Pactos fica na lista em `Subjugado`), **Câmaras** (fase `Subjugado` com `em_combate = falso`; respondido em Câmaras R8-P/R18-P, e o pedido de volta — `limpar_camara_chefe()` e Câmaras como única emissora — está na R9b) e **Telégrafos R7** (nova causa de cancelamento: entrada do chefe em `TransicaoFase`, o telégrafo some como no "Cancelado" e não dispara).
-3. **OQ3 — *Anomalia Maior* na Fatia Vertical:** na Fatia Vertical (quando o Limiar tiver os 2 chefes possíveis ou o *Soberano do Limiar* passar a encontro especial de chefe), sortear qual chefe fecha o Limiar pelo fluxo de estrutura do RNG ou alternar conforme a Doutrina?
+3. ~~**OQ3 — *Anomalia Maior* na Fatia Vertical:** na Fatia Vertical (quando o Limiar tiver os 2 chefes possíveis ou o *Soberano do Limiar* passar a encontro especial de chefe), sortear qual chefe fecha o Limiar pelo fluxo de estrutura do RNG ou alternar conforme a Doutrina?~~ **Fechada (emenda Alpha, 2026-11-24):** não há sorteio. *Anomalia Maior* é o título do *Soberano do Limiar* (`chefe_reino_0`), único chefe do `limiar_da_beira`. O *Guardião do Rito* é o `chefe_reino_2` (`veio_instavel`). O id `anomalia_maior` é um encontro do Veio, não um chefe.
 4. **OQ4 — Linha de cânone do *Soberano do Limiar*:** incluir junto à OQ5 de `maldicoes.md` o registro do nome canônico `"Soberano do Limiar"` em `assets/data/canon/` como a Maldição Primordial do Limiar da Beira.
+5. **OQ5 — Padrão 3 do Guardião do Rito (para o diretor criativo; emenda Alpha, 2026-11-24, decisão 14):** trocar o padrão 3 do `chefe_reino_2` (`espiral_veio_cru`, R5-A) pelo canônico **Rugido de Colapso**? Pesa também na ficha Primordial dele (R9-A), que espelha o kit hostil. Até a resposta, vale a R5-A.

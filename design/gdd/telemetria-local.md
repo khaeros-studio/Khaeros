@@ -1,8 +1,8 @@
 # Telemetria local
 
-> **Status**: Approved
-> **Author**: usuário + Claude (design-system, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos)
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-22)
+> **Author**: usuário + Claude (design-system, modo Lean; emenda Pactos aprovada pelo usuário em 2026-11-16; emenda Alpha: level-designer, 2026-11-22)
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: ids dos reinos = slugs nos campos gravados e nas fixtures dos AC-TL-41 a 44 (decisão 6)); 2026-11-22 (emenda Alpha, tarefa 44: linhas `reino` e `ramo`, campos de reino e sala em `camara` e `porta`, resumo de 15 campos, `schema` 3, F3-A do tamanho de uma run na árvore); 2026-11-18 (consolidação de decisões aprovadas em 2026-11-16); 2026-11-15 (emenda Pactos)
 > **Last Verified**: 2026-11-11
 > **Implements Pillar**: P2 *A Beira cobra* (dado para calibrar o preço); P4
 
@@ -167,6 +167,29 @@ Regras de ordem e de `run`:
 O nome dos sinais que o Vínculo emite para cada linha é do Vínculo (V45); a
 Telemetria só os escuta (R1).
 
+**R4-A. Escolha de ramo e de reino (emenda Alpha, 2026-11-22).** Pedido de
+`run-e-regioes.md` R7-A, R10-A e de `portas-e-recompensas.md` R6-A (tarefa 44).
+Acrescenta à R4 e à R4-P. O `schema` passa a **3**.
+
+> **Pilar(es): Rejogabilidade, Profundidade — Evidência de conclusão:** AC-TL-41 a
+> AC-TL-45 verdes; o `/balance-check` lê de um arquivo de playtest a taxa de escolha de
+> cada ramo, a renda por run (alvo 22–30, Run F2-A) e a duração por tipo de sala
+> (Câmaras F5-A).
+
+| `t` | Quando | Campos (além dos comuns) | Fonte |
+|---|---|---|---|
+| `reino` (novo) | `reino_entrou` (inclusive o reino_0, logo depois de `run_iniciada`) | `reino` (id), `ordem`, `d`, `tier`, `ramo` (`seguro`, `arriscado` ou `unico`), `descoberto_antes` (bool: já estava em `reinos_vistos` do perfil) | Run, Save |
+| `ramo` (novo) | `ramo_escolhido` | `de` (id), `para` (id), `opcoes` (ids dos portais, esquerda → direita), `recompensas` (tipo mostrado em cada portal, mesma ordem) | Run, Portas |
+| `camara` (ampliado) | como antes | + `reino` (id), `indice_sala` (0–6), `camada` (0–4), `modelo` (id do `RoomModelDef`); `tipo` aceita os 7 tipos (Câmaras R1-A); `indice` passa a ser o nº da sala na run (0–34) | Run, Câmaras |
+| `porta` (ampliado) | porta escolhida | + `reino`, `indice_sala` (da sala limpa), `destino_modelo`; `opcoes` vira lista de `{modelo, recompensa}` (recompensa `null` em pacífica e chefe) | Portas |
+| `altar` (novo) | resposta ao altar | `reino`, `aceitou` (bool), `custo_vida` (inteiro) | Portas (R14-A) |
+| `run_encerrada` (ampliado) | como antes | resumo de **15 campos** (Run R7-A): + `reinos`, `ramos`, `reino_final`; `caminho` inclui ramos e salas (RNG R7-A) | Run |
+
+Ordem: `reino` sai antes da 1ª `camara` do reino; `ramo` sai antes do `reino` que ele
+abre. Não há linha por reino concluído: o resumo já traz `salas_limpas` e
+`desfecho_chefe` de cada um. Um leitor de `schema` 2 ignora os tipos novos (R10: linha
+desconhecida não quebra a leitura).
+
 ### States and Transitions
 
 | Estado | Entra quando | Sai para |
@@ -254,6 +277,23 @@ passo. No teto de `orcamento_linha_ms` (1 ms) isso daria 5 ms > `orcamento_passo
 por linha deve ficar bem abaixo do teto (OQ 3). **[a confirmar]** Se a medição der
 `TL2` nesse passo, a saída é subir `orcamento_passo_ms` para 5,0 (dentro da faixa
 1,0–8,0), não cortar linhas.
+
+**F3-A. Tamanho de uma run vencedora na árvore (emenda Alpha, 2026-11-22).**
+
+`linhas = 1 run_iniciada + 7 reino + 6 ramo + 35 camara + n_portas + n_ofertas + n_bencaos + n_altar + 1 run_encerrada` (+ linhas de Pactos da F3-P)
+
+| Variável | Tipo | Faixa | Descrição |
+|---|---|---|---|
+| `n_portas` | int | 28 | 4 portas por reino (camadas 0–3) × 7; a do chefe é o `ramo` |
+| `n_ofertas`, `n_bencaos` | int | 8–22 cada | Portas F3-A (bênçãos por run, com altar) |
+| `n_altar` | int | 0–7 | um por reino no caminho do altar |
+| `run_encerrada` | — | ~2 500 B | resumo com `reinos` (7 itens) e `caminho` maior |
+
+Caso máximo: `1 + 7 + 6 + 35 + 28 + 22 + 22 + 7 + 1` = **129** linhas;
+`127 × 300 + 900 + 2 500` ≈ **41 500 B**; `2 097 152 / 41 500` ≈ **50 runs** por sessão
+(uma run leva 20–35 min: 50 runs passam de 16 h de jogo). O limite de 2 MiB continua só
+protegendo. **Pior passo** sem mudança (F4, F4-P): a morte num chefe intermediário grava
+as mesmas linhas da morte no Limiar.
 
 **F5. Retenção.** Ao iniciar a sessão: `apagar = max(0, existentes − (max_sessoes − 1))`, as mais
 antigas primeiro (pelo nome, que ordena por data UTC). Ex.: 20 existentes e `max_sessoes` 20 →
@@ -441,6 +481,35 @@ Tipos: [L] lógica (unitário, escritor de arquivo e relógio falsos), [I] integ
   chefe": o número de linhas da run é o da F3-P com o `n_portas` da emenda de Portas,
   na ordem esperada, e o arquivo fica abaixo de 12 KB para essa run.
 
+**(emenda Alpha, 2026-11-22)**
+
+- **AC-TL-41 [L] R4-A — `reino`.** Uma run que entra nos reinos 0, 2 e 3 grava 3 linhas
+  `reino` com `ordem` 0, 2, 3, `ramo` `unico`, `arriscado`, `unico`, cada uma antes da 1ª
+  `camara` do reino; com `reinos_vistos` = [~~`limiar`~~ `limiar_da_beira`], `descoberto_antes` é verdadeiro só
+  na 1ª.
+- **AC-TL-42 [L] R4-A — `ramo`.** Escolher o reino_2 no fim do reino_0 grava `ramo` com
+  `de` ~~`limiar`~~ `limiar_da_beira`, `para` `veio_instavel`, `opcoes`
+  [~~`reino_1`~~ `floresta_dos_sussurros`, `veio_instavel`] e as 2
+  recompensas mostradas, antes da linha `reino` do reino_2.
+- **AC-TL-43 [L] R4-A — `camara` e `porta`.** A sala 3 do reino_3 grava `camara` com
+  `reino` ~~`reino_3`~~ `fornalha_morta`, `indice_sala` 3, `camada` 2, `modelo` `combate_denso`; a porta
+  escolhida depois da sala 1 traz `opcoes` com 2 itens e recompensa `null` no altar.
+- **AC-TL-44 [L] R4-A — resumo.** `run_encerrada` de uma vitória traz 15 campos, `reinos`
+  com 7 itens e `reino_final` ~~`reino_8`~~ `garganta_da_beira`; o `schema` da `sessao_iniciada` é 3.
+
+**(emenda Alpha, 2026-11-24, revisão final, decisão 6)** O campo `reino` (e `de`, `para`,
+`opcoes`, `reinos`, `reino_final`) grava o **slug** da `RegionDef` (Conteúdo R2-A:
+`limiar_da_beira`, `floresta_dos_sussurros`, `veio_instavel`, `fornalha_morta`,
+`margem_alagada`, `escarpas_suspensas`, `observatorio_despedacado`, `fendas_cinzentas`,
+`garganta_da_beira`). `reino_N` neste GDD é apelido de design, nunca valor gravado.
+As fixtures de teste (FT-A e as dos AC-TL-41 a 45) usam os slugs; sessões antigas com
+ids do código não são migradas (a telemetria é local e descartável), e o leitor de
+análise mapeia `id_antigo → id` pela tabela da story-015. O `schema` continua 3 (só
+mudam valores). Pilar(es): Qualidade técnica — Evidência de conclusão: AC-TL-41 a 44
+verdes com os slugs; nenhum `reino_N` nem id antigo em sessão nova.
+- **AC-TL-45 [I] F3-A — run completa.** Uma run vencedora na fixture "todas as portas
+  dão bênção, sem altar" grava o número de linhas da F3-A, na ordem, abaixo de 45 KB.
+
 ## Open Questions
 
 | # | Pergunta | Dono | Resolver até |
@@ -453,4 +522,5 @@ Tipos: [L] lógica (unitário, escritor de arquivo e relógio falsos), [I] integ
 | 6 | Conteúdo: `TelemetriaTuning` (5 campos) e avisos `TL1`–`TL3` como códigos V* | Conteúdo | próxima edição |
 | 8 | **(emenda Pactos)** Portas: a porta depois do índice 5 para o chefe existe? Fixa `n_portas` da F3-P (5 ou 6) | Portas e recompensas | próxima edição de Portas |
 | 9 | **(emenda Pactos)** Vínculo: nomes dos sinais que alimentam `encontro_pacto`, `pacto` e `vinculo_fim_run` (a V45 dá os nomes das linhas e os campos); quando o `encontro_pacto` sai numa morte com o encontro em aberto | Vínculo e pactos | antes das epics de Pactos |
+| 10 | **(emenda Alpha)** A ferramenta de `tools/` (OQ 4) precisa ler `schema` 3: taxa de escolha por ramo, renda por run contra 22–30, duração por tipo de sala | tools-programmer | primeiro playtest do A1 |
 | 7 | **Edições pendentes:** Combate (`atacante_tipo` e `ataque_id` no `jogador_atingido` e a causa no `jogador_morreu`), Portas (evento de porta escolhida com `tipo` e `opcoes`), Run (sinais "câmara entrou" e passo vivo; `run_iniciada`/`run_encerrada` com resumo e caminho; Run OQ 7 resolvida), Bênçãos (eventos), Câmaras (OQ 10), IA (OQ 10), RNG (Interactions) | donos de cada GDD | `/review-all-gdds` |

@@ -1,8 +1,8 @@
 # Vínculo e pactos
 
-> **Status**: Approved
+> **Status**: Approved (emenda Alpha aprovada pelo usuário em 2026-11-23: Laço dos Pactos)
 > **Author**: game-designer (lote Pactos, 2026-11-15; aprovado pelo usuário em 2026-11-16)
-> **Last Updated**: 2026-11-18
+> **Last Updated**: 2026-11-24 (emenda Alpha, revisão final: V6-A encontro em câmara de combate comum do reino 0 no grafo novo (decisão 2); V18-A três chefes pactuáveis, reinos 0, 2 e 5, com Primordiais (decisão 3); ids-slug dos reinos (decisão 6); AC-VP-28 e 29); 2026-11-24 (emenda Alpha: Laço dos Pactos no lugar da Besta/Virote — V3 (fecha a OQ 12 de Armas), F2 com `64,33`, F4 refeita com a divisão ~55/45 (piso 4,09%, teto 2,62%), AC-VP-27); 2026-11-18
 > **Implements Pillar**: P1 *Toda bênção é uma filosofia* (pacto consentido, não comandado); P4 *Ritual, não pressão* (vínculo que cresce devagar, sem perda); P2 *A Beira cobra* (proteger custa risco; pactuar com o chefe custa Fragmentos); P5 *O mundo não se explica de uma vez* (história das espécies em fragmentos)
 
 ## Summary
@@ -76,8 +76,8 @@ pede) e, ao carregar, é **recalculado**. Se diferir, vale o recalculado.
 
 #### B. Primeiro pacto
 
-**V3. Primeiro pacto.** Quando o jogador confirma a arma **Besta
-do Vínculo** na Escolha de arma (Run R2 passo 1) e `primeiro_pacto_concedido` é
+**V3. Primeiro pacto.** Quando o jogador confirma a arma ~~**Besta
+do Vínculo**~~ **Laço dos Pactos** (emenda Alpha, 2026-11-24) na Escolha de arma (Run R2 passo 1) e `primeiro_pacto_concedido` é
 falso:
 
 1. a espécie `especie_primeiro_pacto` (`vulto_mudo`, Comum) passa a
@@ -92,6 +92,16 @@ Por que o *Vulto Mudo*: é o Comum do catálogo (kit mais simples, R3 de
 Maldições) e, como a Sombra Muda de Serel, é "mudo" (`maldicoes.md` Catálogo).
 Assim a primeira run de Pactos nunca é só a Besta (`40 DPS` contra `66,5`,
 Maldições F6), o que daria TTK de `17,5 s` e quebraria a paridade.
+**(emenda Alpha, 2026-11-24)** Onde esta GDD diz ~~Besta do Vínculo~~,
+~~Besta~~ ou ~~Virote~~, leia **Laço dos Pactos** (arma da Pactos, Armas R2c;
+decisão do usuário de 2026-11-23) e, para o golpe, **Chicote do Vínculo** ou
+**Círculo de Pacto**; o texto antigo fica como registro. A V3 roda ao confirmar
+o Laço. **Fecha a Open Questions 12 de Armas:** só o Laço dá `36,67 DPS` e TTK
+`19,09 s` (`82,6%` fora da paridade, pior que os `67%` da Besta), e a V3 garante
+o *Vulto Mudo* antes da 1ª run de Pactos, então essa run nunca começa sem
+Maldição. Sem Maldição em campo **durante** a run (as duas Exaustas), o Círculo
+sai e acerta mesmo assim (Maldições R13 item 4) e o HUD avisa "Sem Maldição"
+(HUD R19b). Uma dupla vazia só acontece com perfil corrompido (Edge Cases).
 
 No Vertical Slice, o **Rito de Iniciação** (sistema 24) assume este momento. A
 regra de dados é a mesma.
@@ -100,7 +110,8 @@ regra de dados é a mesma.
 
 **V4. O que é.** Um **encontro de pacto** é uma câmara de **combate** normal
 (layout, ondas e recompensa da porta, Câmaras R4–R7, Portas R2) com uma
-**Maldição acuada** a mais. Não é um tipo novo de câmara nem uma porta nova:
+**Maldição acuada** a mais. **(emenda Alpha, 2026-11-24)** No grafo do Alpha, é uma
+câmara de combate comum do reino 0 (V6-A); nunca o santuário nem o Altar do Preço. Não é um tipo novo de câmara nem uma porta nova:
 a sequência da região (Câmaras R1) e o fluxo `portas` (Portas R7) não mudam.
 
 **V5. Só para Pactos.** O encontro só existe em runs com a
@@ -134,6 +145,25 @@ decide: se há encontro, em que câmara e com que espécie.
   (o encontro vira **reafirmação**, V11). Dentro de cada grupo, a escolha é
   ponderada por `peso_raridade` (F1).
 
+**V6-A. Encontro no grafo do Alpha (emenda Alpha, 2026-11-24, decisão 2 do
+usuário).** Substitui "`indices_encontro` = `[1, 2]` do Limiar" na árvore. O
+encontro acontece numa **câmara de combate comum** do **reino 0**
+(`limiar_da_beira`), nunca no santuário nem no Altar do Preço (que fica só como
+barganha, Portas R14-A):
+- **Candidatas:** `indices_encontro_arvore` = `[1, 3]` (`emboscada`, camada 1;
+  `combate_denso`, camada 2; Run R3-A). Ficam fora: o `atrio` (0, primeira bênção),
+  o `santuario_cura` (2), o `altar_preco` (4), a `elite_guarda` (5, pico antes do
+  chefe) e o chefe (6).
+- **Sorteio:** o mesmo da V6 (fluxo `pactos`, 4 reais fixos, chance, garantias,
+  espécie). O real da câmara escolhe a candidata preferida.
+- **Caminho:** se o jogador não entra na preferida (escolheu o santuário na camada
+  1), o encontro passa para a outra candidata, se ainda alcançável. Se não entra em
+  nenhuma (santuário e altar), não há encontro nesta run: `runs_pactos_sem_encontro
+  += 1` (piedade), sem `encontro_pendente`.
+- **Porta:** a porta não avisa o encontro (Portas R8-A, R12-P).
+- **Ids:** os reinos são citados pelos ids-slug da Run R10-A (decisão 6).
+Pilar(es): Identidade, Rejogabilidade — Evidência de conclusão: AC-VP-28 verde.
+
 **V7. A Maldição acuada.** Na montagem da câmara do encontro (Câmaras R4, depois
 do layout e antes da 1ª onda), nasce a acuada:
 
@@ -146,7 +176,7 @@ do layout e antes da 1ª onda), nasce a acuada:
   `reducao_dano` (F2).
 - **Vida:** `vida_acuada = round(vida_max_base × frac_vida_acuada)` (F2), sem
   bônus de vínculo e sem regeneração.
-- **Facção:** nem inimiga nem aliada. Nada do jogador a fere (Virote, Selo,
+- **Facção:** nem inimiga nem aliada. Nada do jogador a fere (~~Virote~~ Chicote e Círculo de Pacto — emenda Alpha, 2026-11-24 —, Selo,
   explosões, status, Maldição em campo): **sem fogo amigo**, como Maldições R1.
   Ela **não conta** na câmara limpa (Câmaras R9) e não bloqueia ninguém.
   Obstáculos não importam (ela não se move).
@@ -239,7 +269,7 @@ Com a dupla cheia, a nova só vai para o perfil.
 
 #### D. Primeira run de Pactos (resumo das regras acima)
 
-- Ao escolher a Besta pela primeira vez, ganha o *Vulto Mudo* (V3).
+- Ao escolher ~~a Besta~~ o Laço dos Pactos (emenda Alpha, 2026-11-24) pela primeira vez, ganha o *Vulto Mudo* (V3).
 - A dupla tem só ele: sem troca nem técnica (Maldições R2).
 - O encontro é **garantido** na câmara de índice 1, com o *Espreitador da
   Fenda* (V6, garantia 1).
@@ -248,7 +278,7 @@ Com a dupla cheia, a nova só vai para o perfil.
 
 #### E. Escolha da dupla
 
-**V16. Tela "Escolha do Pacto".** Na Escolha de arma, ao confirmar a Besta (e
+**V16. Tela "Escolha do Pacto".** Na Escolha de arma, ao confirmar ~~a Besta~~ o Laço dos Pactos (emenda Alpha, 2026-11-24) (e
 depois do cartão da V3, se houver), abre a tela de dupla. A **seed só nasce ao
 confirmar a dupla** (contrato pedido à Run e ao RNG, V40, V42), porque a dupla e
 o perfil fazem parte do estado inicial (RNG R7).
@@ -268,7 +298,7 @@ o perfil fazem parte do estado inicial (RNG R7).
 
 **V16b. Contrato com a Run (emenda de `run-e-regioes.md`).**
 
-- A Run chama `pedir_dupla()` quando a arma confirmada é a Besta (depois da V3).
+- A Run chama `pedir_dupla()` quando a arma confirmada é ~~a Besta~~ o Laço dos Pactos (emenda Alpha, 2026-11-24) (depois da V3).
 - O Vínculo responde `dupla_confirmada(campo: String, reserva: String)`;
   `reserva = ""` quando não há segunda Maldição.
 - **Com 0 ou 1 espécie pactuada a tela é pulada** (pedido da Run): com 1, o
@@ -334,6 +364,27 @@ fora de combate, Chefes R9); sair do jogo antes de escolher conta como **nenhuma
 escolha**: o encontro conta, o pacto não, e a run é consolidada como abandono
 (V20b).
 
+**V18-A. Três chefes pactuáveis (emenda Alpha, 2026-11-24, decisão 3 do
+usuário).** A V18 vale, como para o *Soberano*, para os chefes dos reinos **0, 2 e
+5**: *Soberano do Limiar* (`limiar_da_beira`), *Guardião do Rito* (`veio_instavel`) e
+o chefe das Escarpas Suspensas (`escarpas_suspensas`). Cada um tem forma aliada
+**Primordial** em Maldições (as fichas do Guardião e do chefe das Escarpas são de
+lá; ids das `CurseDef` [a confirmar em Maldições]). Os outros 6 chefes não entram em
+`Subjugado` (Run R4-A).
+- **Preço à vista:** "Pactuar: 0 Fragmentos" e "Exorcizar: +N Fragmentos", com
+  `N = RegionDef.fragmentos_chefe` do reino (Economia F3-A: 2 nos três). Substitui o
+  "+6" do MVP na árvore.
+- **Passo 3 da V18 na árvore:** o pacto com um chefe intermediário **não** põe a
+  Primordial na dupla desta run (a run segue, sem mudança de dupla); ela fica
+  disponível a partir da próxima run, como hoje [a confirmar no playtest de Pactos].
+- **Passos 4 e 5** (reafirmação e "fardo repartido") valem por chefe: cada
+  Primordial tem seus próprios pontos e nível; `pacto_registrado(id)` leva o id da
+  espécie Primordial do chefe.
+- **Teto por run:** até 3 escolhas Pactuar/Exorcizar (uma por pactuável no caminho:
+  1 na rota pobre, 3 na rota rica).
+Pilar(es): Identidade, Profundidade, Rejogabilidade — Evidência de conclusão:
+AC-VP-29 verde; paridade da Primordial dentro de ±5% (Maldições).
+
 **V19. Níveis.** `nivel_max = 5`. O nível vem dos pontos (F3). Ganhos de cada
 nível, cumulativos, aplicados **no começo da run** (estado inicial, nunca no
 meio):
@@ -347,7 +398,7 @@ meio):
 | 5 | 140 | Laço reafirmado | amarra de Osso completa na silhueta, título no cartão e +1 memória (F5) | só qualidade e lore |
 
 - O vínculo **não** muda: Chamado, Efeitos de Saída e Entrada, recarga da troca,
-  regeneração na reserva, Besta, nem `M` do Modificadores. Assim a técnica e o
+  regeneração na reserva, ~~Besta~~ Laço dos Pactos (emenda Alpha, 2026-11-24), nem `M` do Modificadores. Assim a técnica e o
   Chamado ficam fora da conta de poder (F4).
 - **Regra ML5 (Maldições):** os bônus são os mesmos para toda espécie. A F4 prova
   que, mesmo com uma espécie no nível 5 e outra no 1, `vida` e `DPS_autonomo`
@@ -459,7 +510,7 @@ Cada caso corrige só a entrada afetada e nunca trava o jogo:
 - `encontro_pendente`: `""`, id Primordial ou id já pactuado (salvo Raro ainda
   em consentimento, V13) sai; mais de 1, fica o primeiro;
 - nenhuma espécie pactuada com `primeiro_pacto_concedido = true`: a V3 roda de
-  novo na próxima escolha da Besta.
+  novo na próxima escolha ~~da Besta~~ do Laço dos Pactos (emenda Alpha, 2026-11-24).
 
 Cada correção emite o aviso `VP-S1` no log, uma vez por chave.
 
@@ -526,7 +577,7 @@ Não há volta: o pacto não se desfaz no MVP.
     `camaras-e-ondas.md:247-248`); `encontro_aguardando()` devolve verdadeiro só com
     a acuada em `Aguardando` (Portas R2-P passo 2b, R11-P). Nenhuma consome RNG.
 - **V42. Run e regiões:** a Escolha de arma ganha o passo da Escolha do Pacto
-  quando a arma é a Besta; `run_encerrada` chega ao Vínculo antes da tela final.
+  quando a arma é ~~a Besta~~ o Laço dos Pactos (emenda Alpha, 2026-11-24); `run_encerrada` chega ao Vínculo antes da tela final.
 - **V43. Maldições + Modificadores:** Maldições R2 aceita a dupla crescer de 1
   para 2 no meio da run (V15); F3 ganha `× (1 + bonus_dano_basico)` só no
   `dano_basico`; F2 usa `recuperacao_exausta_s × mult_recuperacao`. Modificadores
@@ -604,7 +655,7 @@ médio entre encontros `1 × 0,6 + 2 × 0,4 × 0,6 + 3 × 0,4² = 1,56` runs, ou
 | `frac_vida_acuada` | float | `0,8–1,6` (MVP `1,2`) | `VinculoTuning` | fração da Vida da espécie na acuada |
 | `n_na_acuada` | int | `ceil(n_onda / 2)` | V8 | inimigos de ordem par |
 | `dano_inimigo`, `ciclo_min` | — | Eco: `9`, `1,60 s` | Maldições F7 | golpe e ciclo do Eco Perdido |
-| `DPS_pactos` | float | ~~`66,5`~~ → `64,70` (emenda Pactos, 2026-11-15) | Maldições F6 com a técnica (piso) | DPS combinado de referência: Besta + *Vulto* nível 1, dupla de 1, sem técnica (`40 + 24,70`) |
+| `DPS_pactos` | float | ~~`66,5`~~ → `64,70` (emenda Pactos, 2026-11-15) | Maldições F6 com a técnica (piso) | DPS combinado de referência: ~~Besta + *Vulto* nível 1, dupla de 1, sem técnica (`40 + 24,70`)~~ Laço dos Pactos (`36,667`) + *Vulto* nível 1 × `φ`, dupla de 1, sem técnica; valor vigente na F4 com o Laço (emenda Alpha, 2026-11-24) |
 | `eficiencia` | float | `0–1` | modelo | fração do DPS teórico que o jogador entrega |
 
 **Saída:** `vida_acuada` = *Vulto* `132`, *Espreitador* `114`, *Baluarte* `162`.
@@ -619,6 +670,10 @@ por azar. Cada Chamado que atrai os dois Ecos da acuada tira até `1,5 s` de
 exposição, com respiro de `0,5 s` antes da próxima atração (Maldições R17, F4b).
 No índice 1 (p 1, 3 Ecos de `31,5`): `2,92 s`, `33` de dano.
 (Antes da emenda: `66,5 DPS`, `3,97 s`, sobra `24`, limiar `0,39`, atração `3,0 s`.)
+**(emenda Alpha, 2026-11-24) Com o Laço dos Pactos** (Armas F7-A, piso *Vulto*
+nível 1): `DPS_pactos` ~~`64,70`~~ → **`64,33`**. Com `eficiencia = 0,5`:
+`t_exposta = 132 / 32,17 = 4,10 s`, `46,1` por onda, duas ondas `92,3 < 114` →
+sobrevive com `21`. Limiar `4 × 5,625 × 132 / (114 × 64,33) ≈ 0,40` (igual).
 
 ### F3. Pontos e nível (`bond_points_and_level`)
 
@@ -722,6 +777,55 @@ vínculo na técnica, no Chamado e na recarga da troca.
 19,77` → `bonus_dano_basico ≤ 19,77 / 18,36 − 1 = 0,077`. A faixa de design
 passa a `0–0,07`. Com `0,08`: `69,85 DPS` → `5,08%` → aviso
 VP7.
+
+**(emenda Alpha, 2026-11-24) F4 com o Laço dos Pactos.** As duas tabelas e o
+teto acima ficam como ~~registro da Besta~~ (a Besta sai; decisão do usuário,
+2026-11-23). A soma passa a ser a da Armas F7-A (Maldições F6-A): o Laço tem
+hitstop, que congela a Maldição, então a parte dela entra × `φ = 0,8333`:
+
+`DPS_pactos_v = DPS_arma + φ × (f_campo_atk × DPS_autonomo_v + dano_chamado × 60 / R_esp)` ;
+`DPS_teto_v = DPS_pactos_v + φ × D_tecnica_max × 60 / passos(recarga_troca_s)`
+
+com `DPS_arma = 36,667` (Chicote 12 + Círculo 16, ciclo de `144` passos reais),
+`φ × 0,9 = 0,75`, Chamado `0,8333 × 34 × 60 / 120 = 14,167`, técnica `0,8333 ×
+14 × 60 / 240 = 2,917`. O vínculo continua sem tocar arma, Chamado, técnica e
+troca (V19). Divisão ~55% arma / ~45% Maldição (Armas F7-A, [a confirmar]).
+
+Pilar(es): profundidade, identidade — Evidência de conclusão: AC-VP-27 passa
+(as duas tabelas abaixo, ± 0,05 p.p.).
+
+*Nível 5, sem técnica (M = 1, 700 HP):*
+
+| Espécie no nível 5 | `DPS_autonomo_v` | Maldição (`0,75 ×`) + Chamado | `DPS_pactos_v` | TTK | p/ Lâmina | p/ Ressonância |
+|---|---|---|---|---|---|---|
+| *Vulto* / *Baluarte* | `18,90` | `14,175 + 14,167 = 28,34` | `65,01` | `10,768 s` | `2,25%` | `3,01%` |
+| *Espreitador* | `19,28` | `14,460 + 14,167 = 28,63` | `65,29` | `10,721 s` | `1,80%` | `2,56%` |
+| *Soberano* | `18,82` | `14,115 + 14,167 = 28,28` | `64,95` | `10,778 s` | `2,34%` | `3,11%` |
+
+Sem técnica, Pactos fica abaixo das duas referências. Piso no nível 1:
+`64,33 DPS`, **`4,09%`** p/ Ressonância (Armas F7-A); o vínculo aproxima
+(`4,09% → 3,01%` no *Vulto*).
+
+*Nível 5, com técnica a cada recarga (teto):*
+
+| Caso (`M = 1`, 700 HP) | Laço | Maldição + Chamado | Técnica | Total | TTK | Paridade (pior ref) |
+|---|---|---|---|---|---|---|
+| Teto base, *Espreitador* nível 1 | `36,67` | `27,94` | `2,92` | `67,52` | `10,367 s` | `1,58%` (Lâmina) |
+| Teto nível 5, *Vulto* / *Baluarte* | `36,67` | `28,34` | `2,92` | `67,93` | `10,306 s` | `2,19%` (Lâmina) |
+| Teto nível 5, *Soberano* | `36,67` | `28,28` | `2,92` | `67,87` | `10,315 s` | `2,10%` (Lâmina) |
+| **Teto nível 5, *Espreitador*** | `36,67` | `28,63` | `2,92` | **`68,21`** | `10,262 s` | **`2,62%`** (Lâmina) |
+
+Pior caso da Doutrina: **`4,09%`** (piso, nível 1, sem técnica) ≤ `5%` ✓; teto
+`2,62%` ✓. O vínculo soma `1,04` ponto ao teto (`1,58% → 2,62%`) e tira `1,08`
+do piso. **Margem: `0,91` ponto**, agora no piso (nível 1), que o vínculo não
+piora.
+
+**Teto do `bonus_dano_basico` pela paridade (Laço):** `DPS_teto ≤ 69,79` →
+`DPS_autonomo_v(Espreitador) ≤ (69,79 − 36,667 − 14,167 − 2,917) / 0,75 =
+21,39` → `bonus_dano_basico ≤ 21,39 / 18,36 − 1 = 0,165`. A paridade deixa de
+ser o limite; volta a ser o ML5 de DPS (`0,127`). **A faixa `0–0,07` e o MVP
+`0,05` não mudam** (mudar pede decisão do usuário). Com `0,08`: `68,62 DPS`,
+`3,23%`, sem aviso VP7 (antes: `5,08%`).
 
 **Registro (antes da emenda, meta `15%`):** nível 5 sem técnica `67,33–67,78
 DPS`, pior `1,96%`; teto com técnica `28` a cada `4,0 s`: base `73,86 DPS`
@@ -836,7 +940,7 @@ foi resolvido pela Maldições F6 com a técnica (OQ3 fechada).
 - **Se os lacaios do chefe forem limpos pela queda dele:** não contam abates
   (Chefes R8), nem para o vínculo.
 - **Se o perfil vier vazio (primeira execução, corrompido ou versão futura):**
-  `ler({})`; tudo no inicial; na próxima escolha da Besta a V3 roda. Em versão
+  `ler({})`; tudo no inicial; na próxima escolha ~~da Besta~~ do Laço dos Pactos (emenda Alpha, 2026-11-24) a V3 roda. Em versão
   futura o Save não grava (Save R8): os pactos da sessão valem até fechar.
 - **Se `nivel` gravado for 7:** F3 recalcula; `VP-S1` no log.
 - **Se a run for de outra Doutrina:** nada muda no perfil (V21).
@@ -952,7 +1056,7 @@ ainda recebem as emendas V43–V45.
 
 ## Acceptance Criteria
 
-- **AC-VP-01 (V3):** **GIVEN** perfil vazio, **WHEN** o jogador confirma a Besta,
+- **AC-VP-01 (V3):** **GIVEN** perfil vazio, **WHEN** o jogador confirma ~~a Besta~~ o Laço dos Pactos (emenda Alpha, 2026-11-24),
   **THEN** `vulto_mudo` fica `pactuada = true`, `nivel = 1`, `vinculo_pontos = 0`,
   `primeiro_pacto_concedido = true`, sai `pacto_registrado("vulto_mudo")` uma vez
   e a Run recebe `dupla_confirmada("vulto_mudo", "")` sem abrir a tela de dupla.
@@ -977,7 +1081,7 @@ ainda recebem as emendas V43–V45.
   em `(960; 540)` com `Vida = 114`, `encontros_vistos` da espécie sobe 1 e
   `primeiro_encontro_visto = true`.
 - **AC-VP-08 (V7, sem fogo amigo):** **GIVEN** a acuada com `Vida = 114` e um
-  inimigo encostado nela, **WHEN** o jogador dispara Virote, Selo e Chamado na
+  inimigo encostado nela, **WHEN** o jogador dispara ~~Virote~~ Chicote e Círculo de Pacto (emenda Alpha, 2026-11-24), Selo e Chamado na
   área, **THEN** a Vida da acuada continua `114`.
 - **AC-VP-09 (V8):** **GIVEN** uma onda de 3 Ecos na câmara do encontro, **WHEN**
   nascem, **THEN** os de ordem 0 e 2 miram a acuada e o de ordem 1 mira o
@@ -1046,6 +1150,24 @@ ainda recebem as emendas V43–V45.
   Pactos, pelo menos 4 protegem o *Espreitador* na 1ª tentativa e descrevem o
   pacto como "conquistado"; nenhum diz que a acuada caiu "sem chance". Se falhar,
   ajustar `frac_vida_acuada` (F2).
+- **AC-VP-27 (F4, emenda Alpha, 2026-11-24 — paridade com o Laço):** **GIVEN**
+  o catálogo de fábrica com `pactos` = Laço dos Pactos (Armas R2c), `M = 1`,
+  700 HP, **WHEN** o validador calcula a F4 no nível 1 e no nível 5 das 4
+  espécies, com e sem técnica, **THEN** o pior caso é `4,09%` (nível 1, sem
+  técnica, p/ Ressonância) e o teto `2,62%` (*Espreitador* nível 5 + técnica,
+  p/ Lâmina), ± 0,05 p.p., todos ≤ `meta_paridade_pactos` `0,05`, sem VP7;
+  **AND** com `bonus_dano_basico = 0,08` o teto dá `3,23%`, sem VP7.
+- **AC-VP-28 (V6-A, emenda Alpha, 2026-11-24 — encontro no grafo):** **GIVEN** uma
+  run de Pactos com encontro sorteado para o índice 1 do `limiar_da_beira`, **WHEN**
+  o jogador escolhe o `santuario_cura` na camada 1 e o `combate_denso` na camada 2,
+  **THEN** a acuada nasce no `combate_denso`; com santuário e `altar_preco`, nenhum
+  encontro nasce e `runs_pactos_sem_encontro` sobe 1; nenhuma acuada nasce no
+  santuário, no altar ou fora do reino 0; o fluxo `pactos` consome 4 reais.
+- **AC-VP-29 (V18-A, emenda Alpha, 2026-11-24 — três pactuáveis):** **GIVEN** Pactos,
+  **WHEN** o chefe do `veio_instavel` ou do `escarpas_suspensas` chega a `Subjugado`,
+  **THEN** a tela mostra "Exorcizar: +2 Fragmentos", Pactuar emite `pacto_registrado`
+  com o id da Primordial desse chefe e a dupla da run não muda; o chefe da
+  `fornalha_morta` nunca entra em `Subjugado`.
 
 ## Open Questions
 
