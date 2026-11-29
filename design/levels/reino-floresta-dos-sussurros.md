@@ -204,7 +204,7 @@ Pedido ao sistema 45 (Eventos e segredos, sem GDD). Todos [PROPOSTA].
 
 ### 9.1 Grafo (Run R3-A, fixo)
 
-`atrio` → (`emboscada` | `santuario_cura`) → (`combate_denso` | `altar_pacto`) → `elite_guarda` → `camara_chefe`.
+`atrio` → (`emboscada` | `santuario_cura`) → (`combate_denso` | `altar_preco`) → `elite_guarda` → `camara_chefe`.
 
 ### 9.2 Leitura espacial por sala
 
@@ -214,7 +214,7 @@ Pedido ao sistema 45 (Eventos e segredos, sem GDD). Todos [PROPOSTA].
 | `emboscada` | Trilha Estreita | corredor entre raízes; ~~o Espreitador some no pólen~~ o Rastejador de Espinho se esconde no musgo (emenda Alpha, 2026-11-24) | 3 |
 | `santuario_cura` | Santuário do Sussurro | arco baixo, uma fonte de luz | 0 |
 | `combate_denso` | Baixada das Vozes | larga; nuvens em triângulo: escolher onde lutar | 3 |
-| `altar_pacto` | Laje das Raízes | anel de troncos | 0 |
+| `altar_preco` | Laje das Raízes | anel de troncos | 0 |
 | `elite_guarda` | Círculo de Troncos | o Golem prende no anel perto das nuvens | 2 |
 | `camara_chefe` | Clareira do Devorador | §5 | bolsões da arena |
 
@@ -254,7 +254,7 @@ RegionDef floresta_dos_sussurros       # decisão 6; era colina_raizes_profundas
   tier               = 1
   d / a              = 1 / -1
   hp_mult / dmg_mult = 1.35 / 1.14       # Run F4-A (código: 1.35 / 1.15)
-  fragmentos_chefe   = 1                 # Run F2-A
+  fragmentos_chefe   = 1                 # Economia F3-A (corrigido em 2026-11-29)
   paleta             = &"floresta"
   camera_zoom_sala   = 1.12
   posicao_arvore     = Vector2(0.24, 0.72)

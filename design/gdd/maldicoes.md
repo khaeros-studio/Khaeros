@@ -463,14 +463,14 @@ passando; nenhuma referência de oferta a `altar_preco` neste GDD.
 | 4 Margem Alagada | `medusa_abissal` — Água-Viva do Pulso | comum | `refinado` | nova |
 | 5 Escarpas Suspensas | `gargula_de_escarpa` — Rapina de Escarpa | comum | `refinado` | nova |
 | 6 Observatório Despedaçado | `acolito_fraturado` — Astrolábio Errante | comum | `raro` | nova |
-| 7 Fendas Cinzentas | `mastim_grilhoes` — Mastim dos Grilhões | comum | `raro` | nova |
+| 7 Fendas Cinzentas | ~~`mastim_grilhoes` — Mastim dos Grilhões~~ `lacraia_de_elos` — Lacraia de Elos (fauna exclusiva; decidido por recomendação (2026-11-24)) | comum | `raro` | nova |
 | 8 Garganta da Beira | `verme_lanterna` — Verme-Lanterna | comum | `raro` | nova |
 | 0 | `soberano_do_limiar` — Soberano do Limiar, título da Anomalia Maior | chefe | `primordial` | existe (MVP) |
 | 2 | `guardiao_do_rito` — Guardião do Rito | chefe | `primordial` | nova (pactuável, opção B de Chefes) |
 | 5 | `vigia_coroa_partida` — Vigia das Escarpas | chefe | `primordial` | nova (pactuável, opção B de Chefes) |
 
 - Mistura de papéis: 5 corpo a corpo (`vulto_mudo`, `louva_raizes`,
-  `gargula_de_escarpa`, `mastim_grilhoes`, `baluarte_de_cinza`) e 4 à distância ou de
+  `gargula_de_escarpa`, ~~`mastim_grilhoes`~~ `lacraia_de_elos`, `baluarte_de_cinza`) e 4 à distância ou de
   teleporte. A raridade sobe com o tier, sem passar das faixas de atributo da ML5.
 - Guardas não são elegíveis, salvo `baluarte_de_cinza` (já aprovado no MVP): o guarda é a
   figura do reino e a forma aliada dele diluiria a sala `elite_guarda`.

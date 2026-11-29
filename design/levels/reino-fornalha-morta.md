@@ -188,7 +188,7 @@ Pedido ao sistema 45 (sem GDD).
 
 | # | Tipo | Sala | O que acontece | Risco / recompensa | Âncora canônica |
 |---|---|---|---|---|---|
-| E1 | Escolha com preço | `altar_pacto` (variante) ou `atrio` limpo | **Bigorna que Envelhece**: tocar a bigorna troca uma bênção do jogador por outra da mesma Tradição, de nível maior; a paisagem cobra: outra bênção perde 1 nível (ou, sem níveis, some) | escolha de build com custo visível | Preço Equivalente nas Terras Cicatrizadas (Nº 017 §2.1) |
+| E1 | Escolha com preço | `altar_preco` (variante) ou `atrio` limpo | **Bigorna que Envelhece**: tocar a bigorna troca uma bênção do jogador por outra da mesma Tradição, de nível maior; a paisagem cobra: outra bênção perde 1 nível (ou, sem níveis, some) | escolha de build com custo visível | Preço Equivalente nas Terras Cicatrizadas (Nº 017 §2.1) |
 | E2 | Interativo em combate | salas de combate e arena | **Válvula de Têmpera**: contrapeso na borda; golpe pesado dispersa a coluna mais próxima por 10 s | tira cobertura dos atiradores, ou a sua | Bestiário, Válvulas de Têmpera |
 | E3 | Variante pacífica | `santuario_cura` | **Forja Fria**: o braseiro do santuário é a única chama viva da zona | identidade | Santuário (Art Bible §2.4) |
 | S1 | Segredo de domínio | qualquer sala | uma ferramenta parada no ar dentro de uma coluna; soltar 3 projéteis suspensos juntos nela a derruba | registro "Ferramenta sem Dono" + 1 Fragmento | objetos que envelhecem fora do ritmo (Nº 017 §2.1) |
@@ -198,7 +198,7 @@ Pedido ao sistema 45 (sem GDD).
 
 ### 9.1 Grafo (Run R3-A, fixo)
 
-`atrio` → (`emboscada` | `santuario_cura`) → (`combate_denso` | `altar_pacto`) → `elite_guarda` → `camara_chefe` → portais para 4 e 5.
+`atrio` → (`emboscada` | `santuario_cura`) → (`combate_denso` | `altar_preco`) → `elite_guarda` → `camara_chefe` → portais para 4 e 5.
 
 ### 9.2 Leitura espacial por sala
 
@@ -208,7 +208,7 @@ Pedido ao sistema 45 (sem GDD).
 | `emboscada` | Corredor dos Foles | estreito, 3 ondas | 2 |
 | `santuario_cura` | Forja Fria | arco baixo, braseiro único | 0 |
 | `combate_denso` | Salão dos Cadinhos | largo; cadinhos suspensos ao fundo | 3, em triângulo |
-| `altar_pacto` | Bigorna que Envelhece | variante E1 quando sorteada | 0 |
+| `altar_preco` | Bigorna que Envelhece | variante E1 quando sorteada | 0 |
 | `elite_guarda` | Portão de Escória | o Baluarte bloqueia o eixo entre as colunas | 2 |
 | `camara_chefe` | Coração da Forja | §5 | 4 |
 
@@ -251,7 +251,7 @@ RegionDef fornalha_morta               # decisão 6; era fosso_das_cinzas (migra
   tier               = 2
   d / a              = 2 / 0
   hp_mult / dmg_mult = 2.00 / 1.38       # Run F4-A (código: 2.00 / 1.35)
-  fragmentos_chefe   = 1                 # Run F2-A
+  fragmentos_chefe   = 1                 # Economia F3-A (corrigido em 2026-11-29)
   paleta             = &"fornalha"
   camera_zoom_sala   = 1.12
   posicao_arvore     = Vector2(0.50, 0.56)

@@ -21,7 +21,7 @@ Escarpas**, ~~sentinela de pedra de seis olhos que salta dos platôs~~ um bloco 
 ## Overview
 
 O reino 5 é o ramo arriscado do meio da árvore (`a = +1`): bate mais forte que a Margem
-Alagada e paga +1 Fragmento no chefe (Run F2-A). A identidade vem de uma ideia canônica:
+Alagada e paga 2 Fragmentos no chefe, contra 1 da Margem (Economia F3-A) (corrigido em 2026-11-29). A identidade vem de uma ideia canônica:
 "gravidade que hesita por um segundo" (Zonas de Beira, Nº 017 §2.3). A proposta antiga
 de uma "Cidade-Bastião caída" está **rejeitada** (proposta de nomes §4.1): aqui não há
 cidade, só penhasco, pedra e árvores calcificadas.
@@ -93,6 +93,7 @@ Ids do código, nomes aprovados. Padrão 1 = código (`bioma_fauna.gd`); padrõe
 | ~~**Sentinela de Basalto** ★ (`sentinela_hexagonal`)~~ | ~~guarda~~ | — | — | — | — | sai: repetia a Sentinela do Pórtico do Limiar (emenda fauna exclusiva, 2026-11-24) |
 | **Íbex de Basalto** ★ (`ibex_de_basalto` · hoje `sentinela_hexagonal`) [PROPOSTA] (emenda fauna exclusiva, 2026-11-24) | guarda | fora do orçamento | **Sacudida de Lascas** (leque → setor, P 0,82 s): balança os chifres e solta lascas | **Patada Suspensa** (anel de 6, P 0,85 s): pisa; 6 pedras flutuam 0,5 s e partem em anel | **Varredura de Beirada**: chifrada lateral, setor 110°, r 300 px, P 1,00 s, empurrão 140 px para a beirada mais próxima; telégrafo: abaixa a cabeça e raspa o casco | a Patada é a Hesitação em forma de golpe; a Varredura é a beirada letal |
 
+- **Padrões 2 e 3 do Íbex:** Patada Suspensa e Varredura de Beirada valem como na tabela — decidido por recomendação (2026-11-24).
 - **Classes:** enxame + atirador (WV12 OK). Dois comuns voadores tornam a Hesitação uma
   janela ofensiva frequente.
 - **IA10:** os comuns têm formas distintas (retangulo/setor, setor/retangulo,
@@ -227,7 +228,7 @@ na Hesitação e **fica parada no ar** por 1,2 s antes de cair (é o telégrafo 
 |---|---|---|---|---|---|
 | 1 | **Rocha Solta** | evento de sala | `combate_denso` | uma rocha suspensa maior (r 90 px) cai se receber golpe pesado **durante** a Hesitação; telégrafo de circulo 0,6 s; dano a inimigos `round(16 × 1,2 × dmg_mult)`, nunca ao jogador | ferramenta de controle; ensina a combinar Hesitação e golpe pesado |
 | 2 | **Ninho da Rapina** | segredo | `santuario_cura` | uma plataforma suspensa fora da faixa jogável, alcançável só pelo dash × 1,3 da Hesitação (a Hesitação ocorre no santuário 1 vez, 4 s depois de entrar, só para isso) | registro de Bestiário "Ninho da Rapina" + 1 Fragmento (Economia: fonte nova, a confirmar) |
-| 3 | **Eco do Penhasco** | monólito de eco | `atrio`, `santuario_cura`, `altar_pacto` | os 3 ecos do reino (Codex R5b-A) | registro de Codex |
+| 3 | **Eco do Penhasco** | monólito de eco | `atrio`, `santuario_cura`, `altar_preco` | os 3 ecos do reino (Codex R5b-A) | registro de Codex |
 | 4 | **Ponte que Range** | evento de sala | `emboscada` | uma ponte estreita (largura 170 px) cruza a sala; a 2ª onda nasce do outro lado; empurrar inimigos da ponte na Hesitação derruba a onda inteira | atalho de habilidade |
 
 - **Pilar(es): Rejogabilidade, Profundidade — Evidência de conclusão:** os 4 aparecem em
@@ -247,7 +248,7 @@ elite_guarda → camara_chefe`.
 | 1 `emboscada` | ponte que range (evento 4) | sim | 3 | 15–35 s |
 | 1 `santuario_cura` | ninho de pedras suspensas; Ninho da Rapina (segredo 2) | não | 0–1 | 5–20 s |
 | 2 `combate_denso` | platô com rochas grandes (evento 1) | sim | 4 | 25–60 s |
-| 2 `altar_pacto` | laje de pedra suspensa sobre o vazio, firme | não | 0–1 | 5–20 s |
+| 2 `altar_preco` | laje de pedra suspensa sobre o vazio, firme | não | 0–1 | 5–20 s |
 | 3 `elite_guarda` | posto da Sentinela numa ponta de penhasco | sim (dos dois lados) | 4 | 30–60 s |
 | 4 `camara_chefe` | arena verticalizada | arena | 5 | 240–300 s (código); alvo Chefes 60–150 s |
 
@@ -300,7 +301,7 @@ de voltar; o Vigia é uma Anomalia que se fixou no ponto mais alto, sem nada a g
 | `d` / `a` | 3 / +1 | Run R10-A |
 | `conexoes` | [~~`santuario_partido`~~ `observatorio_despedacado`] (emenda Alpha, 2026-11-24) | Run R10-A |
 | `hp_mult` / `dmg_mult` | 2,81 / 1,63 | Run F4-A (código 2,80 / 1,60) |
-| `fragmentos_chefe` | 3 (= 1 + floor(3/3) + 1) | Run F2-A |
+| `fragmentos_chefe` | ~~3~~ **2** | ~~Run F2-A~~ Economia F3-A (corrigido em 2026-11-29) |
 | `comuns` | `gargula_de_escarpa`, `atirador_de_lasca`, `abutre_basaltico` | §2 |
 | `guarda` | ~~`sentinela_hexagonal`~~ `ibex_de_basalto` (emenda Alpha, 2026-11-24) | §2 |
 | `chefe` / `arena_chefe` | `vigia_coroa_partida` / `arena_escarpas_copa` | §3 |
@@ -354,8 +355,8 @@ dano_queda_frac_sala` (0,15) nas salas e `dano_queda_frac` (0,25) na arena;
 **F-R5-6. Vida do chefe.** `vida_chefe = round(700 × vida_rel × hp_mult(5))` =
 `round(700 × 1,00 × 2,81)` = **1 967** (decisão 1; Chefes F8-A, Run F4-A).
 
-**F-R5-7. Fragmento do chefe.** `frag_chefe = 1 + floor(d / 3) + (a > 0 ? 1 : 0)` =
-`1 + 1 + 1` = **3** (Economia F3-A, citada pela Run).
+**F-R5-7. Fragmento do chefe.** `frag_chefe = base_chefe + bonus_pactuavel` =
+`1 + 1` = **2** (corrigido em 2026-11-29) (Economia F3-A, citada pela Run).
 
 ---
 

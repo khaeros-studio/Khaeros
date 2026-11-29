@@ -88,6 +88,7 @@ imune) verde; captura de um monólito intacto, rachado e quebrado; playtest em q
   guarda retangulo/anel/setor: OK.
 - O ~~Mastim~~ **a Lacraia** (emenda fauna exclusiva, 2026-11-24) é o comum mais barato e o que mais ensina a regra: aparece em toda onda pelo
   sorteio por custo.
+- **Padrão 2 da Lacraia:** Rabo de Argola vale como na tabela, com a condição `atras` da IA R23-A — decidido por recomendação (2026-11-24).
 - **Fauna exclusiva (emenda fauna exclusiva, 2026-11-24).** A **Lacraia de Elos** é uma
   centopeia longa e chata de elos de corrente partidos, patas de ferro e cabeça de argola com
   dois cristais magenta: corrente que ganhou vida e bate no monólito como as correntes que ele
@@ -217,7 +218,7 @@ faísca branco-dourada quando um monólito é atingido.
 | 2 | **Sulcos Antigos** | narrativa tática | `elite_guarda` | os sulcos do chão mostram a linha preferida da Carcaça; um monólito está nela | o jogador que lê o chão ganha o primeiro `exposto` |
 | 3 | **Argola Arrancada** | segredo | `santuario_cura` | uma argola caída no flanco; interagir mostra que ela foi arrancada de dentro do monólito | registro de Codex "De dentro para fora" |
 | 4 | **Entre Dois Monólitos** | segredo | `combate_denso` | se os dois monólitos da sala forem quebrados por investidas inimigas, um nicho atrás deles se abre com um baú | baú (efeito: OQ 16 das Câmaras) + registro de Bestiário |
-| 5 | **Eco das Fendas** | monólito de eco | `atrio`, `santuario_cura`, `altar_pacto` | os 3 ecos do reino | registro de Codex |
+| 5 | **Eco das Fendas** | monólito de eco | `atrio`, `santuario_cura`, `altar_preco` | os 3 ecos do reino | registro de Codex |
 
 - **Pilar(es): Rejogabilidade, Profundidade — Evidência de conclusão:** segredo 4 aberto
   por ≥ 1 de 3 jogadores sem dica; evento 1 presente em ≈ 50% de 20 seeds.
@@ -232,7 +233,7 @@ faísca branco-dourada quando um monólito é atingido.
 | 1 `emboscada` | corredor entre muros de argolas | 2 / 1 | 3 | 15–35 s |
 | 1 `santuario_cura` | canto de pátio com poeira parada; Argola Arrancada | 0 / 0 | 0–1 | 5–20 s |
 | 2 `combate_denso` | pátio largo; Entre Dois Monólitos | 2 / 2 | 4 | 25–60 s |
-| 2 `altar_pacto` | monólito quebrado servindo de base | 0 / 0 | 0–1 | 5–20 s |
+| 2 `altar_preco` | monólito quebrado servindo de base | 0 / 0 | 0–1 | 5–20 s |
 | 3 `elite_guarda` | Sulcos Antigos | 2 / 2 | 4 | 30–60 s |
 | 4 `camara_chefe` | Pátio dos Monolitos | 4 / 3 | 5 | 60–150 s (código: 255–315 s) |
 
@@ -285,7 +286,7 @@ nada: ficou porque o lugar ainda o reconhece.
 | `ordem` / `tier` / `d` / `a` | 7 / 3 / 5 / 0 | Run R10-A |
 | `conexoes` | [~~`terras_baldias_subterraneas`~~ `garganta_da_beira`] (emenda Alpha, 2026-11-24, decisão 6) | Run R10-A |
 | `hp_mult` / `dmg_mult` | 4,03 / 1,95 | Run F4-A (código 3,90 / 1,92) |
-| `fragmentos_chefe` | 2 (= 1 + floor(5/3)) | Run F2-A |
+| `fragmentos_chefe` | ~~2~~ **1** | ~~Run F2-A~~ Economia F3-A (corrigido em 2026-11-29) |
 | `comuns` | `flagelado_de_ferro`, `arremessador_de_elo`, ~~`mastim_grilhoes`~~ `lacraia_de_elos` (emenda Alpha, 2026-11-24) | §2 |
 | `guarda` | `carcereiro_acorrentado` | §2 |
 | `chefe` / `arena_chefe` | `tirano_quebra_grilhoes` / `arena_fendas_cinzentas` | §3 |
@@ -332,7 +333,7 @@ passos; `dano_recebido = round(dano × mult_exposto)` (1,25); `cargas = cargas �
 **F-R7-5. Vida do chefe.** `vida_chefe = round(700 × vida_rel × hp_mult(7))` =
 `round(700 × 1,00 × 4,03)` = **2 821** (decisão 1).
 
-**F-R7-6. Fragmento do chefe.** `frag_chefe = 1 + floor(5 / 3) + 0` = **2** (Economia
+**F-R7-6. Fragmento do chefe.** `frag_chefe = base_chefe` = **1** (corrigido em 2026-11-29) (Economia
 F3-A, citada pela Run).
 
 ---

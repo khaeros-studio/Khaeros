@@ -57,7 +57,7 @@ O Bestiário propõe *Tributo da Hesitação*, *Laje que Esquece* (queda) e *Sop
 | `emboscada` | 1 | (0,50; 0,62), (0,38; 0,55), (0,62; 0,55) |
 | `combate_denso` | 2 | (0,38; 0,55), (0,62; 0,55), (0,50; 0,34) |
 | `elite_guarda` | 1 | (0,50; 0,58), (0,50; 0,34) |
-| `santuario_cura`, `altar_pacto` | 0 | — (o santuário mostra uma **fenda tapada**, §10) |
+| `santuario_cura`, `altar_preco` | 0 | — (o santuário mostra uma **fenda tapada**, §10) |
 | `camara_chefe` | 0 | — (arena aprovada em Chefes R2; ver OQ-LB3) |
 
 - Cada fenda ocupa a 1ª âncora **válida**: a `≥ r_pilar + folga_entre_objetos_px` (92) do centro de cada pilar, a `≥ margem_seguranca_px` (180) da entrada e das portas, e a `≥ raio_pulso_px + 60` do ponto de entrada do jogador. Duas fendas da mesma sala ficam a `≥ 2 × raio_escuta_px` uma da outra; se não ficarem, a 2ª passa para a próxima âncora.
@@ -146,7 +146,7 @@ Todos têm `preparo_s ≥ 0,40` e, dentro de cada espécie, forma diferente (IA 
 | 1 | `emboscada` | 1 | 2,93 (× 0,75) | 2 (+1) | 2 | Eco + Vulto · 2 Ecos · Fenda Errante; a 2ª nasce com ≤ 1 vivo, a 300 px | 1 |
 | 1 | `santuario_cura` | 1 | — | 0 | — | pacífica (cura 40%) | 0 |
 | 2 | `combate_denso` | 2 | 6,24 (× 1,30) | 2 | 4–5 | 2 Ecos + Vulto + Fenda Errante · 3 Ecos + Vulto + Eco | 2 |
-| 2 | `altar_pacto` | 2 | — | 0 | — | pacífica (barganha, Portas R14-A) | 0 |
+| 2 | `altar_preco` | 2 | — | 0 | — | pacífica (barganha, Portas R14-A) | 0 |
 | 3 | `elite_guarda` | 3 | onda 1: 4,56 (× 0,80); última: guarda + 2,85 (× 0,50) | 2 | 3–4; depois guarda + 2 | Eco + Vulto + Eco · depois Sentinela + 2 Ecos | 1 |
 | 4 | `camara_chefe` | 4 | — | — | chefe + ≤ 3 lacaios | Soberano; Convergência invoca até 2 Ecos (teto 3 vivos) | 0 |
 
@@ -198,8 +198,8 @@ O id do padrão 2 não muda; só a chave de tradução (`chefes.md` emenda Alpha
 Leitura tática: o pilar é ao mesmo tempo **escudo** (bloqueia os 12 projéteis do Padrão 2) e **armadilha para o chefe** (a Irrupção para nele e abre o `exposto`). O puxão da Convergência arrasta para o centro, longe dos pilares. A Fase 2 testa se o jogador ainda usa os pilares com recargas menores.
 
 **Desfecho (R9, R9b).**
-- **Lâmina, Ressonância** (ou Pactos com chefe não pactuável): `Morto` em `s + 37`; credita `frag_chefe(0) = 1` (Run F2-A: `1 + floor(0/3) + 0`); câmaras emitem `camara_limpa(4, chefe)`; abrem-se **2 portais** (reino 1 e reino 2).
-- **Pactos:** `Subjugado` → escolha. **Pactuar:** 0 Fragmentos, registra o pacto com a Primordial `soberano_do_limiar`, dissolve em luz de Osso. **Exorcizar:** `+1` Fragmento, abate e `cura_ao_abater`. Depois, os mesmos 2 portais. "Abandonar run" fica desabilitado em `Subjugado`.
+- **Lâmina, Ressonância** (ou Pactos com chefe não pactuável): `Morto` em `s + 37`; credita `frag_chefe(0) = 2` (Economia F3-A: `1 + 1`) (corrigido em 2026-11-29); câmaras emitem `camara_limpa(4, chefe)`; abrem-se **2 portais** (reino 1 e reino 2).
+- **Pactos:** `Subjugado` → escolha. **Pactuar:** 0 Fragmentos, registra o pacto com a Primordial `soberano_do_limiar`, dissolve em luz de Osso. **Exorcizar:** `+2` Fragmentos (corrigido em 2026-11-29), abate e `cura_ao_abater`. Depois, os mesmos 2 portais. "Abandonar run" fica desabilitado em `Subjugado`.
 - **Espólios (R11-A):** `{fragmentos}` + `{registro: CODEX_ANOMALIA_MAIOR_LIMIAR}` ("Anomalia Maior — chamada de Soberano do Limiar"). Os itens do código "Elo de Ouro Partido" e "Selo do Juramento Subjugado" saem: sem consumidor, e "Selo" é reservado (nomes §4.2).
 
 ## 6. Atmosfera e camadas
@@ -287,7 +287,7 @@ Leitura tática: o pilar é ao mesmo tempo **escudo** (bloqueia os 12 projéteis
                               |
                  [5] Pórtico Sem Arco (elite_guarda, c3)
                        /              \
-   [3] Salão dos Ecos (combate_denso)   [4] Laje das Amarras (altar_pacto)   c2
+   [3] Salão dos Ecos (combate_denso)   [4] Laje das Amarras (altar_preco)   c2
                        \              /
    [1] Passagem das Lajes (emboscada)   [2] Santuário Esquecido (santuario)  c1
                        \              /
@@ -368,7 +368,7 @@ RegionDef limiar_da_beira               # era: limiar (emenda Alpha, 2026-11-24)
   tier               = 1
   d / a              = 0 / 0             # Run R10-A
   hp_mult / dmg_mult = 1.00 / 1.00       # Run F4-A
-  fragmentos_chefe   = 1                 # Run F2-A (frag_chefe(0)); faixa 1–3
+  fragmentos_chefe   = 2                 # era 1; Economia F3-A (corrigido em 2026-11-29); faixa 1–3
   paleta             = &"limiar"         # RegionPaletteDef, §6
   camera_zoom_sala   = 1.12
   posicao_arvore     = Vector2(0.50, 0.86)
@@ -378,7 +378,7 @@ RegionDef limiar_da_beira               # era: limiar (emenda Alpha, 2026-11-24)
   chefe              = &"soberano_do_limiar"
   comuns             = [&"eco_perdido", &"vulto_mudo", &"corvo_sineiro"]
   guarda             = &"sentinela_do_portico"
-  modelos_sala       = [atrio, emboscada, santuario_cura, combate_denso, altar_pacto, elite_guarda, camara_chefe]
+  modelos_sala       = [atrio, emboscada, santuario_cura, combate_denso, altar_preco, elite_guarda, camara_chefe]
   camadas            = 5
   arena_escala       = 1.00
   props              = [&"marco_patrulha", &"bloco_laje", &"estatua_sem_cabeca", &"base_de_arco"]
@@ -452,7 +452,7 @@ RegionDef limiar_da_beira               # era: limiar (emenda Alpha, 2026-11-24)
 | `conteudo-orientado-a-dados.md` | upstream | `RegionDef`, `ArenaDef`, `RegionPaletteDef`; **pede:** id `fenda_calma` no registro R8 e `FendaCalmaTuning` | sim |
 | `rng-com-seed.md` | upstream | **pede:** consumo fixo de 1 real no fim de `ondas` (E1) e de `sala` (S1) | sim |
 | `maldicoes.md` / `vinculo-e-pactos.md` | upstream | `vulto_mudo` elegível (R25-A); encontro de pacto (V4–V7); OQ-LB1 | sim |
-| `economia-de-fragmentos.md` | upstream | `fragmentos_chefe` = 1 | não (só dado) |
+| `economia-de-fragmentos.md` | upstream | `fragmentos_chefe` = ~~1~~ 2 | não (só dado) |
 | `hud.md` | downstream | barra de chefe com 1 entalhe | não |
 | Art Bible / Pipeline visual | upstream | paleta, camadas; **pede:** acento sem dourado | sim (art-director) |
 | Bestiário / códex | downstream | trocas de texto do §10 | sim (narrative-director) |
@@ -474,7 +474,7 @@ RegionDef limiar_da_beira               # era: limiar (emenda Alpha, 2026-11-24)
 - **AC-LB-12 (§4.1, WV12):** **GIVEN** o `RegionDef limiar` de fábrica, **WHEN** a validação roda, **THEN** o trio tem custos 1,0 / 1,5 / 2,0, o guarda é exclusivo e não há erro WV12, IA9, IA10 nem CH1.
 - **AC-LB-13 (§4.3):** **GIVEN** a seed fixa de teste, **WHEN** o `combate_denso` do Limiar compõe as ondas, **THEN** são 2 ondas, cada uma com custo ≤ 6,24 e ≤ 9 inimigos, só com os 3 comuns.
 - **AC-LB-14 (§5):** **GIVEN** a câmara do chefe do Limiar, **WHEN** monta, **THEN** os 4 pilares de 51 px, o jogador e o Soberano ficam nas frações da `ArenaDef limiar_arena`, a Vida é 700, `limiares_fase = [0,50]` e não há fenda na arena.
-- **AC-LB-15 (§5, Run F2-A):** **GIVEN** uma run de Lâmina que abate o Soberano, **WHEN** termina o hitstop, **THEN** credita 1 Fragmento e abrem 2 portais (reino 1 e reino 2); numa run de Pactos que pactua, credita 0 e abre os mesmos 2 portais.
+- **AC-LB-15 (§5, Economia F3-A):** **GIVEN** uma run de Lâmina que abate o Soberano, **WHEN** termina o hitstop, **THEN** credita 2 Fragmentos (corrigido em 2026-11-29) e abrem 2 portais (reino 1 e reino 2); numa run de Pactos que pactua, credita 0 e abre os mesmos 2 portais.
 - **AC-LB-16 (§6):** **GIVEN** o `RegionPaletteDef limiar`, **WHEN** a checagem de paleta roda (Art Bible §8.5), **THEN** nenhuma cor de ambiente é o Dourado de Rito `#E3B23C`.
 - **AC-LB-17 (Visual, BLOCKING):** **GIVEN** o jogo rodando no Limiar, **WHEN** se captura cada camada da §6 no átrio e na arena, **THEN** as capturas ficam em `production/qa/evidence/` e mostram névoa só no topo e nas bordas, miolo do chão limpo e telégrafo da fenda com núcleo visível sobre o chão.
 - **AC-LB-18 (Playtest):** **GIVEN** 3 jogadores sem tutorial, **WHEN** terminam o Limiar, **THEN** ≥ 2 descrevem a regra da fenda com as próprias palavras e ≥ 1 provoca um pulso de propósito.
@@ -482,7 +482,7 @@ RegionDef limiar_da_beira               # era: limiar (emenda Alpha, 2026-11-24)
 
 ## 15. Open Questions
 
-1. **OQ-LB1 — Onde fica o encontro de pacto no Limiar?** `vinculo-e-pactos.md` V6 usa `indices_encontro = [1, 2]` da sequência linear do MVP; na árvore, o índice 2 é o **santuário** (pacífico) e V4 exige câmara de combate. `maldicoes.md` R25-A diz que o encontro é o `altar_pacto`. Opções: (a) índice 1 (`emboscada`) só; (b) `altar_pacto` (4) com a acuada; (c) as duas. Dono: Vínculo e pactos. ~~Recomendo (b): a Laje das Amarras ganha função, e a emboscada continua emboscada.~~ **Fechada (emenda Alpha, 2026-11-24, decisão 2):** o encontro de pacto fica numa câmara de combate comum do reino 0 (nunca o santuário). O altar fica só como barganha (Vida por bênção rara) e se chama **Altar do Preço** [PROPOSTA]; a Laje das Amarras é a sala dele. O id de modelo `altar_pacto` é da Run.
+1. **OQ-LB1 — Onde fica o encontro de pacto no Limiar?** `vinculo-e-pactos.md` V6 usa `indices_encontro = [1, 2]` da sequência linear do MVP; na árvore, o índice 2 é o **santuário** (pacífico) e V4 exige câmara de combate. `maldicoes.md` R25-A diz que o encontro é o `altar_preco`. Opções: (a) índice 1 (`emboscada`) só; (b) `altar_preco` (4) com a acuada; (c) as duas. Dono: Vínculo e pactos. ~~Recomendo (b): a Laje das Amarras ganha função, e a emboscada continua emboscada.~~ **Fechada (emenda Alpha, 2026-11-24, decisão 2):** o encontro de pacto fica numa câmara de combate comum do reino 0 (nunca o santuário). O altar fica só como barganha (Vida por bênção rara) e se chama **Altar do Preço** [PROPOSTA]; a Laje das Amarras é a sala dele. O id de modelo `altar_preco` é da Run.
 2. **OQ-LB2 — Regra da zona: alternativas.** Se o usuário recusar a Fenda Calma: (A) **Eco Inacabado** — todo inimigo morto deixa por 1,2 s um eco que repete o último golpe, a menos que o jogador o atravesse; mais pressão, menos escolha; (B) a *Ficha de Ambiente* do Bestiário (queda de laje), que colide com as Escarpas. Recomendo manter a Fenda Calma.
 3. **OQ-LB3 — Fendas na arena do chefe?** Duas fendas fora do eixo dariam um 2º vínculo ao chefe (os Ecos da Convergência morrendo perto delas). Chefes R13-A.5 pede 1 vínculo por chefe e o Limiar já usa os pilares. Recomendo **não** no Alpha.
 4. **OQ-LB4 — Classe do Vulto Mudo.** As classes de custo dizem "atirador 1,5", mas o Vulto é corpo a corpo. Proponho ler as classes como **custo**, não como papel. Divergência à parte: `conteudo-orientado-a-dados.md` R1-A dá `custo_onda` como `int 1–6`; `camaras-e-ondas.md` usa `1,0 / 1,5 / 2,0`. Um dos dois precisa mudar.

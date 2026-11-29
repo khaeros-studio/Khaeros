@@ -1,7 +1,7 @@
 # Bestiário Oficial de Khaeros — Criaturas da Beira e Ambientes Ativos
 
-> **Canon Level:** Misto — `Established` (10 entidades e 4 círculos já registrados em `codex_historia.gd`, `maldicoes.md` e `chefes.md`) / `Provisional` (2 criaturas inéditas `brasa_errante` e `coro_fraturado`, 4 Fichas de Ambiente Ativo, materiais de espólio e kits expandidos de Patamar, aguardando validação final de `narrative-director` e `game-designer`)
-> **Visible To Player:** `Yes` (entradas resumidas no Grimório da Academia em `codex_historia.gd`) / `Discoverable` (padrões críticos, neutralização de ambiente e ganchos de espólio) / `Hidden` (ecos não resolvidos sobre a origem do Colapso, da sexta voz do Santuário e do destino das expedições antigas)
+> **Canon Level:** Misto — `Established` (10 entidades e 4 círculos já registrados em `codex_historia.gd`, `maldicoes.md` e `chefes.md`) / `Provisional` (criatura inédita `brasa_errante`, 4 Fichas de Ambiente Ativo, materiais de espólio e kits expandidos de Patamar, aguardando validação final de `narrative-director` e `game-designer`)
+> **Visible To Player:** `Yes` (entradas resumidas no Grimório da Academia em `codex_historia.gd`) / `Discoverable` (padrões críticos, neutralização de ambiente e ganchos de espólio) / `Hidden` (ecos não resolvidos sobre a origem do Colapso e do destino das expedições antigas)
 > **Source:** `src/gameplay/hub/codex_historia.gd`, `design/gdd/game-concept.md`, `design/art/art-bible.md`, `design/gdd/maldicoes.md`, `design/gdd/chefes.md`
 > **Cross-References:**
 > - Grimório in-game: [codex_historia.gd](file:///c:/Users/lucas/meu-jogo-estudio/src/gameplay/hub/codex_historia.gd)
@@ -9,7 +9,8 @@
 > - Direção Visual e Silhuetas: [art-bible.md](file:///c:/Users/lucas/meu-jogo-estudio/design/art/art-bible.md)
 > - Maldições Aliadas (Pactos): [maldicoes.md](file:///c:/Users/lucas/meu-jogo-estudio/design/gdd/maldicoes.md)
 > - Máquina de Estados de Chefes: [chefes.md](file:///c:/Users/lucas/meu-jogo-estudio/design/gdd/chefes.md)
-> **Contradictions Check:** Confirmada consistência com o cânone vigente. Ver seção final *Verificação de Consistência e Harmonizações Ecológicas* para a reconciliação explícita de `anomalia_menor` (origem no Veio com desgarradas no Limiar), `fenda_errante` (origem no Santuário com deriva para o Veio conforme `eco_veio_02`), a forma hostil vs. pactuada das Maldições de Pactos e o respeito integral ao Lore Freeze (sem cosmologia paralela).
+> **Regra de fauna exclusiva (decisão do usuário, 2026-11-24):** nenhuma criatura aparece em mais de um reino (nem id, nem arte, nem variação, nem "família"). Esta emenda (2026-11-24) tirou as menções a criaturas em dois reinos, removeu o Coro Fraturado e acrescentou as entradas marcadas **[PROPOSTA]** (cânone `Under Review`). Fonte: `design/levels/fauna-exclusiva-arte-nova.md`. Tudo marcado [PROPOSTA] não é cânone até o usuário registrá-lo no repo Khaeros.
+> **Contradictions Check:** Confirmada consistência com o cânone vigente e com a regra de fauna exclusiva. `anomalia_menor` é só do Veio; `fenda_errante` é só do Limiar; o Pêndulo Cobrador substitui o Coro Fraturado no Observatório. Ver seção final *Verificação de Consistência*. Pendências de cânone para o repo Khaeros estão listadas lá. Respeito ao Lore Freeze (sem cosmologia paralela).
 
 ---
 
@@ -31,6 +32,7 @@ A Escola da Ordem de Khaeros mede o horror em **Graus** para que o medo tenha no
 |---|---|---|---|---|---|---|
 | **1. O Limiar da Beira** (`limiar`) | Eco Perdido (`eco_perdido`) | Grau 3 | 1 | Horda | Podar o enxame antes do escalonamento de velocidade | *As Lajes Suspensas da Beira* |
 | **1. O Limiar da Beira** (`limiar`) | Vulto Mudo (`vulto_mudo`) | Grau 2 | 2 | Oportunista | Guardar esquiva e ler o bote ao punir outros alvos | *As Lajes Suspensas da Beira* |
+| **1. O Limiar da Beira** (`limiar`) | Fenda Errante (`fenda_errante`) | Grau 1 | 2 | Controlador | Ler intervalos angulares e quebrar/desviar a geometria | *As Lajes Suspensas da Beira* |
 | **1. O Limiar da Beira** (`limiar`) | Soberano do Limiar (`soberano_do_limiar`) | Grau Especial | 4 | Solo/Chefe | Gerir 4 padrões, pilares, puxão + lacaios e decisão de Pacto | *As Lajes Suspensas da Beira* |
 | **2. Veio Instável** (`veio_instavel`) | Anomalia Menor (`anomalia_menor`) | Grau 3 | 1 | Controlador | Cortar linha de tiro ou encurralar antes do recuo | *As Fissuras de Obsidiana do Veio* |
 | **2. Veio Instável** (`veio_instavel`) | Espreitador da Fenda (`espreitador_da_fenda`) | Grau 2 | 2 | Oportunista | Manter movimento lateral para anular a emboscada pelas costas | *As Fissuras de Obsidiana do Veio* |
@@ -38,9 +40,8 @@ A Escola da Ordem de Khaeros mede o horror em **Graus** para que o medo tenha no
 | **3. Fosso das Cinzas** (`fosso_das_cinzas`) | Brasa Errante (`brasa_errante`) | Grau 2 | 2 | Controlador | Controlar onde cai a escória e abatê-la fora das poças | *A Fornalha Morta do Fosso* |
 | **3. Fosso das Cinzas** (`fosso_das_cinzas`) | Baluarte de Cinza (`baluarte_de_cinza`) | Grau 1 | 3 | Bruto | Contornar a frente blindada e punir a recuperação sísmica | *A Fornalha Morta do Fosso* |
 | **3. Fosso das Cinzas** (`fosso_das_cinzas`) | Colosso de Cinza (`colosso_de_cinza`) | Grau Especial | 4 | Solo/Chefe | Evacuar arcos de `260 px` e punir a grade torácica aberta | *A Fornalha Morta do Fosso* |
-| **4. Santuário Partido** (`santuario_partido`) | Fenda Errante (`fenda_errante`) | Grau 1 | 2 | Controlador | Ler intervalos angulares e quebrar/desviar a geometria | *O Observatório Despedaçado* |
-| **4. Santuário Partido** (`santuario_partido`) | Coro Fraturado (`coro_fraturado`) | Grau 1 | 3 | Líder | Furar a linha para interromper o cântico e desarmar vínculos | *O Observatório Despedaçado* |
-| **4. Santuário Partido** (`santuario_partido`) | Arconte da Fenda (`arconte_da_fenda`) | Grau Especial | 4 | Solo/Chefe | Ler os 6 cristais, girar os 4 pilares e cronometrar o Selo `[Q]` | *O Observatório Despedaçado* |
+| **4. Santuário Partido** (`santuario_partido`) | Pêndulo Cobrador **[PROPOSTA]** (`pendulo_cobrador`) | Grau 1 | 3 | Guarda | Ler arco, prumo e volta inteira; fazer o prumo cair onde a laje não está acesa | *O Observatório Despedaçado* |
+| **4. Santuário Partido** (`santuario_partido`) | Credor da Fenda (`arconte_da_fenda`) | Grau Especial | 4 | Solo/Chefe | Ler os 6 cristais, girar os 4 pilares e cronometrar o Selo `[Q]` | *O Observatório Despedaçado* |
 
 ---
 
@@ -110,6 +111,24 @@ A Escola da Ordem de Khaeros mede o horror em **Graus** para que o medo tenha no
 
 ---
 
+### 10. Fenda Errante, o Rasgo sem Carne — Patamar 2 | Controlador | O Limiar da Beira
+
+> **ID Canônico:** `fenda_errante` · **Escala da Ordem:** Grau 1 · **Família Visual:** Ruptura Viva (geométrica e sem corpo orgânico) · **Fauna exclusiva:** só do Limiar (movida do Santuário em 2026-11-24; a numeração histórica #10 foi mantida)
+
+- **Ecologia do Colapso:** Uma fenda que não fechou e anda, observada só no Limiar; a causa não é explicada (decidido pelo usuário em 2026-11-29). Não possui carne nem osso, alimenta-se de pressão residual e anuncia-se por um estalo agudo de vidro se partindo em câmera lenta, cheiro metálico de ar rarefeito e um ponto de sucção que torce a poeira em espiral antes de se rasgar.
+- **Silhueta e Leitura Visual:** Rasgo vertical negro em cunha flutuante cercado por seis estilhaços angulosos orbitais em simetria radial, com uma linha central magenta-elétrica cortando o vazio. Durante a preparação, os seis estilhaços retraem-se em direção ao núcleo formando uma estrela fechada e apontando exatamente os seis vetores de disparo.
+- **Comportamento e IA de Combate:**
+  - *Abertura:* Desliza suavemente até o cruzamento central da câmara ou entre pilares, convertendo o espaço aberto num tabuleiro de ângulos restritos.
+  - *Loop Principal:* Flutua em órbita curta acumulando pressão e dispara anéis simultâneos de seis projéteis em todas as direções, obrigando o jogador a ler intervalos em movimento enquanto lida com outras ameaças.
+  - *Gatilho de Pressão (Estado Crítico):* Abaixo de 50% de Vida, inverte o giro dos seis estilhaços e passa a disparar um segundo anel defasado em `30°` logo após o primeiro, fechando os vãos seguros de quem ficou estático.
+- **Kit de Habilidades:**
+  - **Passiva de Identidade — *Corpo Sem Lastro*:** Flutua imune a perigos rasteiros do piso; em contrapartida, golpes pesados a empurram facilmente e giram o alinhamento de seus seis estilhaços, permitindo ao jogador redirecionar a geometria da rajada durante o preparo.
+  - **Ataque Assinatura — *Coroa de Seis Estilhaços*:** Contrai os seis fragmentos com seis linhas radiais telegrafadas (`0,60 s`) e dispara um anel simultâneo de projéteis em `60°`; posicionar-se nos corredores vazios ou cruzar o anel usando a invulnerabilidade da esquiva abre janela limpa para abatê-la na recarga.
+  - **Habilidade de Pressão/Reação — *Colapso Defasado*:** Abaixo de 50% de Vida, dispara após `0,55 s` um segundo anel girado em `30°` no eixo oposto, obrigando reposicionamento contínuo ou interrupção agressiva antes que o segundo ciclo arme.
+- **Recompensa e Espólio (Loot):** **[TODO]** Os itens anteriores (*Estilhaço de Cúpula Partida* e *Diapasão de Cristal Azul-Gelo*, "fragmento do Santuário original") citam outro reino; continuam suspensos: a origem foi decidida, os espólios não. Nenhum substituto inventado.
+
+---
+
 ### Ficha de Ambiente Ativo — Região 1: *As Lajes Suspensas da Beira*
 
 - **Efeito Passivo do Terreno:** **Tributo da Hesitação** — A pedra suspensa cobra movimento constante em troca de apoio; permanecer mais de `3 s` sobre o mesmo quadrante faz subir uma geada fria de tinta que reduz gradualmente a velocidade de caminhada até o jogador se deslocar ou esquivar, desestimulando defesa estática.
@@ -126,11 +145,11 @@ A Escola da Ordem de Khaeros mede o horror em **Graus** para que o medo tenha no
 
 ---
 
-### 4. Anomalia Menor, o Olho do Fluxo Cru — Patamar 1 | Controlador | Veio Instável *(desgarradas alcançam o Limiar)*
+### 4. Anomalia Menor, o Olho do Fluxo Cru — Patamar 1 | Controlador | Veio Instável
 
 > **ID Canônico:** `anomalia_menor` · **Escala da Ordem:** Grau 3 · **Família Visual:** Anomalia (forma imitada com excesso)
 
-- **Ecologia do Colapso:** Condensada onde o excesso de Fluxo cru coagula sobre as paredes do Veio Instável (com exemplares desgarrados vazando ocasionalmente até o Limiar), esta criatura imita patas anfíbias em excesso enquanto suga energia bruta das fissuras do piso. Sua presença é denunciada por um zumbido elétrico em dois tempos e pelo cheiro acre de ozônio queimado saindo de crostas cristalinas magenta nos cantos da câmara.
+- **Ecologia do Colapso:** Condensada onde o excesso de Fluxo cru coagula sobre as paredes do Veio Instável (só ali: nenhum exemplar vive fora do Veio), esta criatura imita patas anfíbias em excesso enquanto suga energia bruta das fissuras do piso. Sua presença é denunciada por um zumbido elétrico em dois tempos e pelo cheiro acre de ozônio queimado saindo de crostas cristalinas magenta nos cantos da câmara.
 - **Silhueta e Leitura Visual:** Massa baixa, larga e assimétrica de contorno duro, coroada por um leque irregular de cristais facetados retos e um único núcleo emissor circular bem aberto no centro frontal. Durante o preparo, os cristais laterais se inclinam para frente enquanto o núcleo magenta se contrai num ponto intenso, marcando sem ambiguidade o instante do tiro.
 - **Comportamento e IA de Combate:**
   - *Abertura:* Recua nos primeiros passos para os flancos ou atrás de pilares de obsidiana, buscando linha limpa de tiro cruzando o centro da câmara.
@@ -278,47 +297,24 @@ A Escola da Ordem de Khaeros mede o horror em **Graus** para que o medo tenha no
 
 ---
 
-### 10. Fenda Errante, o Rasgo sem Carne — Patamar 2 | Controlador | Santuário Partido *(correntes arrastam exemplares ao Veio Instável)*
+### 11. Pêndulo Cobrador **[PROPOSTA]** — Guarda (elite fixo) | Observatório Despedaçado
 
-> **ID Canônico:** `fenda_errante` · **Escala da Ordem:** Grau 1 · **Família Visual:** Ruptura Viva (geométrica e sem corpo orgânico)
+> **ID:** `pendulo_cobrador` (hoje roda como `coro_fraturado` no código) · **Escala da Ordem:** Grau 1 (decidido pelo usuário em 2026-11-29) · **Canon level:** `Under Review` · **Substitui o Coro Fraturado** (removido: gramática de Eco, família do Eco Perdido). Fonte: `design/levels/reino-observatorio-despedacado.md` §2.
 
-- **Ecologia do Colapso:** Nascida diretamente da cicatriz vertical que partiu a cúpula de cristal do Santuário (com espécimes à deriva frequentemente arrastados pelas correntes de Fluxo até o Veio Instável), a Fenda Errante não possui carne nem osso e alimenta-se da pressão residual de Expansões de Domínio rompidas. Anuncia-se por um estalo agudo de vidro se partindo em câmera lenta, cheiro metálico de ar rarefeito e um ponto de sucção que torce a poeira em espiral antes de se rasgar.
-- **Silhueta e Leitura Visual:** Rasgo vertical negro em cunha flutuante cercado por seis estilhaços angulosos orbitais em simetria radial, com uma linha central magenta-elétrica cortando o vazio. Durante a preparação, os seis estilhaços retraem-se em direção ao núcleo formando uma estrela fechada e apontando exatamente os seis vetores de disparo.
-- **Comportamento e IA de Combate:**
-  - *Abertura:* Desliza suavemente até o cruzamento central da câmara ou entre pilares, convertendo o espaço aberto num tabuleiro de ângulos restritos.
-  - *Loop Principal:* Flutua em órbita curta acumulando pressão e dispara anéis simultâneos de seis projéteis em todas as direções, obrigando o jogador a ler intervalos em movimento enquanto lida com outras ameaças.
-  - *Gatilho de Pressão (Estado Crítico):* Abaixo de 50% de Vida, inverte o giro dos seis estilhaços e passa a disparar um segundo anel defasado em `30°` logo após o primeiro, fechando os vãos seguros de quem ficou estático.
-- **Kit de Habilidades:**
-  - **Passiva de Identidade — *Corpo Sem Lastro*:** Flutua imune a perigos rasteiros do piso; em contrapartida, golpes pesados a empurram facilmente e giram o alinhamento de seus seis estilhaços, permitindo ao jogador redirecionar a geometria da rajada durante o preparo.
-  - **Ataque Assinatura — *Coroa de Seis Estilhaços*:** Contrai os seis fragmentos com seis linhas radiais telegrafadas (`0,60 s`) e dispara um anel simultâneo de projéteis em `60°`; posicionar-se nos corredores vazios ou cruzar o anel usando a invulnerabilidade da esquiva abre janela limpa para abatê-la na recarga.
-  - **Habilidade de Pressão/Reação — *Colapso Defasado*:** Abaixo de 50% de Vida, dispara após `0,55 s` um segundo anel girado em `30°` no eixo oposto, obrigando reposicionamento contínuo ou interrupção agressiva antes que o segundo ciclo arme.
-- **Recompensa e Espólio (Loot):**
-  - *Material:* **Estilhaço de Cúpula Partida** — cristal de refração pura usado em alquimia de precisão e amplificação de alcance de técnicas.
-  - *Gancho Narrativo / Item Raro:* **Diapasão de Cristal Azul-Gelo** — fragmento arquitetônico do Santuário original que ainda ressoa em nota limpa perto de Monólitos de Lore, lembrando a harmonia anterior à ruptura.
+- **Ecologia do Colapso:** Instrumento de medir que ganhou função de cobrança: serve à Cobrança do reino e pune quem fica "emprestando" (sobre lajes acesas). Nome é instrumento ("Pêndulo") mais função ("Cobrador"); não é pessoa, Eco nem voz. **Sem origem inventada.**
+- **Silhueta e Leitura Visual:** Vertical e pesada embaixo, inclinada cerca de 25° mesmo parada. Um meio-arco partido de bronze oxidado verde-acinzentado (nunca dourado) paira no alto; dele desce uma corrente curta e, na ponta, um prumo cônico de cristal maior que o arco, com rachaduras acesas por dentro. Sem rosto, membros ou esfera. Coroa de espinhos de elite no topo do arco. Leitura: pelo prumo e pelo arco, nada parecido com a Sentinela do Pórtico, o Ponteiro Solto, o Astrolábio ou o Prisma.
+- **Comportamento e IA de Combate:** guarda fora do orçamento de onda; três padrões de formas diferentes.
+  - **Oscilação** (setor 140°, r 300 px, preparo 0,85 s): o peso recua até o alto do arco e para no ar.
+  - **Prumo** (círculo r 130 px, preparo 0,95 s): a corrente estica e range e a sombra cresce no chão. Mira primeiro uma laje acesa com o jogador dentro, se houver; o Prumo que cai numa laje acesa a faz vencer na hora.
+  - **Contrapeso** (anel 120–260 px em volta do guarda, preparo 1,05 s): o arco gira 90° devagar e as lajes no alcance tremem; soma 30 passos de dívida a cada laje acesa que cruza.
+- **Decisão tática central:** ler os três telégrafos e não deixar o Prumo cair numa laje acesa que o jogador emprestou.
+- **Recompensa e Espólio (Loot):** *Material:* **Prumo de Cristal Rachado [PROPOSTA]**. Sem gancho narrativo (Lore Freeze). O gancho anterior da "sexta voz" saiu junto com o Coro e foi abandonado no Alpha (decidido pelo usuário em 2026-11-29).
 
 ---
 
-### 11. Coro Fraturado, o Eco das Cinco Vozes — Patamar 3 | Líder | Santuário Partido
+### 12. Credor da Fenda, a Cicatriz da Ambição — Patamar 4 | Solo/Chefe | Santuário Partido
 
-> **ID Canônico:** `coro_fraturado` *(nova criatura)* · **Escala da Ordem:** Grau 1 · **Família Visual:** Eco Cerimonial Composto (halo partido)
-
-- **Ecologia do Colapso:** Formado pelos restos fundidos de cinco oficiantes do Santuário que tentaram sustentar um Selo conjunto no segundo em que a cúpula ruiu, o Coro Fraturado alimenta-se da cadência de combate e da ressonância de Fluxo das maldições ao seu redor. Antes de entrar em cena, um acorde dissonante de cinco vozes fora de tempo vibra nos ossos do maxilar do Iniciado, acompanhado por cheiro frio de incenso velho e cinco anéis concêntricos finos riscados no pó das lajes.
-- **Silhueta e Leitura Visual:** Figura alta e levitante envolta em túnica clerical rasgada em tinta preta sem rosto central, coroada por um halo quebrado de cinco placas-máscara em arco; feixes finos de dourado rachado por magenta conectam seu halo aos aliados fortalecidos, revelando instantaneamente sua rede de comando. Ao preparar o cântico, as cinco placas expandem-se em coroa aberta ao redor do vácuo da cabeça.
-- **Comportamento e IA de Combate:**
-  - *Abertura:* Recua para a retaguarda da câmara logo no primeiro segundo e ancora vínculos de ressonância em até dois aliados próximos, estabelecendo prioridade imediata de alvo.
-  - *Loop Principal:* Mantém distância protegida atrás de Fendas Errantes ou lacaios, alternando cânticos de sincronia (que aceleram recuperações aliadas e erguem barreiras breves) com repulsões concêntricas se o jogador romper a linha.
-  - *Gatilho de Pressão (Estado Crítico):* Quando perde todos os aliados vinculados ou cai abaixo de 50% de Vida, desfaz o coro em **Solo Dissonante**, substituindo suporte por pulsos rítmicos de área em três anéis consecutivos que pressionam todo o espaço da câmara.
-- **Kit de Habilidades:**
-  - **Passiva de Identidade — *Regência da Dissonância*:** Vincula até 2 aliados visivelmente na câmara, acelerando seus ciclos de ataque e renovando escudo leve; obriga o jogador a furar a formação para silenciar o Líder em vez de travar uma guerra de atrito contra aliados protegidos.
-  - **Ataque Assinatura — *Cântico da Ruptura*:** Carrega um anel concêntrico de expansão (`0,65 s` de preparo claro e vulnerável a golpe pesado `"Quebrou!"`); se concluído, empurra quem está perto e sincroniza um disparo imediato dos aliados vinculados — interrompê-lo atordoa o Coro e desfaz instantaneamente todos os escudos da sala.
-  - **Habilidade de Pressão/Reação — *Requiém Fraturado*:** Abaixo de 50% de Vida ou isolado sem aliados, estilhaça o halo em três anéis concêntricos sequenciais (`interno → médio → externo`), exigindo esquiva rítmica para dentro dos anéis já detonados a fim de fechar distância e finalizar o abate.
-- **Recompensa e Espólio (Loot):**
-  - *Material:* **Corda Vocal de Cristal Dissonante** — filamento ressonante colhido do halo quebrado, usado em elixires de carga acelerada de Selo e amplificadores de Domínio.
-  - *Gancho Narrativo / Item Raro:* **Partitura Rasgada dos Cinco Selos** — placa de marfim que registra o coro cerimonial das cinco filosofias, mas traz no rodapé uma sexta voz raspada às pressas com cinzel — indício de uma omissão deliberada na fundação do Santuário.
-
----
-
-### 12. Arconte da Fenda, a Cicatriz da Ambição — Patamar 4 | Solo/Chefe | Santuário Partido
+> **Nome:** Credor da Fenda; é a criatura antes chamada Arconte da Fenda (decidido pelo usuário em 2026-11-29). O id `arconte_da_fenda` fica até a história de renomeação. Fonte: `reino-observatorio-despedacado.md` §3.
 
 > **ID Canônico:** `arconte_da_fenda` · **Escala da Ordem:** Grau Especial · **Família Visual:** Regente de Fenda (levitante, seis cristais orbitais)
 
@@ -326,14 +322,14 @@ A Escola da Ordem de Khaeros mede o horror em **Graus** para que o medo tenha no
 - **Silhueta e Leitura Visual:** Entidade régia levitante de proporções alongadas e contorno rasgado em tinta profunda, sem pés tocando as lajes, cortada no centro do torso por uma fenda vertical brilhante em magenta-dourado e emoldurada por seis cristais facetados em hexágono perfeito. Antes mesmo de o chão iluminar, os seis cristais reorganizam-se em formações distintas (leque horizontal, círculo de invocação ou cruz de corte), funcionando como telégrafo vivo na própria silhueta.
 - **Comportamento e IA de Combate:**
   - *Abertura:* Paira acima da fenda central cercado pelos quatro pilares do Santuário, abre cinco cristais em leque frontal e dispara uma primeira rajada veloz para medir o domínio de cobertura e esquiva do Iniciado.
-  - *Loop Principal:* Alterna deslocamentos curtos em dobra entre quadrantes dos pilares, rajadas em leque de cinco projéteis rápidos e invocações controladas de Ecos Perdidos nos flancos para impedir que o jogador fique escondido atrás da mesma coluna.
+  - *Loop Principal:* Alterna deslocamentos curtos em dobra entre quadrantes dos pilares, rajadas em leque de cinco projéteis rápidos e invocações controladas de Ponteiros Soltos **[PROPOSTA]** nos flancos (Eco Perdido é só do Limiar) para impedir que o jogador fique escondido atrás da mesma coluna.
   - *Gatilho de Pressão (Estado Crítico):* Abaixo de 50% de Vida, ativa **Reescrita do Santuário**: a fenda vertical do altar alarga-se, os seis cristais passam a disparar leques duplos cruzados (cinco projéteis seguidos de fechamento angular) e cada invocação é acompanhada por um rasgo linear atravessando a arena, testando o domínio pleno do Selo `[Q]` e da Expansão de Domínio.
 - **Kit de Habilidades:**
   - **Passiva de Identidade — *Sexteto Orbital*:** Armadura absoluta contra cambaleio, imobilização e `"Quebrou!"`; seus seis cristais orbitais anunciam geometricamente cada padrão meio segundo antes do disparo, recompensando jogadores que leem silhueta e piso simultaneamente.
   - **Ataque Assinatura — *Leque dos Cinco Juízos*:** Alinha cinco cristais à frente (`0,55 s` de preparo em corredores nítidos) e dispara cinco projéteis velozes em leque amplo; girar pelos quatro pilares do Santuário ou atravessar o eixo central na esquiva abre a principal janela de punição para encaixar combos e o Selo `[Q]` antes da próxima dobra.
-  - **Habilidade de Pressão/Reação — *Decreto da Fenda Vertical*:** Ao atingir 50% de Vida e nos picos da Fase 2, traça uma linha longa de ruptura espacial no eixo da câmara (`0,70 s` de aviso) enquanto invoca Ecos Perdidos nos flancos opostos, forçando limpeza limpa na rotação ou contra-abertura da Expansão de Domínio do Iniciado.
+  - **Habilidade de Pressão/Reação — *Decreto da Fenda Vertical*:** Ao atingir 50% de Vida e nos picos da Fase 2, traça uma linha longa de ruptura espacial no eixo da câmara (`0,70 s` de aviso) enquanto invoca Ponteiros Soltos **[PROPOSTA]** nos flancos opostos, forçando limpeza limpa na rotação ou contra-abertura da Expansão de Domínio do Iniciado.
 - **Recompensa e Espólio (Loot):**
-  - *Material:* **Coração de Fenda Selado** — singularidade estável colhida do eixo do Arconte, catalisador supremo de reforja e alquimia de Domínio.
+  - *Material:* **Coração de Fenda Selado** — singularidade estável colhida do eixo do Credor, catalisador supremo de reforja e alquimia de Domínio.
   - *Gancho Narrativo / Item Raro:* **Lascas da Cúpula de Cristal Azul-Gelo** — seis estilhaços que, reunidos sob a luz quente do Campus, não refletem o rosto do Iniciado, mas a silhueta distante de uma cratera além do quarto círculo.
 
 ---
@@ -343,24 +339,55 @@ A Escola da Ordem de Khaeros mede o horror em **Graus** para que o medo tenha no
 - **Efeito Passivo do Terreno:** **Ressonância de Domínio Desfeito** — As lajes flutuantes de cristal azul-gelo preservam o eco de Expansões anteriores; sempre que o jogador ou um chefe ativa uma técnica de grande custo de Fluxo, o piso ressoa por `3 s` ampliando levemente o ganho de Fluxo por acertos limpos, premiando agressividade precisa.
 - **Perigos Dinâmicos:**
   1. **Cicatrização da Fenda Vertical:** Periodicamente, fendas finas rasgam as juntas entre as lajes flutuantes (`0,85 s` de linha magenta nítida) antes de se fecharem com estalo gravitacional que fere e puxa quem permanece sobre a emenda, exigindo transições constantes entre lajes.
-  2. **Refração de Cristal Caído:** Projéteis inimigos (de Fendas Errantes ou do Arconte) que acertam as arestas de cristal quebrado nas bordas externas dividem-se em dois estilhaços lentos em `45°`, punindo quem recua encostado às paredes em vez de girar pelos pilares centrais.
-- **Neutralização / Uso a Favor:** **Sintonizar os Pilares de Cristal** — Os quatro pilares íntegros do Santuário absorvem descargas inimigas sem refração e acumulam carga azul-dourada visível; acertar um pilar carregado com golpe pesado dispara uma onda purificadora que apaga projéteis próximos, atordoa brevemente inimigos menores e quebra escudos de líderes como o Coro Fraturado.
+  2. **Refração de Cristal Caído:** Projéteis inimigos (de atiradores do reino ou do Credor) que acertam as arestas de cristal quebrado nas bordas externas dividem-se em dois estilhaços lentos em `45°`, punindo quem recua encostado às paredes em vez de girar pelos pilares centrais.
+- **Neutralização / Uso a Favor:** **Sintonizar os Pilares de Cristal** — Os quatro pilares íntegros do Santuário absorvem descargas inimigas sem refração e acumulam carga azul-dourada visível; acertar um pilar carregado com golpe pesado dispara uma onda purificadora que apaga projéteis próximos, atordoa brevemente inimigos menores.
+
+---
+
+## Fauna exclusiva dos reinos novos **[PROPOSTA]**
+
+> **Canon level:** `Under Review`. Lista exata: as espécies marcadas "nova" em `design/levels/fauna-exclusiva-arte-nova.md` (o Pêndulo Cobrador está na entrada nº 11 acima). Lore Freeze: sem origem, espólio nem gancho narrativo inventados; fichas só de leitura e comportamento, com dados dos GDDs de reino. Ver a pendência de grau e escala da Ordem na lista de TODOs ao fim.
+
+### Íbex de Basalto — Escarpas Suspensas | Guarda (`ibex_de_basalto`) **[PROPOSTA]**
+- **Silhueta:** quadrúpede alto de montanha, mais alto que comprido, chifres grandes de cristal facetado em espiral, cascos que ficam um instante no ar quando a gravidade hesita. Basalto escuro contra o ar lavanda; coroa de espinhos de elite no topo.
+- **Comportamento:** *Sacudida de Lascas* (leque, preparo 0,82 s: balança os chifres e solta lascas); *Patada Suspensa* (anel de 6, preparo 0,85 s: pisa, 6 pedras flutuam 0,5 s e partem em anel); *Varredura de Beirada* (chifrada lateral, setor 110°, r 300 px, preparo 1,00 s, empurra 140 px para a beirada).
+- **Decisão tática:** a Patada é a Hesitação em forma de golpe; a Varredura é a beirada letal.
+
+### Ponteiro Solto — Observatório Despedaçado | Comum e lacaio do chefe (`ponteiro_solto`) **[PROPOSTA]**
+- **Silhueta:** agulha longa, larga e diagonal, de bronze escurecido e cristal, girando sobre a ponta, que é magenta.
+- **Comportamento:** *Tique Duplo* (trava e treme duas vezes antes de 2 disparos, preparo 0,66 s); *Salto de Hora* (teleporte de 180 px para dentro de uma laje acesa, se houver, preparo 0,50 s; aponta para a laje alvo no preparo). Fecha o trio de instrumentos com o Astrolábio e o Prisma.
+- **Decisão tática:** busca o empréstimo; o jogador o pune com a Cobrança.
+
+### Lacraia de Elos — Fendas Cinzentas | Comum (`lacraia_de_elos`) **[PROPOSTA]**
+- **Silhueta:** centopeia alta de argolas grossas de corrente partida, terço da frente reto e inclinado, pinça de dois ganchos, patas grossas de ferro; cabeça de argola com 2 cristais magenta. Não pode ler como o Rastejador de Espinho.
+- **Comportamento:** *Investida de Elos* (encolhe os elos como mola e dispara em linha, preparo 0,48 s; para nos monólitos); *Rabo de Argola* (setor de 160° para trás, r 140 px, só com o jogador atrás dela, preparo 0,60 s; a cauda sobe em gancho e os elos chacoalham).
+- **Decisão tática:** usar o monólito contra a investida; o Rabo pune quem a contorna.
+
+### Larva Pálida — Garganta da Beira | Comum e lacaio do chefe (`larva_palida`) **[PROPOSTA]**
+- **Silhueta:** larva curta, larga e segmentada, anéis que se abrem ao escavar, mandíbulas de cristal pálido, cor de areia-osso.
+- **Comportamento:** *Bote* (recua o corpo em sanfona, preparo 0,48 s); *Emergir sob o Jogador* (círculo r 110 px no ponto marcado ao enterrar, preparo 0,70 s; a areia rodopia e sobe). Escava; a luz a nega.
+- **Decisão tática:** ler a marca na areia e sair do ponto antes de emergir.
+
+### Espécies fora de uso (não reaproveitar em nenhum reino)
+Eco Fraturado (Observatório) e Eco do Veio (Garganta): variações do Eco Perdido. Espreitador da Névoa (Floresta): repetia o Espreitador da Fenda. Sentinela de Basalto (Escarpas) e Mastim dos Grilhões (Fendas): repetiam a Sentinela do Pórtico e o Vulto Mudo. Coro Fraturado (Observatório): gramática de Eco; substituído pelo Pêndulo Cobrador. Eco Perdido é o único Eco do Alpha. (Fonte: `design/levels/fauna-exclusiva-arte-nova.md`.)
 
 ---
 
 ## Verificação de Consistência e Notas Interdisciplinares
 
 ### Consistência de Cânone (`Contradictions Check`)
-1. **Distribuição Regional das 12 Criaturas (3 por Círculo):**
-   - `anomalia_menor` tem seu ninho primário no **Veio Instável** (`veio_instavel`), onde o Fluxo cru brota em excesso; a ecologia preserva explicitamente que exemplares desgarrados vazam para o **Limiar da Beira**, mantendo consistência com `game-concept.md` e os encontros iniciais.
-   - `fenda_errante` tem sua origem primária no **Santuário Partido** (`santuario_partido`), nascendo da cúpula partida; a ecologia preserva que correntes de pressão arrastam exemplares até o **Veio Instável**, mantendo consistência total com o relato do batedor em `eco_veio_02` (`codex_historia.gd`).
+1. **Fauna exclusiva por reino (emenda 2026-11-24):**
+   - `anomalia_menor` vive só no **Veio Instável**; as "desgarradas no Limiar" foram removidas.
+   - `fenda_errante` vive só no **Limiar da Beira**; a origem no Santuário e a deriva para o Veio foram removidas. Origem no Limiar sem causa explicada (decidido pelo usuário em 2026-11-29). O relato `eco_veio_02` (`codex_historia.gd`) passa a citar a Anomalia do Veio (decidido pelo usuário em 2026-11-29); a troca no código é da Programação, com o texto de `design/narrative/proposta-pontos-bestiario.md`.
+   - Cada reino tem agora criaturas só suas (ver tabela da matriz e a seção *Fauna exclusiva dos reinos novos*). Distribuição: 12 entradas nas 4 regiões do doc original, com o Pêndulo Cobrador no lugar do Coro Fraturado.
 2. **Dualidade Hostil vs. Pactuada (`maldicoes.md` & `chefes.md`):**
    - `vulto_mudo`, `espreitador_da_fenda`, `baluarte_de_cinza` e `soberano_do_limiar` preservam integralmente suas silhuetas, nomes de habilidades (*Paredes de Sombra*, *Rastro Cortante*, *Quebra-Limiar*, *Cratera de Cinza*, *Garra do Véu Rasgado*, *Irrupção do Limiar*, *Pulso de Soberania*, *Convergência da Fenda*) e a regra visual do Art Bible §3.3 (selvagens exibem magenta nu; pactuadas usam amarras/fios cor de osso e nunca expõem magenta em repouso).
 3. **Lore Freeze (Pilar P5):**
    - Nenhum texto inventa cosmologia paralela para a causa do Colapso, a Mentira ou os 7 Invioláveis; todos os ganchos de espólio operam como fragmentos investigativos abertos.
 
 ### Sinalizações para Coordenação (Pós-Aprovação)
-- **`game-designer`:** Validar em GDDs futuros (`ia-inimigos`, `camaras-e-ondas`, `chefes` pós-MVP e economia/crafting) os parâmetros numéricos exatos de `brasa_errante`, `coro_fraturado`, os kits expandidos de Patamar 2–4 fora do MVP, os 4 Ambientes Ativos e a tabela de conversão dos 12 materiais de espólio.
+- **`game-designer`:** Validar em GDDs futuros (`ia-inimigos`, `camaras-e-ondas`, `chefes` pós-MVP e economia/crafting) os parâmetros numéricos exatos de `brasa_errante`, `pendulo_cobrador`, as 4 espécies novas da seção de fauna exclusiva, os kits expandidos de Patamar 2–4 fora do MVP, os 4 Ambientes Ativos e a tabela de conversão dos 12 materiais de espólio.
 - **`level-designer`:** Incorporar a geometria de interação dos 4 Ambientes Ativos (lajes periféricas no Limiar, fissuras diagonais no Veio, grelhas/válvulas no Fosso, pilares sintonizáveis/bordas refrativas no Santuário) respeitando a regra de chão limpo para telégrafos.
-- **`art-director`:** Validar os sprites 2D de `brasa_errante` (cascas de escória orbitais) e `coro_fraturado` (halo partido de cinco placas) no teste da miniatura em `48 px` e garantir que a paleta de brasa-magenta do Fosso jamais compita com os telégrafos SDF.
-- **`narrative-director`:** Aprovar promoção de `Provisional` para `Established` das 2 novas criaturas (`brasa_errante`, `coro_fraturado`) e dos 12 ganchos narrativos de espólio (especialmente a pista da sexta voz na *Partitura Rasgada dos Cinco Selos* e o cinzel da Transmutação no Fosso).
+- **`art-director`:** Validar os sprites 2D de `brasa_errante` (cascas de escória orbitais) e `pendulo_cobrador` (arco e prumo de cristal) no teste da miniatura em `48 px` e garantir que a paleta de brasa-magenta do Fosso jamais compita com os telégrafos SDF.
+- **`narrative-director`:** Aprovar promoção de `Provisional` para `Established` da criatura `brasa_errante` e dos ganchos narrativos de espólio (o cinzel da Transmutação no Fosso). A pista da "sexta voz" na *Partitura Rasgada dos Cinco Selos* foi abandonada no Alpha (decidido pelo usuário em 2026-11-29); fica só como nota interna.
+- **TODOs em aberto para o usuário:** (1) a (5) fechados (decidido pelo usuário em 2026-11-29; ver `design/narrative/proposta-pontos-bestiario.md`), salvo os espólios da Fenda Errante, que seguem em aberto; (6) nomes de golpes novos [PROPOSTA]; (7) `codex_historia.gd`, `bioma_fauna.gd` e `world_view.gd` ainda usam `coro_fraturado` (programação).

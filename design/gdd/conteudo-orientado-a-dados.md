@@ -1616,6 +1616,22 @@ AC-12, AC-39, AC-47 e AC-48. A 2ª passada do cross-review
 (`gdd-cross-review-2026-11-06b.md`) mudou AC-39 (token inteiro) e AC-51
 (recarga que termina em Falhou).
 
+### Dados legados do Limiar — decidido por recomendação (2026-11-24)
+
+1. **Espelho do cânone, intocável:** `inimigos.csv`, `regioes.csv`, `limiar.tres` e os
+   `.tres` de `assets/data/inimigos/` ficam como estão. `paridade_do_canone_test.gd` exige
+   o pool `eco_perdido, anomalia_menor, fenda_errante` no id `limiar`. Servem só à paridade
+   e à fixture linear, não à árvore do Alpha.
+2. **Alpha:** `limiar_da_beira` = `eco_perdido`, `vulto_mudo`, `fenda_errante` (era
+   `corvo_sineiro`); `anomalia_menor` é só do `veio_instavel`.
+3. **Colisão:** a `fenda_errante` do cânone é `arremetida` (Vida 46) e a do Alpha atira; a
+   `anomalia_menor` também muda de Vida (24 → 38). Um mesmo id não cabe duas vezes num
+   catálogo: os valores do Alpha vão para um catálogo separado (`assets/data_alpha/`, que
+   hoje nada carrega). Como carregá-lo é da Arquitetura (ADR-0004).
+4. **Até lá:** a Programação mantém `corvo_sineiro` no código. Trocar o id antes do
+   catálogo separado quebra a paridade.
+5. `fragmentos_chefe` 24 em `limiar.tres` fica no espelho; o Alpha usa Economia F3-A (2).
+
 ## Open Questions
 
 | # | Pergunta | Dono | Resolver até |

@@ -452,7 +452,9 @@ padrão repetido" é sintoma da lista de anti-superficialidade.
 1. **Escolha determinística, sem RNG.** Ao entrar em `Preparo`, a IA escolhe, na ordem
    da lista, o 1º padrão cuja `condicao` vale **e** que não foi o último usado. Se só o
    último vale, usa o último. `condicao`: `sempre`; `perto` (`dist ≤
-   dist_condicao_px`); `longe` (`dist > dist_condicao_px`). O fluxo `ia` do RNG continua
+   dist_condicao_px`); `longe` (`dist > dist_condicao_px`);
+   `atras` (`dist ≤ dist_condicao_px` e o alvo no semiplano de trás,
+   `dot(direção, alvo − posição) < 0`) — decidido por recomendação (2026-11-24), para o Rabo de Argola. O fluxo `ia` do RNG continua
    só nas esperas (R3, R7).
 2. **Leitura (P3).** Os padrões de uma espécie diferem na forma do telégrafo **ou** no
    preparo (`|ΔP| ≥ 0,15 s`). Todo `preparo_s ≥ 0,40 s`.
@@ -506,16 +508,21 @@ padrão repetido" é sintoma da lista de anti-superficialidade.
 | 5 | comum | `gargula_de_escarpa` | lunge → retangulo | salto (circulo), `longe` | — |
 | 5 | comum | `atirador_de_lasca` | leque → setor | disparo perfurante (retangulo) | — |
 | 5 | comum | `abutre_basaltico` | lunge → retangulo | mergulho (circulo) | — |
-| 5 | guarda | `sentinela_hexagonal` | leque → setor | anel de projéteis | varredura que empurra para a beirada (setor) |
-| 6 | comum | `fenda_errante` | eco_duplo → 2 disparos | teleporte curto | — |
+| ~~5~~ | ~~guarda~~ | ~~`sentinela_hexagonal`~~ | ~~leque → setor~~ | ~~anel de projéteis~~ | ~~varredura que empurra para a beirada (setor)~~ |
+| 5 | guarda | `ibex_de_basalto` | leque → setor (Sacudida) | anel de 6 (Patada Suspensa) | setor 110° que empurra para a beirada (Varredura) |
+| ~~6~~ | ~~comum~~ | ~~`fenda_errante`~~ | ~~eco_duplo → 2 disparos~~ | ~~teleporte curto~~ | — |
+| 6 | comum | `ponteiro_solto` | eco_duplo → 2 disparos (Tique Duplo) | teleporte curto (Salto de Hora) | — |
 | 6 | comum | `acolito_fraturado` | leque → setor | círculo de selo (circulo), `perto` | — |
 | 6 | comum | `serafim_estilhacado` | leque → setor | espiral curta (anel) | — |
-| 6 | guarda | `coro_fraturado` | ring_6 → anel | leque (setor) | pulso em 3 anéis sucessivos (anel) |
+| ~~6~~ | ~~guarda~~ | ~~`coro_fraturado`~~ | ~~ring_6 → anel~~ | ~~leque (setor)~~ | ~~pulso em 3 anéis sucessivos (anel)~~ |
+| 6 | guarda | `pendulo_cobrador` | setor (Oscilação) | circulo, `longe` (Prumo) | anel (Contrapeso) |
 | 7 | comum | `flagelado_de_ferro` | strike → setor | chicote longo (retangulo), `longe` | — |
 | 7 | comum | `arremessador_de_elo` | acelerado → disparo | elo que puxa 45 px (retangulo) | — |
-| 7 | comum | `mastim_grilhoes` | lunge → retangulo | mordida dupla (setor), `perto` | — |
+| ~~7~~ | ~~comum~~ | ~~`mastim_grilhoes`~~ | ~~lunge → retangulo~~ | ~~mordida dupla (setor), `perto`~~ | — |
+| 7 | comum | `lacraia_de_elos` | lunge → retangulo (Investida de Elos) | setor 160°, `atras` (Rabo de Argola) | — |
 | 7 | guarda | `carcereiro_acorrentado` | lunge → retangulo | correntes em anel | arremesso que prende nas correntes do chão (leque) |
-| 8 | comum | `larva_do_vazio` | lunge → retangulo | emergir sob o jogador (circulo), `longe` | — |
+| ~~8~~ | ~~comum~~ | ~~`larva_do_vazio`~~ | ~~lunge → retangulo~~ | ~~emergir sob o jogador (circulo), `longe`~~ | — |
+| 8 | comum | `larva_palida` | lunge → retangulo (Bote) | emergir sob o jogador (circulo), `longe` | — |
 | 8 | comum | `olho_escavador` | acelerado → disparo | raio (retangulo) | — |
 | 8 | comum | `verme_lanterna` | eco_duplo → 2 disparos | pulso de luz (anel), `perto` | — |
 | 8 | guarda | `oraculo_do_abismo` | ring_6 → anel | leque (setor) | olhar em linha que a zona de luz corta (retangulo) |
@@ -530,7 +537,12 @@ padrão repetido" é sintoma da lista de anti-superficialidade.
   `serafim_estilhacado` → Prisma Partido; `carcereiro_acorrentado` → Carcaça Acorrentada;
   `larva_do_vazio` → Eco do Veio; `oraculo_do_abismo` → Sineiro Cego. As outras 19
   mantêm o nome.
-- **Colisão de id a evitar:** o nome "Fenda Errante" passa ao `corvo_sineiro` (reino 0),
+- **Ids vigentes (decidido por recomendação (2026-11-24)):** valem `ibex_de_basalto`, `ponteiro_solto`, `pendulo_cobrador`,
+  `lacraia_de_elos` e `larva_palida`; os nomes Sentinela de Basalto, Eco Fraturado, Eco do
+  Veio e Espreitador da Névoa da lista acima saíram (fauna exclusiva). **Lacaios fixos:**
+  Credor → `ponteiro_solto`; Pesadelo → `larva_palida` (já é assim em `bioma_fauna.gd`).
+  No Alpha, `fenda_errante` é só a Fenda Errante do Limiar (era `corvo_sineiro`).
+- **Superado pelo item acima.** Colisão de id a evitar: o nome "Fenda Errante" passa ao `corvo_sineiro` (reino 0),
   mas o id `fenda_errante` continua sendo o Eco Fraturado (reino 6). Se os ids forem
   trocados (Conteúdo R2-A), troque os dois na mesma passada.
 - Padrões-assinatura ligados aos nomes: o golpe do `oraculo_do_abismo` (Sineiro Cego)

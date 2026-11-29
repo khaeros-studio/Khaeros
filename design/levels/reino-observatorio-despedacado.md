@@ -90,6 +90,7 @@ jogador em laje fica entre 30% e 60% do combate (nem ignorada, nem obrigatória)
 | ~~**Coro Fraturado** ★ (`coro_fraturado`)~~ | ~~guarda~~ | ~~fora do orçamento~~ | ~~Anel de 6 (ring_6 → anel, P 0,82 s)~~ | ~~Leque (setor, P 0,85 s)~~ | ~~**O Eco que Não Concorda**: 3 anéis sucessivos (interno → médio → externo, P 1,00 s); cada anel que passa por uma laje acesa soma 30 passos à dívida dela~~ | sai: gramática de Eco (coro de vozes, "Eco que Não Concorda"), família do Eco Perdido do Limiar (decisão 16, emenda Alpha, 2026-11-24) |
 | **Pêndulo Cobrador** ★ (`pendulo_cobrador` · hoje `coro_fraturado`) [PROPOSTA] (emenda Alpha, 2026-11-24) | guarda | fora do orçamento | **Oscilação**: varredura em arco, setor 140°, r 300 px, P 0,85 s; telégrafo: o peso recua até o alto do arco e para no ar; a trajetória acende no canal de telégrafo | **Prumo**: o peso cai a prumo num ponto, circulo r 130 px, `longe` 220 px, P 0,95 s; telégrafo: a corrente estica e range, a sombra cresce no chão. Mira primeiro uma laje acesa com o jogador dentro, se houver | **Contrapeso**: o arco gira e o peso dá uma volta inteira, anel 120–260 px em volta do guarda, P 1,05 s; telégrafo: o arco gira 90° devagar e as lajes no alcance tremem | o Prumo que cai numa laje acesa a faz **vencer na hora** (Cobrança normal, preparo 0,60 s); o Contrapeso soma `pendulo_divida_por_volta` (30 passos) a cada laje acesa que cruza. Pune quem fica emprestando |
 
+- **Padrões novos:** Salto de Hora (Ponteiro), Prumo e Contrapeso (Pêndulo) valem como na tabela — decidido por recomendação (2026-11-24).
 - **Classes:** enxame, atirador e pesado (WV12 OK).
 - ~~**IA10:** Coro com dois anéis (P 0,82 e 1,00, `|ΔP|` 0,18): OK.~~ **IA10 (emenda Alpha, 2026-11-24):** o Pêndulo tem setor, círculo e anel, três formas diferentes; nenhum par de mesma forma: OK. Todos os telégrafos ≥ 0,85 s (≥ 0,4 s).
 - ~~**Epíteto do Coro:** "o Eco que Não Concorda" (proposta de nomes §3). Sai "Cinco Vozes".~~
@@ -227,8 +228,9 @@ quando uma laje fecha. Cada sala mais funda escurece um passo.
 |---|---|---|---|---|---|
 | 1 | **Prazo Curto** | evento de sala | `emboscada` (50% das seeds, fluxo `sala`) | as lajes começam com 50% de dívida | aprende-se a não entrar por reflexo |
 | 2 | **Instrumento Parado** | segredo | `santuario_cura` | um anel de bronze no flanco; interagir 3 vezes o alinha com a luz zenital; uma faixa de luz aponta para um nicho vazio da parede | registro de Codex "Instrumento sem dono" |
-| 3 | **Laje que Já Cobrou** | evento | `altar_pacto` | uma laje apagada no centro, sem efeito; ao lado, ~~o altar de pacto~~ o **Altar do Preço** (Portas R14-A; decisão 2, emenda Alpha, 2026-11-24) — leitura: o preço já foi pago por alguém | narrativa ambiental, sem recompensa |
-| 4 | **Eco do Observatório** | monólito de eco | `atrio`, `santuario_cura`, `altar_pacto` | os 3 ecos do reino | registro de Codex |
+| 3 | **Laje que Já Cobrou** | evento | `altar_preco` | uma laje apagada no centro, sem efeito; ao lado, ~~o altar de pacto~~ o **Altar do Preço** (Portas R14-A; decisão 2, emenda Alpha, 2026-11-24) — leitura: o preço já foi pago por alguém | narrativa ambiental, sem recompensa |
+| 3b | **Altar do Preço no Observatório** — decidido por recomendação (2026-11-24) | regra de sala | `altar_preco` | só a barganha comum (Portas R14-A: −15% da Vida máxima por bênção Rara). **Nenhuma laje ativa**: sem Empréstimo, dívida nem Cobrança; a laje apagada é decoração. Motivo: a dívida só conta em combate (§1.5) e a sala é pacífica | a da R14-A |
+| 4 | **Eco do Observatório** | monólito de eco | `atrio`, `santuario_cura`, `altar_preco` | os 3 ecos do reino | registro de Codex |
 | 5 | **Dívida Herdada** | evento de elite | `elite_guarda` | ao entrar, a laje mais perto do guarda já está a 70% | o jogador pode atrair ~~o Coro~~ o Pêndulo Cobrador (emenda Alpha, 2026-11-24) para ela |
 
 - **Pilar(es): Rejogabilidade, Profundidade — Evidência de conclusão:** evento 1 aparece
@@ -244,7 +246,7 @@ quando uma laje fecha. Cada sala mais funda escurece um passo.
 | 1 `emboscada` | galeria estreita de instrumentos caídos; Prazo Curto | 2 | 3 | 15–35 s |
 | 1 `santuario_cura` | nicho de observação; Instrumento Parado | 0 | 0–1 | 5–20 s |
 | 2 `combate_denso` | anel central de instrumentos | 3 | 4 | 25–60 s |
-| 2 `altar_pacto` | Laje que Já Cobrou | 0 (decorativa) | 0–1 | 5–20 s |
+| 2 `altar_preco` | Laje que Já Cobrou | 0 (decorativa) | 0–1 | 5–20 s |
 | 3 `elite_guarda` | plataforma ~~do Coro~~ do Pêndulo (emenda Alpha, 2026-11-24); Dívida Herdada | 3 | 4 | 30–60 s |
 | 4 `camara_chefe` | arena circular, 4 pilares, 4 lajes | 4 | 5 | 60–150 s |
 
@@ -296,7 +298,7 @@ repetem a devolução sem fim. O Credor é a forma que essa devolução tomou.
 | `ordem` / `tier` / `d` / `a` | 6 / 3 / 4 / 0 | Run R10-A |
 | `conexoes` | [`fendas_cinzentas`] | Run R10-A |
 | `hp_mult` / `dmg_mult` | 3,28 / 1,76 | Run F4-A (código 3,30 / 1,75) |
-| `fragmentos_chefe` | 2 (= 1 + floor(4/3)) | Run F2-A |
+| `fragmentos_chefe` | ~~2~~ **1** | ~~Run F2-A~~ Economia F3-A (corrigido em 2026-11-29) |
 | `comuns` | ~~`fenda_errante`~~ `ponteiro_solto`, `acolito_fraturado`, `serafim_estilhacado` (emenda Alpha, 2026-11-24) | §2 |
 | `guarda` | ~~`coro_fraturado`~~ `pendulo_cobrador` (emenda Alpha, 2026-11-24) | §2 |
 | `chefe` / `arena_chefe` | `arconte_da_fenda` / `arena_observatorio` [PROPOSTA] | §3 |
@@ -352,7 +354,7 @@ pendulo_divida_por_volta)` por laje acesa cruzada. Prumo numa laje acesa:
 
 **F-R6-7. Ponto fraco.** `exposto` = 90 passos, dano × 1,25, recarga 720 passos.
 
-**F-R6-8. Fragmento do chefe.** `frag_chefe = 1 + floor(4 / 3) + 0` = **2** (Economia
+**F-R6-8. Fragmento do chefe.** `frag_chefe = base_chefe` = **1** (corrigido em 2026-11-29) (Economia
 F3-A, citada pela Run).
 
 ---
@@ -421,5 +423,5 @@ F3-A, citada pela Run).
 2. ~~Pactuável: depende da R9-A (B: não; C: sim).~~ **Fechada:** não pactuável (decisão 3, emenda Alpha, 2026-11-24).
 3. Refração de projéteis nas bordas (Bestiário): entra como evento raro ou sai?
 4. `camera_zoom_sala` 1,00 contra 1,12 das regiões antigas do código.
-5. Lacaio do Credor = ~~Eco Fraturado~~ Ponteiro Solto (1º comum; emenda Alpha, 2026-11-24); o código invoca "Ecos Perdidos" (reino 0) e vira história de programação.
+5. **Fechada — decidido por recomendação (2026-11-24):** id definitivo `ponteiro_solto`. Lacaio do Credor = ~~Eco Fraturado~~ Ponteiro Solto (1º comum; emenda Alpha, 2026-11-24); o código invoca "Ecos Perdidos" (reino 0) e vira história de programação.
 6. **Pêndulo Cobrador (emenda Alpha, 2026-11-24):** nome e silhueta [PROPOSTA] pedem o aval do usuário (Lore Freeze) e do art-director.

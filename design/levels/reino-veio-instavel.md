@@ -121,7 +121,7 @@ Pilar(es): Identidade — Evidência de conclusão: grep sem "Espreitador" fora 
 
 - **Passiva — Bebe a Sangria:** o jato não a fere; a **carrega**. Carregada, o próximo padrão vira o **Anel de Estilhaços**. A carga dura até o próximo ataque e não acumula.
 - **Por que este papel:** é a única criatura do Veio que **inverte** a regra. Depois de aprender a puxar inimigos para o jato, o jogador encontra uma que fica mais perigosa com ele. A Sangria deixa de ser resposta automática (Profundidade).
-- **Onde aparece:** **camada 2, só no `combate_denso`**, como última onda, em `chance_anomalia_maior` (0,5) das salas, pelo fluxo `sala` do RNG (chave região 2, Run R12-A). Quando aparece, ocupa 3,0 do orçamento da onda. Não aparece na elite (não soma com a Anomalia do Veio) nem na arena. Quem escolhe o `altar_pacto` na camada 2 não a encontra: parte do risco da porta.
+- **Onde aparece:** **camada 2, só no `combate_denso`**, como última onda, em `chance_anomalia_maior` (0,5) das salas, pelo fluxo `sala` do RNG (chave região 2, Run R12-A). Quando aparece, ocupa 3,0 do orçamento da onda. Não aparece na elite (não soma com a Anomalia do Veio) nem na arena. Quem escolhe o `altar_preco` na camada 2 não a encontra: parte do risco da porta.
 - **Vida no `combate_denso`:** `round(140 × 1,58 × 1,10) = 243`.
 - **Recompensa:** registro "Anomalia Maior (Veio)" no Bestiário na 1ª derrota; nenhum material sem consumidor (Chefes R11-A).
 
@@ -212,7 +212,7 @@ Pedido ao sistema 45 (sem GDD).
 
 ### 9.1 Grafo (Run R3-A, fixo)
 
-`atrio` → (`emboscada` | `santuario_cura`) → (`combate_denso` | `altar_pacto`) → `elite_guarda` → `camara_chefe`.
+`atrio` → (`emboscada` | `santuario_cura`) → (`combate_denso` | `altar_preco`) → `elite_guarda` → `camara_chefe`.
 
 ### 9.2 Leitura espacial por sala
 
@@ -222,7 +222,7 @@ Pedido ao sistema 45 (sem GDD).
 | `emboscada` | Costura Estreita | corredor em curva; o Espreitador reaparece atrás perto delas | 2, cruzadas |
 | `santuario_cura` | Santuário Esquecido | arco baixo, braseiro único | 0 |
 | `combate_denso` | Salão do Veio | 2 pilares; pode trazer a anomalia maior | 3, em "Y" |
-| `altar_pacto` | Laje Petróleo | anel de obsidiana | 0 |
+| `altar_preco` | Laje Petróleo | anel de obsidiana | 0 |
 | `elite_guarda` | Anel de Obsidiana | a Anomalia do Veio fica atrás de uma fissura | 3 |
 | `camara_chefe` | Hexagrama | §5 | 3 lados do triângulo |
 
@@ -264,7 +264,7 @@ RegionDef veio_instavel
   tier               = 1
   d / a              = 1 / +1
   hp_mult / dmg_mult = 1.58 / 1.24       # Run F4-A (código: 1.65 / 1.25)
-  fragmentos_chefe   = 2                 # Run F2-A: 1 + 0 + 1 (ramo)
+  fragmentos_chefe   = 2                 # Economia F3-A (corrigido em 2026-11-29)
   paleta             = &"veio"
   camera_zoom_sala   = 1.12
   posicao_arvore     = Vector2(0.76, 0.72)

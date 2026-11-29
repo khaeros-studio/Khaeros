@@ -138,7 +138,7 @@ Vida = `vida_base × 2,40 × (1 + 0,05 p)`. Exemplo: Eremita (58) no `combate_de
 ```
 
 - **Desfecho:** Morto. **Pactuável: não** (opção B da R9-A, recomendada).
-- **Espólios** (R11-A): `fragmentos` = `frag_chefe` 2; `registro` "Serpente da Maré Errante". Núcleo Abissal e Escama de Ruína saem (sem consumidor e com vocabulário de mar).
+- **Espólios** (R11-A): `fragmentos` = `frag_chefe` 1 (corrigido em 2026-11-29); `registro` "Serpente da Maré Errante". Núcleo Abissal e Escama de Ruína saem (sem consumidor e com vocabulário de mar).
 
 ## 6. Atmosfera e camadas
 
@@ -196,7 +196,7 @@ Pedido ao sistema 45 (sem GDD).
 
 ### 9.1 Grafo (Run R3-A, fixo)
 
-`atrio` → (`emboscada` | `santuario_cura`) → (`combate_denso` | `altar_pacto`) → `elite_guarda` → `camara_chefe` → portal para 6.
+`atrio` → (`emboscada` | `santuario_cura`) → (`combate_denso` | `altar_preco`) → `elite_guarda` → `camara_chefe` → portal para 6.
 
 ### 9.2 Leitura espacial por sala
 
@@ -206,7 +206,7 @@ Pedido ao sistema 45 (sem GDD).
 | `emboscada` | Juncal | juncos na borda; ilhas de firme espalhadas | 40% |
 | `santuario_cura` | Laje Seca | ilha de pedra, braseiro único | 0% |
 | `combate_denso` | Baixada Larga | 2 ilhas de firme ligadas por passarela | 45% |
-| `altar_pacto` | Marco Alto | anel de marcos | 0% |
+| `altar_preco` | Marco Alto | anel de marcos | 0% |
 | `elite_guarda` | Fila de Marcos | 2 marcos no eixo do Casco | 35% |
 | `camara_chefe` | Margem da Serpente | §5 | arena |
 
@@ -249,7 +249,7 @@ RegionDef margem_alagada               # decisão 6; era costa_abissal (migraç�
   tier               = 2
   d / a              = 3 / -1
   hp_mult / dmg_mult = 2.40 / 1.51       # Run F4-A (código: 2.40 / 1.48)
-  fragmentos_chefe   = 2                 # Run F2-A
+  fragmentos_chefe   = 1                 # era 2; Economia F3-A (corrigido em 2026-11-29)
   paleta             = &"margem"
   camera_zoom_sala   = 1.12
   posicao_arvore     = Vector2(0.22, 0.42)

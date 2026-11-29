@@ -346,7 +346,7 @@ Pilar(es): Identidade, Profundidade — Evidência de conclusão: AC-PR-51 verde
   existem (Vida e Bênçãos) em vez de um modificador solto de +22% de dano (código).
   O nome "Altar do Pacto" colide com a Doutrina de Pactos: OQ 13 para o CD.
   **(emenda Alpha, 2026-11-24, decisão 2)** Nome: **Altar do Preço** [PROPOSTA] (âncora
-  no Preço Equivalente do cânone); modelo `altar_preco` (era `altar_preco`); token
+  no Preço Equivalente do cânone); modelo `altar_preco` (era `altar_pacto`); token
   `altar` sem mudança. O altar é **só barganha**: o encontro de pacto não acontece nele
   (Vínculo V4). Ao interagir, a tela mostra o custo ("−15% de Vida") e a bênção Rara
   antes de Aceitar. Com a decisão 4, a oferta do altar pode trazer cartas de aprimorar

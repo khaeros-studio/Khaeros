@@ -103,6 +103,8 @@ preparo, exposto de 60 passos) verde; captura de rastro, fresta e tremor; playte
   padrões leem a regra: rocha e luz cortam o Zumbido e a Badalada. Telégrafos ≥ 0,85 s.
   Pilar(es): Identidade — Evidência de conclusão: nenhum guarda com o mesmo par de padrões
   de outro reino (AC-R8-12).
+- **Padrão 2 da Larva:** Emergir sob o Jogador vale como na tabela — decidido por recomendação (2026-11-24).
+- **Lacaio do Pesadelo:** id definitivo `larva_palida` — decidido por recomendação (2026-11-24).
 - **Fauna exclusiva (emenda fauna exclusiva, 2026-11-24).** A **Larva Pálida** é uma larva
   gorda e segmentada, cor de areia-osso, com mandíbulas de cristal pálido; os anéis do corpo se
   abrem ao escavar. Números e formas iguais aos do antigo Eco do Veio. Onde §1 ("Enterrar"),
@@ -246,7 +248,7 @@ suspensão iluminado só dentro das frestas.
 | 2 | **Fresta que Pisca** | evento | `emboscada` (≈ 50% das seeds) | a luz alterna entre as 2 frestas a cada 6,0 s, com 0,6 s de esmaecimento antes de apagar | obriga a mudar de abrigo |
 | 3 | **Âncora Apagada** | segredo | `santuario_cura` | uma Âncora de Pedra tombada; interagir 2 s a faz soar uma vez | registro de Codex "Âncora de Pedra" |
 | 4 | **Rastro Grande** | evento | `elite_guarda` | ao entrar, um rastro enorme passa sob a sala e some; nada ataca (antecipa o chefe) | narrativa, sem recompensa |
-| 5 | **Eco da Garganta** | monólito de eco | `atrio`, `santuario_cura`, `altar_pacto` | os 3 ecos do reino | registro de Codex |
+| 5 | **Eco da Garganta** | monólito de eco | `atrio`, `santuario_cura`, `altar_preco` | os 3 ecos do reino | registro de Codex |
 
 - **Pilar(es): Rejogabilidade, Sensação de jogo — Evidência de conclusão:** ≥ 1 de 3
   jogadores usa o Sino Perdido sem dica; evento 2 em ≈ 50% de 20 seeds.
@@ -261,7 +263,7 @@ suspensão iluminado só dentro das frestas.
 | 1 `emboscada` | galeria baixa; Fresta que Pisca | 2 | 3 | 15–35 s |
 | 1 `santuario_cura` | gruta de rocha sem areia; Âncora Apagada | 1 (decorativa) | 0–1 | 5–20 s |
 | 2 `combate_denso` | salão de areia; Sino Perdido | 2 | 4 | 25–60 s |
-| 2 `altar_pacto` | laje de rocha isolada no meio da areia parada | 0 | 0–1 | 5–20 s |
+| 2 `altar_preco` | laje de rocha isolada no meio da areia parada | 0 | 0–1 | 5–20 s |
 | 3 `elite_guarda` | Rastro Grande; Sineiro no alto | 2 | 4 | 30–60 s |
 | 4 `camara_chefe` | caverna | 3 | 5 → 5+ | 60–150 s (Chefes); código 330–420 s |
 
@@ -317,7 +319,7 @@ Anomalia que cresceu acompanhando a descida.
 | `ordem` / `tier` / `d` / `a` | 8 / 3 / 6 / 0 | Run R10-A |
 | `conexoes` | [] (folha) | Run R10-A |
 | `hp_mult` / `dmg_mult` | 4,84 / 2,14 | Run F4-A (código 4,80 / 2,15) |
-| `fragmentos_chefe` | 3 (= 1 + floor(6/3)) | Run F2-A |
+| `fragmentos_chefe` | ~~3~~ **2** | ~~Run F2-A~~ Economia F3-A (corrigido em 2026-11-29) |
 | `comuns` | ~~`larva_do_vazio`~~ `larva_palida`, `olho_escavador`, `verme_lanterna` (emenda Alpha, 2026-11-24) | §2 |
 | `guarda` | `oraculo_do_abismo` | §2 |
 | `chefe` / `arena_chefe` | `pesadelo_fendas_subterraneas` / `arena_garganta` [PROPOSTA; código `arena_abismo_dos_selos`] | §3 |
@@ -373,7 +375,7 @@ jogador na areia `vel × tremor_mult_vel` (0,85) por 60 passos.
 **F-R8-5. Ponto fraco.** `exposto` 90 passos, × 1,25, recarga 720 passos (Chefes R13-A.6).
 Corrente das Âncoras: `corrente_ancoras_s × 60` = 480 passos.
 
-**F-R8-6. Fragmento do chefe.** `frag_chefe = 1 + floor(6 / 3) + 0` = **3** (Economia
+**F-R8-6. Fragmento do chefe.** `frag_chefe = base_chefe + bonus_final` = `1 + 1` = **2** (corrigido em 2026-11-29) (Economia
 F3-A, citada pela Run); a vitória soma `fragmentos_vitoria` = 15 (decisão 5).
 
 ---
